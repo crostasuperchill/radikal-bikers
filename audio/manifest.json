@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "_doc": "Audio Radikal Bikers PS1 (Round 4 + addendum Round 5). Campioni VAG delle banche annunciatore/nomi circuito rigenerati al playback rate misurato sul longplay PS1: R=1933/4096=0.4719238x (pitch SPU 0x078D, i VAG decodificati a 44100 Hz suonano nel gioco a ~20812 Hz: a 1.0x erano 2.12x troppo veloci/acuti). Vedi docs/parity/r4_audio.md e docs/parity/r5_audio.md. Round 5: la musica NON viene mai sintetizzata ne' delegata a un fallback (SampleAudioEngine: senza campione valido => kind 'silent'); i beep UI select/confirm/back/menu non sono nella ROM e restano muti finche' non sono elencati qui. music.menu e music.results -> music/silence.ogg perche' nel riferimento titolo/menu e risultati non riproducono musica ROM; ATTENZIONE (R5): menu.ogg (fmv_intro_theme) e results.ogg (fmv_outro_theme) sono in realta' segmenti di race_xa_ch1 = race2.ogg (xcorr 0.952 / 0.980), quindi riattivarli suonerebbe il tema di race2, non un tema dedicato. music.briefing = fmv_manone one-shot (loop false, 9.44 s sincrono al video) per il circuito 1; PS1 usa fmv_manX per i circuiti successivi (circuito 2 CAPRICCIOSA = char2.ogg, confermato R5) -> vedi docs/parity/r5_audio.md per la patch flow/main. music.race = race_xa_ch0 (rate 1.0, parte a 0 s). sfx.countdown (beep SLES) e fmv_info restano a rate 1.0. sfx.* voci/nomi sono rallentati 2.119x nei file; gain/duck invariati. Campi opzionali: gain, duck, rate/playbackRate (moltiplicatore velocita'), loopStart/loopEnd, startOffset.",
+  "_doc": "Audio Radikal Bikers PS1 (Round 4 + R5 + R9-AUDIO). REGOLA ASSOLUTA R9: nessuna sintesi, nessun oscillatore, nessun fallback sintetico; un suono suona SOLO se il file e' un campione reale con evidenza diretta (ROM VAG/XA o cattura SPU PCSX-Redux nel contesto preciso). SFX/loop mancante = MUTO. R9-AUDIO ha rimosso le chiavi dedotte/non verificate di R8 (select, confirm, back, icon, target, crash, crash_boom, land, ped_hit, ped_fall, pickup_ingredient, ingredient) e i file derivati ui_select/ui_confirm/ui_back/pickup_icon/target.ogg. Aggiunti ped_hit_ps1 (cattura SPU reale del HIT pedone in Gara 1, frame 1545 = t 30.90 s) e dog_hit_ps1 (cattura SPU reale del HIT cane, frame 160 = t 3.20 s). Restano solo musica XA/FMV reale e voci ROM annunciatore/nomi circuito con provenienza verificata (docs/parity/r4_audio.md, r5_audio.md, r8_char.md, r9_audio.md). Vedi docs/parity/r9_audio.md per l'audit completo.",
   "music": {
     "menu": {
       "url": "music/silence.ogg",
@@ -325,78 +325,23 @@
       "gain": 1.03,
       "duck": 0.3
     },
-    "select": {
-      "url": "sfx/ui_select.ogg",
-      "gain": 0.8,
-      "_note": "R8: blip UI derivato dal beep SPU reale SLES_019.43 0x49370 (sfx_beep = countdown.ogg): slice 0.080 s, rate 3/4 (dominante 2362 Hz), 65 ms, fade 2/30 ms. Nessuna sintesi. Vedi docs/parity/r8_audio.md"
-    },
-    "confirm": {
-      "url": "sfx/ui_confirm.ogg",
-      "gain": 0.85,
-      "_note": "R8: blip UI derivato dal beep SPU reale (slice 0.080 s, rate 1/1 = 3150 Hz, 130 ms, fade 2/50 ms). Vedi docs/parity/r8_audio.md"
-    },
-    "back": {
-      "url": "sfx/ui_back.ogg",
-      "gain": 0.85,
-      "_note": "R8: blip UI derivato dal beep SPU reale (slice 0.080 s, rate 1/2 = 1575 Hz, 110 ms, fade 2/55 ms). Vedi docs/parity/r8_audio.md"
-    },
-    "icon": {
-      "url": "sfx/pickup_icon.ogg",
-      "gain": 0.85,
-      "_note": "R8: pickup icona derivato dal beep SPU reale (slice 0.080 s, rate 5/4 = 3938 Hz, 85 ms, fade 2/45 ms). Sostituisce il synth 'icon'. Vedi docs/parity/r8_audio.md"
-    },
-    "target": {
-      "url": "sfx/target.ogg",
-      "gain": 0.9,
-      "_note": "R8: cues target/shortcut/rivale derivati dal beep SPU reale (slice 0.080 s, rate 3/4 = 2362 Hz, 200 ms, fade 3/90 ms). Sostituisce il synth 'target'. Vedi docs/parity/r8_audio.md"
-    },
-    "crash": {
-      "url": "sfx/ah.ogg",
-      "gain": 0.9,
-      "duck": 0.25,
-      "_note": "R8: la ROM non ha SFX campionati di crash (docs/rom_audio.md, rom/extracted/audio/manifest.json): mappato sul campione ROM reale voice_announcer_13_shout_ah_12 ('Ah!', VAG bank 0x85800, 1.269 s a 0.4719x, F0 ~197 Hz). Vedi docs/parity/r8_audio.md"
-    },
-    "crash_boom": {
-      "url": "sfx/shout_long_19.ogg",
-      "gain": 1.0,
-      "duck": 0.25,
-      "_note": "R8: veicolo distrutto -> voice_announcer_20_shout_long_19 (shout lungo non verbale, 2.106 s a 0.4719x). Nessun campione ROM dedicato. Vedi docs/parity/r8_audio.md"
-    },
-    "land": {
-      "url": "sfx/shout_short_20.ogg",
-      "gain": 2.3,
-      "duck": 0.12,
-      "_note": "R8: atterraggio -> voice_announcer_21_shout_20 (interiezione breve, 0.411 s a 0.4719x; gain 2.3 per portare il peak -8.8 dBFS a ~-1.6 dBFS). Nessun campione ROM dedicato. Vedi docs/parity/r8_audio.md"
-    },
-    "ped_hit": {
-      "url": "sfx/shout_03.ogg",
-      "gain": 1.05,
-      "duck": 0.2,
-      "_note": "R8: impatto pedone -> voice_announcer_04_shout_03 (shout non verbale, 1.036 s a 0.4719x). Chiave dedicata usata da src/peds.js via config.sfx.hit (snippet in docs/parity/r8_audio.md)"
-    },
-    "ped_fall": {
-      "url": "sfx/shout_04.ogg",
-      "gain": 1.15,
-      "duck": 0.15,
-      "_note": "R8: caduta pedone -> voice_announcer_05_shout_04 (shout maschile grave F0 ~126 Hz, 1.185 s a 0.4719x). Chiave dedicata per config.sfx.fall (docs/parity/r8_audio.md)"
-    },
-    "pickup_ingredient": {
-      "url": "sfx/woo.ogg",
-      "gain": 0.95,
-      "duck": 0.35,
-      "_note": "R8: ingrediente MEGA PIZZA -> voice_announcer_08_woo ('Woo!', 1.195 s a 0.4719x). Sostituisce l'icon generico nel ramo ingredient (snippet game.js in docs/parity/r8_audio.md)"
-    },
-    "ingredient": {
-      "url": "sfx/woo.ogg",
-      "gain": 0.95,
-      "duck": 0.35,
-      "_note": "R8: alias manifest di pickup_ingredient (stesso campione ROM voice_announcer_08_woo)"
-    },
     "sofia_ok": {
       "url": "sfx/sofia_ok.ogg",
       "gain": 0.9,
       "duck": 0.35,
       "_note": "R8-CHAR (file) + R8-AUDIO (integrazione manifest): conferma iniziali SOFIA = prima frase della banca VAG voice_tracknames_bank (blocchi 6459..7078, 0.39365 s ROM -> 0.834 s slowed 0.4719238x), corr 0.993 col dump SPU (tools/parity/r8_char/build_sofia_ok.py). Usata da main.js playCharOkSfx('sofia')"
+    },
+    "dog_hit_ps1": {
+      "url": "sfx/dog_hit_ps1.ogg",
+      "gain": 1.0,
+      "duck": 0.15,
+      "_note": "R9-AUDIO: collisione con il cane (PS1 actor slot 105) in Gara 1, cattura SPU reale PCSX-Redux (wavdump, route tools/parity/r9_audio/routes/doghit_R130_150.buttons.txt; trigger frame 124, collisione frame 160 = t=3.20 s, evento SPU 3.235-3.495 s, 0.26 s, 44.1 kHz mono, fade 3/8 ms, peak -1 dBFS). Effetto SPU-rendered (nessun match con voci/beep VAG ROM ne con ped_hit_ps1); assente nella route near-miss doghit_R128_148. Evidenza: tools/parity/r9_audio/dog_hit_ps1_provenance.json, docs/parity/r9_audio.md."
+    },
+    "ped_hit_ps1": {
+      "url": "sfx/ped_hit_ps1.ogg",
+      "gain": 1.0,
+      "duck": 0.15,
+      "_note": "R9-AUDIO (corretto 24/12): suono di HIT del pedone investito in Gara 1, cattura SPU reale PCSX-Redux (wavdump, route tools/parity/r9_audio/routes/ped2_L1503_1525.buttons.txt). Allineamento 50 Hz: frame 1545 = t 30.90 s = istante impatto/lancio; onset audio 30.90 s (RMS 0.041->0.205); durata 0.439 s (30.901-31.340), 44.1 kHz mono, fade 3/8 ms, peak -1 dBFS. Effetto SPU-rendered (nessun match VAG ROM). Riprodotto in _hitPed su cfg.sfx.hit; atterraggio muto. Evidenza: tools/parity/r9_audio/ped_hit_ps1_provenance.json, docs/parity/r9_audio.md."
     }
   },
   "_r4": {
@@ -441,36 +386,120 @@
     "no_synthetic_music": "SampleAudioEngine: musica assente/non decodificabile => kind 'silent', mai fallback.startMusic; beep UI (select/confirm/back/menu) muti se non elencati (stats.uiSuppressed)",
     "ui_sfx_in_manifest": [],
     "briefing_by_circuit": {
-      "circuit1_manone": { "file": "music/char1.ogg", "ref_t": 80.214, "corr": 0.976, "round": 4 },
-      "circuit2_capricciosa": { "file": "music/char2.ogg", "ref_t": 754.2, "window": "754.2-760.2", "corr": 0.94 }
+      "circuit1_manone": {
+        "file": "music/char1.ogg",
+        "ref_t": 80.214,
+        "corr": 0.976,
+        "round": 4
+      },
+      "circuit2_capricciosa": {
+        "file": "music/char2.ogg",
+        "ref_t": 754.2,
+        "window": "754.2-760.2",
+        "corr": 0.94
+      }
     },
     "race_xa": {
-      "race_xa_ch0": [{ "ref_t": 100.83, "corr": "0.87-0.90", "round": 4 }, { "ref_t": 173.54, "off": 68.0, "corr": 0.893 }, { "ref_t": "208-218", "off": "85-93", "corr": "0.84-0.88" }],
-      "race_xa_ch1": [{ "ref_t": 1218.8, "off": 68.0, "corr": 0.864 }, { "ref_t": 1272.48, "off": 64.0, "corr": 0.921 }, { "ref_t": 1422.39, "off": 98.0, "corr": 0.897 }]
+      "race_xa_ch0": [
+        {
+          "ref_t": 100.83,
+          "corr": "0.87-0.90",
+          "round": 4
+        },
+        {
+          "ref_t": 173.54,
+          "off": 68.0,
+          "corr": 0.893
+        },
+        {
+          "ref_t": "208-218",
+          "off": "85-93",
+          "corr": "0.84-0.88"
+        }
+      ],
+      "race_xa_ch1": [
+        {
+          "ref_t": 1218.8,
+          "off": 68.0,
+          "corr": 0.864
+        },
+        {
+          "ref_t": 1272.48,
+          "off": 64.0,
+          "corr": 0.921
+        },
+        {
+          "ref_t": 1422.39,
+          "off": 98.0,
+          "corr": 0.897
+        }
+      ]
     },
-    "menu_results_are_race2": { "menu_vs_race2_xcorr": 0.952, "results_vs_race2_xcorr": 0.98 },
+    "menu_results_are_race2": {
+      "menu_vs_race2_xcorr": 0.952,
+      "results_vs_race2_xcorr": 0.98
+    },
     "loading_silent": "nessuna musica/jingle ROM trovata nei loading del longplay (163-170, 654-662, 1444-1452 s)",
     "results_retry_gameover_silent": "nessuna musica ROM nei pannelli bonus 827-832 s; RETRY!/GAME OVER senza musica (race_xa_ch1 ricomincia solo alla ripartenza gara ~1215 s)",
     "maps": "manifest keys/URLs unchanged in Round 5"
   },
   "_r8": {
-    "sources": "docs/parity/r8_audio.md, rom/extracted/audio/manifest.json, docs/rom_audio.md",
-    "rom_sfx_inventory": "La ROM PAL contiene solo 2 banche VAG voci (DATA.BIN) + 1 beep SPU (SLES_019.43 0x49370): nessun campione dedicato per crash/land/ped/pickup/engine. I suoni di gameplay R8 sono mappati su campioni ROM reali (voci rallentate 0.4719x) o derivati dal beep SPU reale (slice + rate + fade, nessuna sintesi).",
-    "ui_sfx_in_manifest": ["select", "confirm", "back"],
-    "ui_source": "SLES_019.43 0x49370 (sfx_beep, 0.676 s, dominante 3150 Hz, MD5 33bce4f7a5b2b823196c9265911cd964 = public/audio/sfx/countdown.ogg); file derivati da tools/parity/r8_audio/build_ui_blips.py",
-    "gameplay_sfx_mapping": {
-      "crash": { "url": "sfx/ah.ogg", "source": "rom/extracted/audio/ogg/voice_announcer_13_shout_ah_12.ogg" },
-      "crash_boom": { "url": "sfx/shout_long_19.ogg", "source": "rom/extracted/audio/ogg/voice_announcer_20_shout_long_19.ogg" },
-      "land": { "url": "sfx/shout_short_20.ogg", "source": "rom/extracted/audio/ogg/voice_announcer_21_shout_short_20.ogg" },
-      "ped_hit": { "url": "sfx/shout_03.ogg", "source": "rom/extracted/audio/ogg/voice_announcer_04_shout_03.ogg" },
-      "ped_fall": { "url": "sfx/shout_04.ogg", "source": "rom/extracted/audio/ogg/voice_announcer_05_shout_04.ogg" },
-      "icon": { "url": "sfx/pickup_icon.ogg", "source": "sfx_beep SLES_019.43 0x49370 slice 0.080 s rate 5/4 85 ms" },
-      "pickup_ingredient": { "url": "sfx/woo.ogg", "source": "rom/extracted/audio/ogg/voice_announcer_08_woo.ogg" },
-      "ingredient": { "url": "sfx/woo.ogg", "source": "alias di pickup_ingredient" },
-      "sofia_ok": { "url": "sfx/sofia_ok.ogg", "source": "R8-CHAR: voice_tracknames_bank blocchi 6459..7078 slowed 0.4719x (integrazione manifest R8-AUDIO)" },
-      "target": { "url": "sfx/target.ogg", "source": "sfx_beep SLES_019.43 0x49370 slice 0.080 s rate 3/4 200 ms" }
+    "status": "SUPERATO da R9-AUDIO (24/12): mappature dedotte rimosse perche non verificate nel contesto PS1",
+    "sources": "docs/parity/r8_audio.md, docs/parity/r9_audio.md",
+    "removed_in_r9": [
+      "select",
+      "confirm",
+      "back",
+      "icon",
+      "target",
+      "crash",
+      "crash_boom",
+      "land",
+      "ped_hit",
+      "ped_fall",
+      "pickup_ingredient",
+      "ingredient"
+    ],
+    "kept_from_r8": [
+      "sofia_ok (R8-CHAR: cattura PCSX-Redux, okStart, voce per personaggio)"
+    ]
+  },
+  "_r9": {
+    "sources": "docs/parity/r9_audio.md, tools/parity/r9_audio/ped_hit_ps1_provenance.json, tools/parity/r9_audio/caps/**",
+    "no_synthesis": "SampleAudioEngine: synth=false forzato, _synthSfx e loop sintetici rimossi; main.js synth:false fallback:null",
+    "removed_sfx_keys": [
+      "select",
+      "confirm",
+      "back",
+      "icon",
+      "target",
+      "crash",
+      "crash_boom",
+      "land",
+      "ped_hit",
+      "ped_fall",
+      "pickup_ingredient",
+      "ingredient"
+    ],
+    "removed_files": [
+      "sfx/ui_select.ogg",
+      "sfx/ui_confirm.ogg",
+      "sfx/ui_back.ogg",
+      "sfx/pickup_icon.ogg",
+      "sfx/target.ogg"
+    ],
+    "added_sfx": {
+      "dog_hit_ps1": {
+        "url": "sfx/dog_hit_ps1.ogg",
+        "evidence": "PCSX-Redux wavdump Gara 1 route doghit_R130_150, frame 160 (t=3.20 s) collisione cane slot105, evento SPU 3.235-3.495 s; controllo near-miss doghit_R128_148 senza evento; nessun match VAG ROM"
+      },
+      "ped_hit_ps1": {
+        "url": "sfx/ped_hit_ps1.ogg",
+        "evidence": "PCSX-Redux wavdump Gara 1 route ped2_L1503_1525, frame 1545 = t 30.90 s (impatto/lancio runner), onset audio 30.90 s; corr 1.0 tra run; assente in win_full baseline"
+      }
     },
-    "remaining_synth": ["jump", "kick", "turbo", "finish", "loops engine/kick/turbo (nessun campione ROM dedicato)"],
-    "race_preload": "SampleAudioEngine.preloadMusic(mode, variant) + snippet main.js in docs/parity/r8_audio.md (F7a)"
+    "ped_hit": "suono reale SPU-rendered al HIT (ped_hit_ps1, onset 30.90 s = frame 1545 impatto/lancio); atterraggio MUTO (nessun secondo evento nel wavdump)",
+    "dog": "collisione cane = dog_hit_ps1 (cattura SPU reale PCSX-Redux, evento 3.24-3.49 s dopo collisione frame 160; controllo near-miss senza evento); cane non colpito: nessun suono di collisione",
+    "ui_menu": "nessun beep/blip su titolo, sottomenu, selezione personaggio, iniziali (cursore/lettere/conferma); resta solo la voce di conferma personaggio a okStart (R8-CHAR)"
   }
 }
