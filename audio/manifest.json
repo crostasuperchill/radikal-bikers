@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "_doc": "Audio Radikal Bikers PS1 (Round 4). Campioni VAG delle banche annunciatore/nomi circuito rigenerati al playback rate misurato sul longplay PS1: R=1933/4096=0.4719238x (pitch SPU 0x078D, i VAG decodificati a 44100 Hz suonano nel gioco a ~20812 Hz: a 1.0x erano 2.12x troppo veloci/acuti). Vedi docs/parity/r4_audio.md. music.menu e music.results -> music/silence.ogg perche' nel riferimento 0-170 s titolo/menu e risultati non riproducono musica ROM (i vecchi file menu.ogg=fmv_intro_theme e results.ogg=fmv_outro_theme restano in public/audio/music per riattivarli cambiando l'url). music.briefing = fmv_manone one-shot (loop false, 9.44 s sincrono al video). music.race = race_xa_ch0 (rate 1.0, parte a 0 s). sfx.countdown (beep SLES) e fmv_info restano a rate 1.0. sfx.* voci/nomi sono rallentati 2.119x nei file; gain/duck invariati. Campi opzionali: gain, duck, rate/playbackRate (moltiplicatore velocita'), loopStart/loopEnd, startOffset.",
+  "_doc": "Audio Radikal Bikers PS1 (Round 4 + addendum Round 5). Campioni VAG delle banche annunciatore/nomi circuito rigenerati al playback rate misurato sul longplay PS1: R=1933/4096=0.4719238x (pitch SPU 0x078D, i VAG decodificati a 44100 Hz suonano nel gioco a ~20812 Hz: a 1.0x erano 2.12x troppo veloci/acuti). Vedi docs/parity/r4_audio.md e docs/parity/r5_audio.md. Round 5: la musica NON viene mai sintetizzata ne' delegata a un fallback (SampleAudioEngine: senza campione valido => kind 'silent'); i beep UI select/confirm/back/menu non sono nella ROM e restano muti finche' non sono elencati qui. music.menu e music.results -> music/silence.ogg perche' nel riferimento titolo/menu e risultati non riproducono musica ROM; ATTENZIONE (R5): menu.ogg (fmv_intro_theme) e results.ogg (fmv_outro_theme) sono in realta' segmenti di race_xa_ch1 = race2.ogg (xcorr 0.952 / 0.980), quindi riattivarli suonerebbe il tema di race2, non un tema dedicato. music.briefing = fmv_manone one-shot (loop false, 9.44 s sincrono al video) per il circuito 1; PS1 usa fmv_manX per i circuiti successivi (circuito 2 CAPRICCIOSA = char2.ogg, confermato R5) -> vedi docs/parity/r5_audio.md per la patch flow/main. music.race = race_xa_ch0 (rate 1.0, parte a 0 s). sfx.countdown (beep SLES) e fmv_info restano a rate 1.0. sfx.* voci/nomi sono rallentati 2.119x nei file; gain/duck invariati. Campi opzionali: gain, duck, rate/playbackRate (moltiplicatore velocita'), loopStart/loopEnd, startOffset.",
   "music": {
     "menu": {
       "url": "music/silence.ogg",
@@ -8,13 +8,13 @@
       "loopStart": 0,
       "loopEnd": 2.0,
       "gain": 0.5,
-      "_note": "R4: nel riferimento il titolo/menu non ha musica ROM (silenzio tra una battuta e l'altra); per riattivare un tema: url -> \"music/menu.ogg\" (fmv_intro_theme, XA 37800 Hz, rate 1.0)"
+      "_note": "R4/R5: nel riferimento il titolo/menu non ha musica ROM (silenzio tra una battuta e l'altra). NON riattivare menu.ogg come 'tema menu': R5 ha misurato che fmv_intro_theme (menu.ogg) e' un estratto di race_xa_ch1 = race2.ogg (xcorr 0.952), quindi suonerebbe la musica di race2."
     },
     "briefing": {
       "url": "music/char1.ogg",
       "loop": false,
       "gain": 1.35,
-      "_note": "R4: MANONE (fmv_manone, XA 37800 Hz rate 1.0) confermato a 80.21 s nel rif. (corr 0.96); one-shot 9.44 s. Gain 1.35: nel rif. il contributo RMS di MANONE e' 0.80x quello di race_xa_ch0 (qui 1.35*0.125 / (0.78*0.276) = 0.78)"
+      "_note": "R4: MANONE (fmv_manone = char1.ogg, XA 37800 Hz rate 1.0) confermato a 80.21 s nel rif. (corr 0.96); one-shot 9.44 s. Gain 1.35: nel rif. il contributo RMS di MANONE e' 0.80x quello di race_xa_ch0 (qui 1.35*0.125 / (0.78*0.276) = 0.78). R5: questa chiave resta il briefing del circuito 1; il longplay mostra che il briefing del circuito 2 (CAPRICCIOSA, 754.2-760.2 s) suona fmv_mantwo = char2.ogg (corr 0.94-0.95): flow/main devono chiamare startMusic('char' + (deliveryIndex+1)) (vedi docs/parity/r5_audio.md)."
     },
     "race": {
       "url": "music/race.ogg",
@@ -22,14 +22,15 @@
       "loopStart": 0,
       "loopEnd": 155.5,
       "gain": 0.78,
-      "_note": "R4: race_xa_ch0 confermato a 100.83 s nel rif. (corr 0.87-0.90, rate 1.0, gain rel. 0.054)"
+      "_note": "R4: race_xa_ch0 confermato a 100.83 s nel rif. (corr 0.87-0.90, rate 1.0, gain rel. 0.054). R5: race.ogg ricompare anche nella gara subito dopo il livello 1 nel longplay (173.54 s offset 68.0 corr 0.893; 208-218 s offset 85-93 corr 0.84-0.88): la gara 2 del longplay usa ancora race_xa_ch0. Il remake per delivery 2 seleziona race2 (variant '2'): vedi docs/parity/r5_audio.md (punto aperto per main)."
     },
     "race2": {
       "url": "music/race2.ogg",
       "loop": true,
       "loopStart": 0,
       "loopEnd": 155.0,
-      "gain": 0.75
+      "gain": 0.75,
+      "_note": "R5: race_xa_ch1 confermato in gare successive del longplay: 1218.8 s (offset 68.0, corr 0.864), 1272.48 s (offset 64.0, corr 0.921), 1422.39 s (offset 98.0, corr 0.897). E' anche la sorgente di menu.ogg/results.ogg (fmv_intro/outro_theme, xcorr 0.952/0.980)."
     },
     "race3": {
       "url": "music/race3.ogg",
@@ -51,7 +52,7 @@
       "loopStart": 0,
       "loopEnd": 2.0,
       "gain": 0.5,
-      "_note": "R4: nei risultati del riferimento (156-164 s) non suona musica ROM; per riattivare: url -> \"music/results.ogg\" (fmv_outro_theme), gain 0.82"
+      "_note": "R4/R5: nei risultati del riferimento (156-164 s, pannelli bonus 648-651 / 829-832 s) non suona musica ROM. NON riattivare results.ogg come 'tema risultati': R5 ha misurato che fmv_outro_theme (results.ogg) e' un estratto di race_xa_ch1 = race2.ogg (xcorr 0.980); i match di results.ogg a 824.16 s e menu.ogg a 1430.03 s nel longplay sono in realta' race2.ogg che suona in gara."
     },
     "char1": {
       "url": "music/char1.ogg",
@@ -361,5 +362,22 @@
       }
     },
     "note": "dettagli e mappatura per schermata in docs/parity/r4_audio.md"
+  },
+  "_r5": {
+    "sources": "docs/parity/r5_audio.md, docs/shots/r5_audio/ref_scan_r5.json, ref_focus_r5.json",
+    "no_synthetic_music": "SampleAudioEngine: musica assente/non decodificabile => kind 'silent', mai fallback.startMusic; beep UI (select/confirm/back/menu) muti se non elencati (stats.uiSuppressed)",
+    "ui_sfx_in_manifest": [],
+    "briefing_by_circuit": {
+      "circuit1_manone": { "file": "music/char1.ogg", "ref_t": 80.214, "corr": 0.976, "round": 4 },
+      "circuit2_capricciosa": { "file": "music/char2.ogg", "ref_t": 754.2, "window": "754.2-760.2", "corr": 0.94 }
+    },
+    "race_xa": {
+      "race_xa_ch0": [{ "ref_t": 100.83, "corr": "0.87-0.90", "round": 4 }, { "ref_t": 173.54, "off": 68.0, "corr": 0.893 }, { "ref_t": "208-218", "off": "85-93", "corr": "0.84-0.88" }],
+      "race_xa_ch1": [{ "ref_t": 1218.8, "off": 68.0, "corr": 0.864 }, { "ref_t": 1272.48, "off": 64.0, "corr": 0.921 }, { "ref_t": 1422.39, "off": 98.0, "corr": 0.897 }]
+    },
+    "menu_results_are_race2": { "menu_vs_race2_xcorr": 0.952, "results_vs_race2_xcorr": 0.98 },
+    "loading_silent": "nessuna musica/jingle ROM trovata nei loading del longplay (163-170, 654-662, 1444-1452 s)",
+    "results_retry_gameover_silent": "nessuna musica ROM nei pannelli bonus 827-832 s; RETRY!/GAME OVER senza musica (race_xa_ch1 ricomincia solo alla ripartenza gara ~1215 s)",
+    "maps": "manifest keys/URLs unchanged in Round 5"
   }
 }
