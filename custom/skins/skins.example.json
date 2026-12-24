@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "_doc": "Esempio di skin/palette personaggi (opzionale). Copialo in public/custom/skins/skins.json e aggiungi \"skins\": \"skins/skins.json\" in public/custom/manifest.json. Vedi docs/custom_content.md (applySkins).",
+  "skins": [
+    {
+      "characterId": "albert",
+      "_nota": "sovrascrive solo i colori indicati del personaggio esistente (id di CHARACTERS in src/tracks.js)",
+      "model": { "helmet": "#22aa55", "vest": "#1f4f8a", "shirt": "#f4f1e4" }
+    },
+    {
+      "id": "giulia",
+      "name": "GIULIA",
+      "catch": "TORINO È MIA!",
+      "desc": "Personaggio custom (skin palette)",
+      "model": { "skin": 0xf0b98c, "helmet": "#e83e8c", "helmetStripe": "#ffe24a", "shirt": "#f2f2f2", "vest": "#2f9e44", "pants": "#3a3a6a", "shoes": "#1a1a22", "female": true, "hair": "#5a2d17" }
+    }
+  ]
+}

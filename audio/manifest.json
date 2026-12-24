@@ -1,0 +1,324 @@
+{
+  "version": 2,
+  "_doc": "Audio ROM originale Radikal Bikers PS1 (estratto da WAVE.XA / *.STR / DATA.BIN / SLES_019.43, vedi docs/rom_audio.md e docs/parity/w5_audio.md). music.* = tracce XA; music.char1..char7 = jingle personaggi MANONE..MANSEVEN (one-shot); sfx.* = voci annunciatore (banca VAG 25 clip), nomi circuito (banca VAG 19 clip), beep countdown, sting fmv_info. I loop sintetici (motore/turbo/kick) e gli SFX non presenti nella ROM restano nel fallback AudioEngine (src/audio.js). music.briefing = loop di music/char1.ogg (ROM MANONE.STR, jingle personaggio confermato nel menu del riferimento) usato per mappa/briefing. I campi opzionali gain e duck (0..1: attenuazione musica durante la voce) sono gestiti da SampleAudioEngine.",
+  "music": {
+    "menu": {
+      "url": "music/menu.ogg",
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": 33.5,
+      "gain": 0.85
+    },
+    "briefing": {
+      "url": "music/char1.ogg",
+      "loop": true,
+      "gain": 0.9
+    },
+    "race": {
+      "url": "music/race.ogg",
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": 155.5,
+      "gain": 0.78
+    },
+    "race2": {
+      "url": "music/race2.ogg",
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": 155.0,
+      "gain": 0.75
+    },
+    "race3": {
+      "url": "music/race3.ogg",
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": 238.0,
+      "gain": 0.68
+    },
+    "race4": {
+      "url": "music/race4.ogg",
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": 238.0,
+      "gain": 0.66
+    },
+    "results": {
+      "url": "music/results.ogg",
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": 23.5,
+      "gain": 0.82
+    },
+    "char1": {
+      "url": "music/char1.ogg",
+      "loop": false,
+      "gain": 0.9
+    },
+    "char2": {
+      "url": "music/char2.ogg",
+      "loop": false,
+      "gain": 0.9
+    },
+    "char3": {
+      "url": "music/char3.ogg",
+      "loop": false,
+      "gain": 0.9
+    },
+    "char4": {
+      "url": "music/char4.ogg",
+      "loop": false,
+      "gain": 0.9
+    },
+    "char5": {
+      "url": "music/char5.ogg",
+      "loop": false,
+      "gain": 0.9
+    },
+    "char6": {
+      "url": "music/char6.ogg",
+      "loop": false,
+      "gain": 0.9
+    },
+    "char7": {
+      "url": "music/char7.ogg",
+      "loop": false,
+      "gain": 0.9
+    }
+  },
+  "sfx": {
+    "countdown": {
+      "url": "sfx/countdown.ogg",
+      "gain": 0.75
+    },
+    "go": {
+      "url": "sfx/go.ogg",
+      "gain": 1.07,
+      "duck": 0.35
+    },
+    "win": {
+      "url": "sfx/win.ogg",
+      "gain": 0.79,
+      "duck": 0.35
+    },
+    "lose": {
+      "url": "sfx/lose.ogg",
+      "gain": 1.33,
+      "duck": 0.35
+    },
+    "you_win": {
+      "url": "sfx/win.ogg",
+      "gain": 0.79,
+      "duck": 0.35
+    },
+    "you_lose": {
+      "url": "sfx/lose.ogg",
+      "gain": 1.33,
+      "duck": 0.35
+    },
+    "lets_go_2": {
+      "url": "sfx/lets_go_2.ogg",
+      "gain": 1.05,
+      "duck": 0.35
+    },
+    "extra_time": {
+      "url": "sfx/extra_time.ogg",
+      "gain": 1.16,
+      "duck": 0.35
+    },
+    "time_extended": {
+      "url": "sfx/time_extended.ogg",
+      "gain": 1.09,
+      "duck": 0.35
+    },
+    "times_up": {
+      "url": "sfx/times_up.ogg",
+      "gain": 1.2,
+      "duck": 0.35
+    },
+    "power_kick": {
+      "url": "sfx/power_kick.ogg",
+      "gain": 0.75,
+      "duck": 0.35
+    },
+    "turbo_voice": {
+      "url": "sfx/turbo_voice.ogg",
+      "gain": 0.75,
+      "duck": 0.35
+    },
+    "speed_indicator": {
+      "url": "sfx/speed_indicator.ogg",
+      "gain": 1.01,
+      "duck": 0.35
+    },
+    "high_speed": {
+      "url": "sfx/high_speed.ogg",
+      "gain": 1.12,
+      "duck": 0.35
+    },
+    "game_over": {
+      "url": "sfx/game_over.ogg",
+      "gain": 1.05,
+      "duck": 0.35
+    },
+    "woo": {
+      "url": "sfx/woo.ogg",
+      "gain": 0.99,
+      "duck": 0.35
+    },
+    "yeah": {
+      "url": "sfx/yeah.ogg",
+      "gain": 1.09,
+      "duck": 0.35
+    },
+    "bonus": {
+      "url": "sfx/bonus.ogg",
+      "gain": 1.07,
+      "duck": 0.35
+    },
+    "ah": {
+      "url": "sfx/ah.ogg",
+      "gain": 0.75,
+      "duck": 0.35
+    },
+    "shout_02": {
+      "url": "sfx/shout_02.ogg",
+      "gain": 1.36,
+      "duck": 0.35
+    },
+    "shout_03": {
+      "url": "sfx/shout_03.ogg",
+      "gain": 1.18,
+      "duck": 0.35
+    },
+    "shout_04": {
+      "url": "sfx/shout_04.ogg",
+      "gain": 1.31,
+      "duck": 0.35
+    },
+    "shout_long_05": {
+      "url": "sfx/shout_long_05.ogg",
+      "gain": 1.0,
+      "duck": 0.35
+    },
+    "shout_16": {
+      "url": "sfx/shout_16.ogg",
+      "gain": 1.21,
+      "duck": 0.35
+    },
+    "shout_long_19": {
+      "url": "sfx/shout_long_19.ogg",
+      "gain": 0.91,
+      "duck": 0.35
+    },
+    "shout_short_20": {
+      "url": "sfx/shout_short_20.ogg",
+      "gain": 1.6,
+      "duck": 0.35
+    },
+    "track_america": {
+      "url": "sfx/trackname_03_america.ogg",
+      "gain": 1.08,
+      "duck": 0.3
+    },
+    "track_diavola": {
+      "url": "sfx/trackname_05_diavola.ogg",
+      "gain": 1.06,
+      "duck": 0.3
+    },
+    "track_diavola_2": {
+      "url": "sfx/trackname_07_diavola_2.ogg",
+      "gain": 0.83,
+      "duck": 0.3
+    },
+    "track_fantasia": {
+      "url": "sfx/trackname_06_fantasia.ogg",
+      "gain": 1.04,
+      "duck": 0.3
+    },
+    "track_marinara": {
+      "url": "sfx/trackname_12_marinara.ogg",
+      "gain": 0.86,
+      "duck": 0.3
+    },
+    "track_reggiana": {
+      "url": "sfx/trackname_19_reggiana.ogg",
+      "gain": 0.95,
+      "duck": 0.3
+    },
+    "track_radikal_bikers": {
+      "url": "sfx/trackname_18_radikal_bikers.ogg",
+      "gain": 1.05,
+      "duck": 0.3
+    },
+    "track_next_circuit": {
+      "url": "sfx/trackname_14_next_circuit.ogg",
+      "gain": 1.02,
+      "duck": 0.3
+    },
+    "track_margherita": {
+      "url": "sfx/track_margherita.ogg",
+      "gain": 0.88,
+      "duck": 0.3
+    },
+    "trackname_01_circuit_a": {
+      "url": "sfx/trackname_01_circuit_a.ogg",
+      "gain": 0.88,
+      "duck": 0.3
+    },
+    "trackname_02_circuit_b": {
+      "url": "sfx/trackname_02_circuit_b.ogg",
+      "gain": 1.12,
+      "duck": 0.3
+    },
+    "trackname_04_short": {
+      "url": "sfx/trackname_04_short.ogg",
+      "gain": 1.21,
+      "duck": 0.3
+    },
+    "trackname_08_circuit_c": {
+      "url": "sfx/trackname_08_circuit_c.ogg",
+      "gain": 1.07,
+      "duck": 0.3
+    },
+    "trackname_09_margherita_1": {
+      "url": "sfx/trackname_09_margherita_1.ogg",
+      "gain": 0.75,
+      "duck": 0.3
+    },
+    "trackname_10_margherita_2": {
+      "url": "sfx/trackname_10_margherita_2.ogg",
+      "gain": 1.07,
+      "duck": 0.3
+    },
+    "trackname_11_short": {
+      "url": "sfx/trackname_11_short.ogg",
+      "gain": 1.25,
+      "duck": 0.3
+    },
+    "trackname_13_circuit_d": {
+      "url": "sfx/trackname_13_circuit_d.ogg",
+      "gain": 0.93,
+      "duck": 0.3
+    },
+    "trackname_15_circuit_e": {
+      "url": "sfx/trackname_15_circuit_e.ogg",
+      "gain": 0.93,
+      "duck": 0.3
+    },
+    "trackname_16_circuit_f": {
+      "url": "sfx/trackname_16_circuit_f.ogg",
+      "gain": 1.09,
+      "duck": 0.3
+    },
+    "trackname_17_circuit_g": {
+      "url": "sfx/trackname_17_circuit_g.ogg",
+      "gain": 0.89,
+      "duck": 0.3
+    },
+    "fmv_info": {
+      "url": "sfx/fmv_info.ogg",
+      "gain": 1.03,
+      "duck": 0.3
+    }
+  }
+}

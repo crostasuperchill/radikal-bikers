@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "_doc": "Manifest modelli custom (relativo a /custom/models/). Referenziato da public/custom/manifest.json (\"models\": \"models/manifest.json\"). I veicoli sono risolti da Models.createVehicle via resolveModelSync('vehicle', vehicleKey(kind, opts), ...): chiave = <kind>:<kind> di default, <kind>:<variant> se il traffico specifica variant. Vedi docs/custom_content.md §5 e §2.5.",
+  "_credits": "Modelli low-poly originali generati via script Python per questo progetto (CC0).",
+  "models": [
+    {
+      "kind": "vehicle",
+      "key": "ape:ape",
+      "_nota": "Ape Piaggio a 3 ruote (blu, cassette di pesce) — kind traffico 'ape' (default / variant 'blu' / 'ape')",
+      "url": "ape_blu.glb",
+      "options": { "vehicleKind": "ape", "materials": "lambert", "autoScale": false }
+    },
+    {
+      "kind": "vehicle",
+      "key": "ape:verde",
+      "_nota": "variante verde con cassette di peperoncini — traffic { kind:'ape', variant:'verde' }",
+      "url": "ape_verde.glb",
+      "options": { "vehicleKind": "ape", "materials": "lambert", "autoScale": false }
+    },
+    {
+      "kind": "vehicle",
+      "key": "ape:bianco",
+      "_nota": "variante bianca con cassette di limoni — traffic { kind:'ape', variant:'bianco' }",
+      "url": "ape_bianco.glb",
+      "options": { "vehicleKind": "ape", "materials": "lambert", "autoScale": false }
+    },
+    {
+      "kind": "vehicle",
+      "key": "bus:bus",
+      "_nota": "Autobus extraurbano blu/bianco con fascia arancio e tabella SOVERATO - CATANZARO — kind traffico 'bus' (default / variant 'extraurbano')",
+      "url": "bus.glb",
+      "options": { "vehicleKind": "bus", "materials": "lambert", "autoScale": false }
+    },
+    {
+      "kind": "vehicle",
+      "key": "motorino:motorino",
+      "_nota": "Motorino rosso con rider — kind traffico 'motorino' (default / variant 'rosso')",
+      "url": "motorino_rosso.glb",
+      "options": { "vehicleKind": "motorino", "materials": "lambert", "autoScale": false }
+    },
+    {
+      "kind": "vehicle",
+      "key": "motorino:azzurro",
+      "url": "motorino_azzurro.glb",
+      "options": { "vehicleKind": "motorino", "materials": "lambert", "autoScale": false }
+    },
+    {
+      "kind": "vehicle",
+      "key": "motorino:bianco",
+      "url": "motorino_bianco.glb",
+      "options": { "vehicleKind": "motorino", "materials": "lambert", "autoScale": false }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "_doc": "Manifest audio GLOBALE di esempio per public/audio/manifest.json. Metti i file convertiti (ROM o custom) in public/audio/music, public/audio/sfx, public/audio/loops. Percorsi relativi a public/audio/. Vedi docs/custom_content.md e public/custom/audio/README.md. Esempio d'uso: new SampleAudioEngine({ manifest: '/audio/manifest.json' }) oppure loadCustomContent() con audio nel manifest custom.",
+  "music": {
+    "menu": "music/menu.ogg",
+    "race": "music/race.ogg",
+    "results": "music/results.ogg",
+    "briefing": "music/briefing.ogg"
+  },
+  "sfx": {
+    "select": "sfx/select.ogg",
+    "confirm": "sfx/confirm.ogg",
+    "back": "sfx/back.ogg",
+    "icon": "sfx/icon.ogg",
+    "sec": "sfx/sec.ogg",
+    "target": "sfx/target.ogg",
+    "turbo": "sfx/turbo.ogg",
+    "kick": "sfx/kick.ogg",
+    "crash": "sfx/crash.ogg",
+    "crash_boom": "sfx/crash_boom.ogg",
+    "jump": "sfx/jump.ogg",
+    "land": "sfx/land.ogg",
+    "skid": "sfx/skid.ogg",
+    "horn": "sfx/horn.ogg",
+    "siren": "sfx/siren.ogg",
+    "bell": "sfx/bell.ogg",
+    "countdown": "sfx/countdown.ogg",
+    "go": "sfx/go.ogg",
+    "finish": "sfx/finish.ogg",
+    "win": "sfx/win.ogg",
+    "lose": "sfx/lose.ogg"
+  },
+  "engine": { "loop": { "url": "loops/engine_loop.ogg", "gain": 1.0 }, "gain": 0.9 },
+  "kick": { "loop": "loops/kick_loop.ogg", "gain": 0.9 },
+  "turbo": { "loop": "loops/turbo_loop.ogg", "gain": 0.85 }
+}

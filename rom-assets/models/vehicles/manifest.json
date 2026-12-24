@@ -1,0 +1,1950 @@
+{
+ "generator": "rom/tools/build_vehicle_models_v2.py (W1-ROM, fase 3)",
+ "note": "Real liveried traffic vehicles r176-r211 (per-world vehicle atlases) and 7 in-race scooter+rider assemblies r746-r766. The 30 r782-r811 'gameplay vehicles' use the 16x8 yellow/olive ramp (pack 693 rec 22) and are NOT these liveried cars - see docs/rom_data.md.",
+ "units": "metres; glTF Y-up; NEAREST/clamp textures, alpha MASK (0.5) except *_stp BLEND",
+ "traffic_vehicles": [
+  {
+   "file": "traffic_r176_polizia.glb",
+   "preview": "previews/traffic_r176_polizia.png",
+   "resource": 176,
+   "name": "polizia",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    234,
+    252,
+    270,
+    288,
+    324,
+    342,
+    360,
+    378,
+    396,
+    403,
+    414,
+    421,
+    476,
+    498,
+    516,
+    520,
+    443,
+    527,
+    538,
+    549
+   ],
+   "axis_layout": "y_up",
+   "quads": 11,
+   "triangles": 22,
+   "size_m": {
+    "width_x": 2.088,
+    "height_y": 2.216,
+    "length_z": 3.62
+   },
+   "texture_records": [
+    5,
+    6,
+    8
+   ],
+   "materials": [
+    "p216_r005",
+    "p216_r006",
+    "p216_r008"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 3,
+   "flags_histogram": {
+    "08181000": 11
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r177_auto_verde.glb",
+   "preview": "previews/traffic_r177_auto_verde.png",
+   "resource": 177,
+   "name": "auto_verde",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    234,
+    252,
+    270,
+    288,
+    306,
+    324,
+    342,
+    360,
+    378,
+    396,
+    403,
+    414,
+    421,
+    476,
+    516,
+    520,
+    553,
+    527,
+    538,
+    549
+   ],
+   "axis_layout": "y_up",
+   "quads": 10,
+   "triangles": 20,
+   "size_m": {
+    "width_x": 2.088,
+    "height_y": 1.78,
+    "length_z": 3.62
+   },
+   "texture_records": [
+    9,
+    10,
+    11
+   ],
+   "materials": [
+    "p216_r009",
+    "p216_r010",
+    "p216_r011"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 1,
+   "flags_histogram": {
+    "08181000": 10
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r178_autobus_cotrex.glb",
+   "preview": "previews/traffic_r178_autobus_cotrex.png",
+   "resource": 178,
+   "name": "autobus_cotrex",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    234,
+    252,
+    270,
+    342,
+    360,
+    378,
+    396,
+    403,
+    414,
+    421,
+    476,
+    487,
+    498,
+    553,
+    564,
+    575
+   ],
+   "axis_layout": "y_up",
+   "quads": 17,
+   "triangles": 34,
+   "size_m": {
+    "width_x": 3.244,
+    "height_y": 4.616,
+    "length_z": 13.532
+   },
+   "texture_records": [
+    65,
+    66,
+    67,
+    68,
+    119
+   ],
+   "materials": [
+    "p216_r065",
+    "p216_r066",
+    "p216_r067",
+    "p216_r068",
+    "p216_r119"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 2,
+   "flags_histogram": {
+    "08181000": 17
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r179_furgone_giallo_blu.glb",
+   "preview": "previews/traffic_r179_furgone_giallo_blu.png",
+   "resource": 179,
+   "name": "furgone_giallo_blu",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    234,
+    252,
+    270,
+    342,
+    360,
+    378,
+    396,
+    403,
+    414,
+    421,
+    476,
+    487,
+    498,
+    553,
+    564,
+    575
+   ],
+   "axis_layout": "y_up",
+   "quads": 8,
+   "triangles": 16,
+   "size_m": {
+    "width_x": 2.156,
+    "height_y": 3.024,
+    "length_z": 4.528
+   },
+   "texture_records": [
+    65,
+    67
+   ],
+   "materials": [
+    "p216_r065",
+    "p216_r067"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 0,
+   "flags_histogram": {
+    "08181000": 8
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r180_ambulanza_emergenza.glb",
+   "preview": "previews/traffic_r180_ambulanza_emergenza.png",
+   "resource": 180,
+   "name": "ambulanza_emergenza",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    234,
+    252,
+    270,
+    288,
+    342,
+    360,
+    414,
+    421,
+    476,
+    487,
+    520
+   ],
+   "axis_layout": "y_up",
+   "quads": 10,
+   "triangles": 20,
+   "size_m": {
+    "width_x": 2.104,
+    "height_y": 3.156,
+    "length_z": 4.592
+   },
+   "texture_records": [
+    17,
+    41,
+    42,
+    43
+   ],
+   "materials": [
+    "p216_r017",
+    "p216_r041",
+    "p216_r042",
+    "p216_r043"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 0,
+   "flags_histogram": {
+    "08181000": 10
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r181_bancarella_arancione.glb",
+   "preview": "previews/traffic_r181_bancarella_arancione.png",
+   "resource": 181,
+   "name": "bancarella_arancione",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 270,
+   "compatible_atlases": [],
+   "axis_layout": "y_up",
+   "quads": 13,
+   "triangles": 26,
+   "size_m": {
+    "width_x": 2.024,
+    "height_y": 2.884,
+    "length_z": 5.004
+   },
+   "texture_records": [
+    113,
+    114,
+    122
+   ],
+   "materials": [
+    "p270_r113",
+    "p270_r114",
+    "p270_r122"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 5,
+   "flags_histogram": {
+    "08181000": 13
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r182_tram_bianco_verde.glb",
+   "preview": "previews/traffic_r182_tram_bianco_verde.png",
+   "resource": 182,
+   "name": "tram_bianco_verde",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 288,
+   "compatible_atlases": [],
+   "axis_layout": "y_up",
+   "quads": 5,
+   "triangles": 10,
+   "size_m": {
+    "width_x": 3.084,
+    "height_y": 3.936,
+    "length_z": 11.936
+   },
+   "texture_records": [
+    97,
+    98,
+    99
+   ],
+   "materials": [
+    "p288_r097",
+    "p288_r098",
+    "p288_r099"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 2,
+   "flags_histogram": {
+    "08181000": 5
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r183_tram_bianco_verde_2.glb",
+   "preview": "previews/traffic_r183_tram_bianco_verde_2.png",
+   "resource": 183,
+   "name": "tram_bianco_verde_2",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 288,
+   "compatible_atlases": [],
+   "axis_layout": "y_up",
+   "quads": 5,
+   "triangles": 10,
+   "size_m": {
+    "width_x": 3.084,
+    "height_y": 3.936,
+    "length_z": 11.936
+   },
+   "texture_records": [
+    97,
+    98,
+    99
+   ],
+   "materials": [
+    "p288_r097",
+    "p288_r098",
+    "p288_r099"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 2,
+   "flags_histogram": {
+    "08181000": 5
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r184_tram_beige.glb",
+   "preview": "previews/traffic_r184_tram_beige.png",
+   "resource": 184,
+   "name": "tram_beige",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    252,
+    270,
+    360,
+    378,
+    396,
+    403,
+    414,
+    421,
+    476,
+    487,
+    498,
+    553,
+    564,
+    575
+   ],
+   "axis_layout": "y_up",
+   "quads": 9,
+   "triangles": 18,
+   "size_m": {
+    "width_x": 3.088,
+    "height_y": 4.44,
+    "length_z": 13.192
+   },
+   "texture_records": [
+    67,
+    91,
+    92,
+    119
+   ],
+   "materials": [
+    "p216_r067",
+    "p216_r091",
+    "p216_r092",
+    "p216_r119"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 2,
+   "flags_histogram": {
+    "08181000": 9
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r185_bus_blu.glb",
+   "preview": "previews/traffic_r185_bus_blu.png",
+   "resource": 185,
+   "name": "bus_blu",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    252,
+    270,
+    360,
+    378,
+    396,
+    403,
+    414,
+    421,
+    476,
+    487,
+    498,
+    553,
+    564,
+    575
+   ],
+   "axis_layout": "y_up",
+   "quads": 8,
+   "triangles": 16,
+   "size_m": {
+    "width_x": 2.204,
+    "height_y": 3.032,
+    "length_z": 4.568
+   },
+   "texture_records": [
+    67,
+    69
+   ],
+   "materials": [
+    "p216_r067",
+    "p216_r069"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 2,
+   "flags_histogram": {
+    "08181000": 8
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r186_tram_bianco_blu.glb",
+   "preview": "previews/traffic_r186_tram_bianco_blu.png",
+   "resource": 186,
+   "name": "tram_bianco_blu",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    234,
+    252,
+    270,
+    288,
+    342,
+    378,
+    414,
+    421,
+    498,
+    520,
+    443
+   ],
+   "axis_layout": "y_up",
+   "quads": 9,
+   "triangles": 18,
+   "size_m": {
+    "width_x": 2.7,
+    "height_y": 3.608,
+    "length_z": 6.292
+   },
+   "texture_records": [
+    70,
+    71,
+    72
+   ],
+   "materials": [
+    "p216_r070",
+    "p216_r071",
+    "p216_r072"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 4,
+   "flags_histogram": {
+    "08181000": 9
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r187_bus_rosso_bianco.glb",
+   "preview": "previews/traffic_r187_bus_rosso_bianco.png",
+   "resource": 187,
+   "name": "bus_rosso_bianco",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    234,
+    252,
+    270,
+    360,
+    414,
+    421,
+    476
+   ],
+   "axis_layout": "y_up",
+   "quads": 9,
+   "triangles": 18,
+   "size_m": {
+    "width_x": 2.472,
+    "height_y": 2.86,
+    "length_z": 6.816
+   },
+   "texture_records": [
+    73,
+    74,
+    75
+   ],
+   "materials": [
+    "p216_r073",
+    "p216_r074",
+    "p216_r075"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 0,
+   "flags_histogram": {
+    "08181000": 9
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r188_autobus_arancione.glb",
+   "preview": "previews/traffic_r188_autobus_arancione.png",
+   "resource": 188,
+   "name": "autobus_arancione",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    234,
+    252,
+    270,
+    288,
+    306,
+    324,
+    342,
+    360,
+    414,
+    421,
+    498,
+    520,
+    575
+   ],
+   "axis_layout": "y_up",
+   "quads": 5,
+   "triangles": 10,
+   "size_m": {
+    "width_x": 3.084,
+    "height_y": 3.936,
+    "length_z": 11.936
+   },
+   "texture_records": [
+    76,
+    77,
+    78
+   ],
+   "materials": [
+    "p216_r076",
+    "p216_r077",
+    "p216_r078"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 2,
+   "flags_histogram": {
+    "08181000": 5
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r189_pullman_monopoli.glb",
+   "preview": "previews/traffic_r189_pullman_monopoli.png",
+   "resource": 189,
+   "name": "pullman_monopoli",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 288,
+   "compatible_atlases": [
+    288,
+    342,
+    476
+   ],
+   "axis_layout": "y_up",
+   "quads": 9,
+   "triangles": 18,
+   "size_m": {
+    "width_x": 2.104,
+    "height_y": 2.768,
+    "length_z": 4.592
+   },
+   "texture_records": [
+    93,
+    94,
+    95
+   ],
+   "materials": [
+    "p288_r093",
+    "p288_r094",
+    "p288_r095"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 0,
+   "flags_histogram": {
+    "08181000": 9
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r190_auto_grigia.glb",
+   "preview": "previews/traffic_r190_auto_grigia.png",
+   "resource": 190,
+   "name": "auto_grigia",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 516,
+   "compatible_atlases": [
+    516,
+    527,
+    538,
+    549
+   ],
+   "axis_layout": "y_up",
+   "quads": 9,
+   "triangles": 18,
+   "size_m": {
+    "width_x": 2.104,
+    "height_y": 2.768,
+    "length_z": 4.592
+   },
+   "texture_records": [
+    45,
+    46,
+    48,
+    49
+   ],
+   "materials": [
+    "p516_r045",
+    "p516_r046",
+    "p516_r048",
+    "p516_r049"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 0,
+   "flags_histogram": {
+    "08181000": 9
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r191_bus_rosso_giallo.glb",
+   "preview": "previews/traffic_r191_bus_rosso_giallo.png",
+   "resource": 191,
+   "name": "bus_rosso_giallo",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 234,
+   "compatible_atlases": [],
+   "axis_layout": "y_up",
+   "quads": 9,
+   "triangles": 18,
+   "size_m": {
+    "width_x": 2.104,
+    "height_y": 2.768,
+    "length_z": 4.592
+   },
+   "texture_records": [
+    109,
+    110,
+    111
+   ],
+   "materials": [
+    "p234_r109",
+    "p234_r110",
+    "p234_r111"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 3,
+   "flags_histogram": {
+    "08181000": 9
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r192_chiosco_verde.glb",
+   "preview": "previews/traffic_r192_chiosco_verde.png",
+   "resource": 192,
+   "name": "chiosco_verde",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 234,
+   "compatible_atlases": [
+    234,
+    252,
+    288,
+    306,
+    324,
+    342,
+    360,
+    378,
+    396,
+    403,
+    414,
+    421,
+    476,
+    487,
+    498,
+    443
+   ],
+   "axis_layout": "y_up",
+   "quads": 10,
+   "triangles": 20,
+   "size_m": {
+    "width_x": 1.644,
+    "height_y": 2.044,
+    "length_z": 3.032
+   },
+   "texture_records": [
+    81,
+    82,
+    83,
+    85
+   ],
+   "materials": [
+    "p234_r081",
+    "p234_r082",
+    "p234_r083",
+    "p234_r085"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 9,
+   "flags_histogram": {
+    "08181000": 10
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r193_furgone_bianco_verde.glb",
+   "preview": "previews/traffic_r193_furgone_bianco_verde.png",
+   "resource": 193,
+   "name": "furgone_bianco_verde",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 234,
+   "compatible_atlases": [
+    234,
+    252,
+    288,
+    306,
+    324,
+    342,
+    360,
+    378,
+    396,
+    403,
+    414,
+    421,
+    487,
+    443
+   ],
+   "axis_layout": "y_up",
+   "quads": 12,
+   "triangles": 24,
+   "size_m": {
+    "width_x": 1.748,
+    "height_y": 2.336,
+    "length_z": 3.96
+   },
+   "texture_records": [
+    86,
+    87,
+    88,
+    89
+   ],
+   "materials": [
+    "p234_r086",
+    "p234_r087",
+    "p234_r088",
+    "p234_r089"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 4,
+   "flags_histogram": {
+    "08181000": 12
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r194_van_securita.glb",
+   "preview": "previews/traffic_r194_van_securita.png",
+   "resource": 194,
+   "name": "van_securita",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    234,
+    252,
+    270,
+    288,
+    306,
+    324,
+    342,
+    360,
+    378,
+    396,
+    403,
+    414,
+    421,
+    487,
+    498,
+    553,
+    564
+   ],
+   "axis_layout": "y_up",
+   "quads": 9,
+   "triangles": 18,
+   "size_m": {
+    "width_x": 2.104,
+    "height_y": 2.768,
+    "length_z": 4.592
+   },
+   "texture_records": [
+    50,
+    51,
+    53,
+    54
+   ],
+   "materials": [
+    "p216_r050",
+    "p216_r051",
+    "p216_r053",
+    "p216_r054"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 2,
+   "flags_histogram": {
+    "08181000": 9
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r195_monumento_aquila.glb",
+   "preview": "previews/traffic_r195_monumento_aquila.png",
+   "resource": 195,
+   "name": "monumento_aquila",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 527,
+   "compatible_atlases": [
+    527,
+    538
+   ],
+   "axis_layout": "y_up",
+   "quads": 10,
+   "triangles": 20,
+   "size_m": {
+    "width_x": 1.916,
+    "height_y": 1.756,
+    "length_z": 4.108
+   },
+   "texture_records": [
+    13,
+    14,
+    15
+   ],
+   "materials": [
+    "p527_r013",
+    "p527_r014",
+    "p527_r015"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 2,
+   "flags_histogram": {
+    "08181000": 10
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r196_auto_rossa.glb",
+   "preview": "previews/traffic_r196_auto_rossa.png",
+   "resource": 196,
+   "name": "auto_rossa",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    234,
+    252,
+    270,
+    288,
+    306,
+    324,
+    342,
+    360,
+    378,
+    396,
+    403,
+    414,
+    421,
+    476,
+    487,
+    498,
+    520,
+    553,
+    564,
+    575
+   ],
+   "axis_layout": "y_up",
+   "quads": 13,
+   "triangles": 26,
+   "size_m": {
+    "width_x": 1.768,
+    "height_y": 1.54,
+    "length_z": 4.368
+   },
+   "texture_records": [
+    22,
+    23,
+    24
+   ],
+   "materials": [
+    "p216_r022",
+    "p216_r023",
+    "p216_r024"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 0,
+   "flags_histogram": {
+    "08181000": 13
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r197_tram_giallo_nero.glb",
+   "preview": "previews/traffic_r197_tram_giallo_nero.png",
+   "resource": 197,
+   "name": "tram_giallo_nero",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    252,
+    306,
+    342,
+    360,
+    378,
+    396,
+    403,
+    414,
+    421,
+    476,
+    553,
+    564,
+    575,
+    443
+   ],
+   "axis_layout": "y_up",
+   "quads": 10,
+   "triangles": 20,
+   "size_m": {
+    "width_x": 1.488,
+    "height_y": 2.176,
+    "length_z": 5.78
+   },
+   "texture_records": [
+    55,
+    56,
+    57,
+    58
+   ],
+   "materials": [
+    "p216_r055",
+    "p216_r056",
+    "p216_r057",
+    "p216_r058"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 0,
+   "flags_histogram": {
+    "08181000": 10
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r198_furgone_giallo_turismo.glb",
+   "preview": "previews/traffic_r198_furgone_giallo_turismo.png",
+   "resource": 198,
+   "name": "furgone_giallo_turismo",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 288,
+   "compatible_atlases": [],
+   "axis_layout": "y_up",
+   "quads": 13,
+   "triangles": 26,
+   "size_m": {
+    "width_x": 1.928,
+    "height_y": 2.36,
+    "length_z": 3.884
+   },
+   "texture_records": [
+    101,
+    102,
+    103
+   ],
+   "materials": [
+    "p288_r101",
+    "p288_r102",
+    "p288_r103"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 4,
+   "flags_histogram": {
+    "08181000": 13
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r199_camion_px.glb",
+   "preview": "previews/traffic_r199_camion_px.png",
+   "resource": 199,
+   "name": "camion_px",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    234,
+    252,
+    270,
+    360,
+    378,
+    396,
+    403,
+    414,
+    421,
+    476,
+    487,
+    520,
+    575
+   ],
+   "axis_layout": "y_up",
+   "quads": 9,
+   "triangles": 18,
+   "size_m": {
+    "width_x": 2.104,
+    "height_y": 2.768,
+    "length_z": 4.592
+   },
+   "texture_records": [
+    60,
+    61,
+    62,
+    63
+   ],
+   "materials": [
+    "p216_r060",
+    "p216_r061",
+    "p216_r062",
+    "p216_r063"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 1,
+   "flags_histogram": {
+    "08181000": 9
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r200_taxi_giallo.glb",
+   "preview": "previews/traffic_r200_taxi_giallo.png",
+   "resource": 200,
+   "name": "taxi_giallo",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    234,
+    252,
+    270,
+    288,
+    306,
+    324,
+    342,
+    360,
+    396,
+    403,
+    476,
+    487,
+    498,
+    520,
+    564,
+    575
+   ],
+   "axis_layout": "y_up",
+   "quads": 13,
+   "triangles": 26,
+   "size_m": {
+    "width_x": 1.768,
+    "height_y": 1.54,
+    "length_z": 4.368
+   },
+   "texture_records": [
+    29,
+    30,
+    31
+   ],
+   "materials": [
+    "p216_r029",
+    "p216_r030",
+    "p216_r031"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 1,
+   "flags_histogram": {
+    "08181000": 13
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r201_auto_bianca_arancione.glb",
+   "preview": "previews/traffic_r201_auto_bianca_arancione.png",
+   "resource": 201,
+   "name": "auto_bianca_arancione",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 234,
+   "compatible_atlases": [
+    234,
+    252,
+    288,
+    306,
+    324,
+    342,
+    360,
+    378,
+    396,
+    403,
+    414,
+    421,
+    487,
+    443
+   ],
+   "axis_layout": "y_up",
+   "quads": 16,
+   "triangles": 32,
+   "size_m": {
+    "width_x": 1.752,
+    "height_y": 1.976,
+    "length_z": 4.296
+   },
+   "texture_records": [
+    87,
+    88,
+    89
+   ],
+   "materials": [
+    "p234_r087",
+    "p234_r088",
+    "p234_r089"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 0,
+   "flags_histogram": {
+    "08181000": 16
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r202_furgone_blu_giallo.glb",
+   "preview": "previews/traffic_r202_furgone_blu_giallo.png",
+   "resource": 202,
+   "name": "furgone_blu_giallo",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 360,
+   "compatible_atlases": [
+    360,
+    378,
+    396,
+    403,
+    414,
+    421
+   ],
+   "axis_layout": "y_up",
+   "quads": 12,
+   "triangles": 24,
+   "size_m": {
+    "width_x": 1.008,
+    "height_y": 2.052,
+    "length_z": 2.18
+   },
+   "texture_records": [
+    114,
+    116
+   ],
+   "materials": [
+    "p360_r114",
+    "p360_r116"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 0,
+   "flags_histogram": {
+    "08181000": 12
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r203_autobus_giallo.glb",
+   "preview": "previews/traffic_r203_autobus_giallo.png",
+   "resource": 203,
+   "name": "autobus_giallo",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    234,
+    252,
+    270,
+    288,
+    306,
+    324,
+    342,
+    360,
+    378,
+    396,
+    403,
+    414,
+    421,
+    476,
+    487,
+    498,
+    516,
+    520,
+    553,
+    527,
+    538,
+    549
+   ],
+   "axis_layout": "y_up",
+   "quads": 9,
+   "triangles": 18,
+   "size_m": {
+    "width_x": 1.988,
+    "height_y": 1.784,
+    "length_z": 3.356
+   },
+   "texture_records": [
+    33,
+    34,
+    35
+   ],
+   "materials": [
+    "p216_r033",
+    "p216_r034",
+    "p216_r035"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 6,
+   "flags_histogram": {
+    "08181000": 9
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r204_auto_viola.glb",
+   "preview": "previews/traffic_r204_auto_viola.png",
+   "resource": 204,
+   "name": "auto_viola",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 216,
+   "compatible_atlases": [
+    216,
+    234,
+    252,
+    270,
+    288,
+    306,
+    342,
+    360,
+    378,
+    396,
+    403,
+    414,
+    421,
+    476,
+    487,
+    498,
+    520,
+    553,
+    527,
+    538
+   ],
+   "axis_layout": "y_up",
+   "quads": 9,
+   "triangles": 18,
+   "size_m": {
+    "width_x": 1.988,
+    "height_y": 1.784,
+    "length_z": 3.356
+   },
+   "texture_records": [
+    37,
+    38,
+    39
+   ],
+   "materials": [
+    "p216_r037",
+    "p216_r038",
+    "p216_r039"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 2,
+   "flags_histogram": {
+    "08181000": 9
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r205_camion_bianco_rosso.glb",
+   "preview": "previews/traffic_r205_camion_bianco_rosso.png",
+   "resource": 205,
+   "name": "camion_bianco_rosso",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 306,
+   "compatible_atlases": [
+    306,
+    324,
+    487,
+    498,
+    443
+   ],
+   "axis_layout": "y_up",
+   "quads": 17,
+   "triangles": 34,
+   "size_m": {
+    "width_x": 1.62,
+    "height_y": 2.524,
+    "length_z": 4.78
+   },
+   "texture_records": [
+    0,
+    74,
+    88,
+    120,
+    121
+   ],
+   "materials": [
+    "p306_r000",
+    "p306_r074",
+    "p306_r088",
+    "p306_r120",
+    "p306_r121"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 0,
+   "flags_histogram": {
+    "08181000": 17
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r206_tram_bianco_rosso.glb",
+   "preview": "previews/traffic_r206_tram_bianco_rosso.png",
+   "resource": 206,
+   "name": "tram_bianco_rosso",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 306,
+   "compatible_atlases": [],
+   "axis_layout": "y_up",
+   "quads": 12,
+   "triangles": 24,
+   "size_m": {
+    "width_x": 2.004,
+    "height_y": 2.124,
+    "length_z": 3.336
+   },
+   "texture_records": [
+    81,
+    120,
+    121
+   ],
+   "materials": [
+    "p306_r081",
+    "p306_r120",
+    "p306_r121"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 2,
+   "flags_histogram": {
+    "08181000": 12
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r207_van_verde.glb",
+   "preview": "previews/traffic_r207_van_verde.png",
+   "resource": 207,
+   "name": "van_verde",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 476,
+   "compatible_atlases": [
+    476,
+    487,
+    498
+   ],
+   "axis_layout": "y_up",
+   "quads": 14,
+   "triangles": 22,
+   "size_m": {
+    "width_x": 1.928,
+    "height_y": 1.868,
+    "length_z": 3.8
+   },
+   "texture_records": [
+    125
+   ],
+   "materials": [
+    "p476_r125"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 0,
+   "flags_histogram": {
+    "08101000": 6,
+    "08181000": 8
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r208_taxi_bianco.glb",
+   "preview": "previews/traffic_r208_taxi_bianco.png",
+   "resource": 208,
+   "name": "taxi_bianco",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 553,
+   "compatible_atlases": [
+    553,
+    564,
+    575
+   ],
+   "axis_layout": "y_up",
+   "quads": 13,
+   "triangles": 26,
+   "size_m": {
+    "width_x": 2.868,
+    "height_y": 1.992,
+    "length_z": 8.496
+   },
+   "texture_records": [
+    105
+   ],
+   "materials": [
+    "p553_r105"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 2,
+   "flags_histogram": {
+    "08181000": 13
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r209_auto_blu_giallo.glb",
+   "preview": "previews/traffic_r209_auto_blu_giallo.png",
+   "resource": 209,
+   "name": "auto_blu_giallo",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 564,
+   "compatible_atlases": [
+    564,
+    575
+   ],
+   "axis_layout": "y_up",
+   "quads": 14,
+   "triangles": 28,
+   "size_m": {
+    "width_x": 2.212,
+    "height_y": 1.868,
+    "length_z": 5.304
+   },
+   "texture_records": [
+    17,
+    108,
+    126,
+    127
+   ],
+   "materials": [
+    "p564_r017",
+    "p564_r108",
+    "p564_r126",
+    "p564_r127"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 0,
+   "flags_histogram": {
+    "08181000": 14
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r210_auto_nera.glb",
+   "preview": "previews/traffic_r210_auto_nera.png",
+   "resource": 210,
+   "name": "auto_nera",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 520,
+   "compatible_atlases": [
+    520,
+    553
+   ],
+   "axis_layout": "y_up",
+   "quads": 12,
+   "triangles": 22,
+   "size_m": {
+    "width_x": 1.916,
+    "height_y": 1.936,
+    "length_z": 3.852
+   },
+   "texture_records": [
+    124
+   ],
+   "materials": [
+    "p520_r124"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 0,
+   "flags_histogram": {
+    "08101000": 2,
+    "08181000": 10
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  },
+  {
+   "file": "traffic_r211_autobus_rosso_doppio.glb",
+   "preview": "previews/traffic_r211_autobus_rosso_doppio.png",
+   "resource": 211,
+   "name": "autobus_rosso_doppio",
+   "kind": "traffic_vehicle",
+   "atlas_pack": 520,
+   "compatible_atlases": [
+    520,
+    553
+   ],
+   "axis_layout": "y_up",
+   "quads": 5,
+   "triangles": 10,
+   "size_m": {
+    "width_x": 3.084,
+    "height_y": 5.392,
+    "length_z": 11.592
+   },
+   "texture_records": [
+    123
+   ],
+   "materials": [
+    "p520_r123"
+   ],
+   "missing_polys": 0,
+   "clamped_uvs": 0,
+   "flags_histogram": {
+    "08181000": 4,
+    "0c241800": 1
+   },
+   "name_confidence": "low-medium (heuristic from texture content; 176 POLIZIA, 199 PX, 200 TAXI, 194 SECURITA, 189 MONOPOLI, 178 COTREX read on textures)"
+  }
+ ],
+ "race_scooters": [
+  {
+   "file": "scooter_rider_113_pizza_bianca.glb",
+   "preview": "previews/scooter_rider_113_pizza_bianca.png",
+   "name": "pizza_bianca",
+   "kind": "race_scooter_rider",
+   "texture_pack": 113,
+   "parts": [
+    {
+     "resource": 746,
+     "part": "body_rider",
+     "quads": 89
+    },
+    {
+     "resource": 747,
+     "part": "front_wheel",
+     "quads": 19
+    },
+    {
+     "resource": 748,
+     "part": "rear_wheel",
+     "quads": 19
+    }
+   ],
+   "quads": 127,
+   "triangles": 200,
+   "size_m": {
+    "width_x": 0.617,
+    "height_y": 1.75,
+    "length_z": 1.0
+   },
+   "scale_m_per_unit": 0.00304,
+   "texture_records": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8
+   ],
+   "livery_note": "kit 113: scooter verde/bianco, box PIZZA bianco",
+   "rotation_note": "glTF Y up, ground at Y=0; forward assumed +Z (verify yaw in scene)"
+  },
+  {
+   "file": "scooter_rider_122_pizza_blu.glb",
+   "preview": "previews/scooter_rider_122_pizza_blu.png",
+   "name": "pizza_blu",
+   "kind": "race_scooter_rider",
+   "texture_pack": 122,
+   "parts": [
+    {
+     "resource": 749,
+     "part": "body_rider",
+     "quads": 111
+    },
+    {
+     "resource": 750,
+     "part": "front_wheel",
+     "quads": 19
+    },
+    {
+     "resource": 751,
+     "part": "rear_wheel",
+     "quads": 19
+    }
+   ],
+   "quads": 149,
+   "triangles": 246,
+   "size_m": {
+    "width_x": 0.746,
+    "height_y": 1.75,
+    "length_z": 1.13
+   },
+   "scale_m_per_unit": 0.00287,
+   "texture_records": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    102
+   ],
+   "livery_note": "kit 122: scooter blu, casco giallo, box PIZZA rosso/blu",
+   "rotation_note": "glTF Y up, ground at Y=0; forward assumed +Z (verify yaw in scene)"
+  },
+  {
+   "file": "scooter_rider_131_monopoli.glb",
+   "preview": "previews/scooter_rider_131_monopoli.png",
+   "name": "monopoli",
+   "kind": "race_scooter_rider",
+   "texture_pack": 131,
+   "parts": [
+    {
+     "resource": 752,
+     "part": "body_rider",
+     "quads": 113
+    },
+    {
+     "resource": 753,
+     "part": "front_wheel",
+     "quads": 19
+    },
+    {
+     "resource": 754,
+     "part": "rear_wheel",
+     "quads": 0
+    }
+   ],
+   "quads": 132,
+   "triangles": 192,
+   "size_m": {
+    "width_x": 0.708,
+    "height_y": 1.75,
+    "length_z": 1.277
+   },
+   "scale_m_per_unit": 0.00313,
+   "texture_records": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "livery_note": "kit 131: scooter rosso, box MONOPOLI SERVICE",
+   "rotation_note": "glTF Y up, ground at Y=0; forward assumed +Z (verify yaw in scene)"
+  },
+  {
+   "file": "scooter_rider_140_radikal_taxi.glb",
+   "preview": "previews/scooter_rider_140_radikal_taxi.png",
+   "name": "radikal_taxi",
+   "kind": "race_scooter_rider",
+   "texture_pack": 140,
+   "parts": [
+    {
+     "resource": 755,
+     "part": "body_rider",
+     "quads": 104
+    },
+    {
+     "resource": 756,
+     "part": "front_wheel",
+     "quads": 19
+    },
+    {
+     "resource": 757,
+     "part": "rear_wheel",
+     "quads": 19
+    }
+   ],
+   "quads": 142,
+   "triangles": 213,
+   "size_m": {
+    "width_x": 0.766,
+    "height_y": 1.75,
+    "length_z": 1.213
+   },
+   "scale_m_per_unit": 0.00302,
+   "texture_records": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "livery_note": "kit 140: scooter rosso/giallo, livrea RADIKAL 555",
+   "rotation_note": "glTF Y up, ground at Y=0; forward assumed +Z (verify yaw in scene)"
+  },
+  {
+   "file": "scooter_rider_149_water_rat.glb",
+   "preview": "previews/scooter_rider_149_water_rat.png",
+   "name": "water_rat",
+   "kind": "race_scooter_rider",
+   "texture_pack": 149,
+   "parts": [
+    {
+     "resource": 758,
+     "part": "body_rider",
+     "quads": 120
+    },
+    {
+     "resource": 759,
+     "part": "front_wheel",
+     "quads": 19
+    },
+    {
+     "resource": 760,
+     "part": "rear_wheel",
+     "quads": 19
+    }
+   ],
+   "quads": 158,
+   "triangles": 262,
+   "size_m": {
+    "width_x": 0.635,
+    "height_y": 1.75,
+    "length_z": 1.082
+   },
+   "scale_m_per_unit": 0.0028,
+   "texture_records": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "livery_note": "kit 149: scooter blu, livrea WATER RAT / GLAMOUR",
+   "rotation_note": "glTF Y up, ground at Y=0; forward assumed +Z (verify yaw in scene)"
+  },
+  {
+   "file": "scooter_rider_158_argento.glb",
+   "preview": "previews/scooter_rider_158_argento.png",
+   "name": "argento",
+   "kind": "race_scooter_rider",
+   "texture_pack": 158,
+   "parts": [
+    {
+     "resource": 761,
+     "part": "body_rider",
+     "quads": 114
+    },
+    {
+     "resource": 762,
+     "part": "front_wheel",
+     "quads": 19
+    },
+    {
+     "resource": 763,
+     "part": "rear_wheel",
+     "quads": 19
+    }
+   ],
+   "quads": 152,
+   "triangles": 236,
+   "size_m": {
+    "width_x": 0.524,
+    "height_y": 1.75,
+    "length_z": 0.947
+   },
+   "scale_m_per_unit": 0.00279,
+   "texture_records": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "livery_note": "kit 158: scooter blu/bianco, pilota grigio",
+   "rotation_note": "glTF Y up, ground at Y=0; forward assumed +Z (verify yaw in scene)"
+  },
+  {
+   "file": "scooter_rider_167_radikal_bikers.glb",
+   "preview": "previews/scooter_rider_167_radikal_bikers.png",
+   "name": "radikal_bikers",
+   "kind": "race_scooter_rider",
+   "texture_pack": 167,
+   "parts": [
+    {
+     "resource": 764,
+     "part": "body_rider",
+     "quads": 101
+    },
+    {
+     "resource": 765,
+     "part": "front_wheel",
+     "quads": 19
+    },
+    {
+     "resource": 766,
+     "part": "rear_wheel",
+     "quads": 19
+    }
+   ],
+   "quads": 139,
+   "triangles": 212,
+   "size_m": {
+    "width_x": 0.657,
+    "height_y": 1.75,
+    "length_z": 1.067
+   },
+   "scale_m_per_unit": 0.0026,
+   "texture_records": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10
+   ],
+   "livery_note": "kit 167: livrea RADIKAL BIKERS bianco/verde/rosso",
+   "rotation_note": "glTF Y up, ground at Y=0; forward assumed +Z (verify yaw in scene)"
+  }
+ ],
+ "atlas_packs": {
+  "216": {
+   "world": 0,
+   "role": "per-world traffic vehicle atlas (128 records)"
+  },
+  "234": {
+   "world": 1,
+   "role": "per-world traffic vehicle atlas (128 records)"
+  },
+  "252": {
+   "world": 2,
+   "role": "per-world traffic vehicle atlas (128 records)"
+  },
+  "270": {
+   "world": 3,
+   "role": "per-world traffic vehicle atlas (128 records)"
+  },
+  "288": {
+   "world": 4,
+   "role": "per-world traffic vehicle atlas (128 records)"
+  },
+  "306": {
+   "world": 5,
+   "role": "per-world traffic vehicle atlas (128 records)"
+  },
+  "324": {
+   "world": 6,
+   "role": "per-world traffic vehicle atlas (128 records)"
+  },
+  "342": {
+   "world": 7,
+   "role": "per-world traffic vehicle atlas (128 records)"
+  },
+  "360": {
+   "world": 8,
+   "role": "per-world traffic vehicle atlas (128 records)"
+  },
+  "378": {
+   "world": 9,
+   "role": "per-world traffic vehicle atlas (128 records)"
+  }
+ }
+}

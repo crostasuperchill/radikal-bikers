@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "_doc": "Esempio di manifest AUDIO custom (relativo a /custom/audio/). Copialo in public/custom/audio/manifest.json e aggiungi \"audio\": \"audio/manifest.json\" in public/custom/manifest.json. I percorsi sono relativi a questo file. Vedi public/custom/audio/README.md.",
+  "music": {
+    "menu": { "url": "music/menu.ogg", "loop": true, "gain": 0.9 },
+    "race": { "url": "music/race.ogg", "loop": true, "gain": 1.0, "loopStart": 0, "loopEnd": 57.1 },
+    "results": "music/results.ogg",
+    "briefing": "music/briefing.ogg"
+  },
+  "sfx": {
+    "select": "sfx/select.wav",
+    "confirm": "sfx/confirm.wav",
+    "back": "sfx/back.wav",
+    "icon": "sfx/icon.wav",
+    "sec": "sfx/sec.wav",
+    "target": "sfx/target.wav",
+    "turbo": "sfx/turbo.wav",
+    "kick": "sfx/kick.wav",
+    "crash": "sfx/crash.wav",
+    "crash_boom": "sfx/crash_boom.wav",
+    "jump": "sfx/jump.wav",
+    "land": "sfx/land.wav",
+    "skid": "sfx/skid.wav",
+    "horn": "sfx/horn.wav",
+    "siren": "sfx/siren.wav",
+    "bell": "sfx/bell.wav",
+    "countdown": "sfx/countdown.wav",
+    "go": "sfx/go.wav",
+    "finish": "sfx/finish.wav",
+    "win": "sfx/win.wav",
+    "lose": "sfx/lose.wav"
+  },
+  "engine": { "loop": { "url": "loops/engine_loop.ogg", "gain": 1.0 }, "gain": 0.9 },
+  "kick": { "loop": "loops/kick_loop.ogg", "gain": 0.9 },
+  "turbo": { "loop": "loops/turbo_loop.ogg", "gain": 0.85 }
+}

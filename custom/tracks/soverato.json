@@ -1,0 +1,1087 @@
+{
+ "_comment": "SOVERATO — Perla dello Ionio (mappa custom, stile PS1). Ricerca e landmark: docs/city_soverato.md. Mare sempre a destra; 2 scorciatoie (Vico del Rosario, Scalinata della Matrice).",
+ "id": "soverato",
+ "name": "Lungomare Europa",
+ "levelName": "SOVERATO",
+ "deliveryIndex": 5,
+ "ingredientIndex": 0,
+ "brief": "Albert! Porta la pizza al peperoncino di Soverato sul lungomare: dal porto dei pescherecci sali al borgo della Matrice, attraversa la galleria Santicelli e corri fino al Teatro sul Mare. Occhio al mare... è sempre alla tua destra!",
+ "tip": "CONSIGLIO: TAGLIA IL CORSO NEL VICO DEL PORTO E SCENDI DAL BORGO DALLA SCALINATA DELLA MATRICE!",
+ "targetLap": 62,
+ "timeLimit": 78,
+ "musicVariant": "soverato",
+ "finishOffset": 9,
+ "playerStart": {
+  "s": 5,
+  "lat": -1.6
+ },
+ "rivalStart": {
+  "s": 11,
+  "lat": 2.2
+ },
+ "start": {
+  "x": 0,
+  "y": 0,
+  "z": 0,
+  "heading": 0
+ },
+ "segments": [
+  {
+   "t": "s",
+   "len": 140
+  },
+  {
+   "t": "c",
+   "ang": 28,
+   "r": 46
+  },
+  {
+   "t": "s",
+   "len": 74
+  },
+  {
+   "t": "c",
+   "ang": 78,
+   "r": 20
+  },
+  {
+   "t": "s",
+   "len": 82
+  },
+  {
+   "t": "c",
+   "ang": -32,
+   "r": 24
+  },
+  {
+   "t": "s",
+   "len": 46
+  },
+  {
+   "t": "c",
+   "ang": 74,
+   "r": 18
+  },
+  {
+   "t": "s",
+   "len": 58
+  },
+  {
+   "t": "c",
+   "ang": -104,
+   "r": 16,
+   "y": 2.0
+  },
+  {
+   "t": "s",
+   "len": 52,
+   "y": 4.2
+  },
+  {
+   "t": "c",
+   "ang": 152,
+   "r": 14,
+   "y": 6.8
+  },
+  {
+   "t": "s",
+   "len": 58,
+   "y": 9.8
+  },
+  {
+   "t": "c",
+   "ang": -58,
+   "r": 22,
+   "y": 12.2
+  },
+  {
+   "t": "s",
+   "len": 50,
+   "y": 13.0
+  },
+  {
+   "t": "c",
+   "ang": 160,
+   "r": 13,
+   "y": 13.4
+  },
+  {
+   "t": "s",
+   "len": 50,
+   "y": 13.4
+  },
+  {
+   "t": "c",
+   "ang": -72,
+   "r": 20,
+   "y": 11.2
+  },
+  {
+   "t": "s",
+   "len": 44,
+   "y": 8.2
+  },
+  {
+   "t": "s",
+   "len": 78,
+   "y": 5.8
+  },
+  {
+   "t": "c",
+   "ang": -18,
+   "r": 60,
+   "y": 5.4
+  },
+  {
+   "t": "c",
+   "ang": 56,
+   "r": 26,
+   "y": 4.6
+  },
+  {
+   "t": "s",
+   "len": 62,
+   "y": 3.4
+  },
+  {
+   "t": "c",
+   "ang": -52,
+   "r": 30,
+   "y": 2.0
+  },
+  {
+   "t": "s",
+   "len": 70,
+   "y": 0.9
+  },
+  {
+   "t": "c",
+   "ang": 62,
+   "r": 30,
+   "y": 0.4
+  },
+  {
+   "t": "s",
+   "len": 100
+  },
+  {
+   "t": "c",
+   "ang": -34,
+   "r": 36
+  },
+  {
+   "t": "s",
+   "len": 92
+  },
+  {
+   "t": "c",
+   "ang": 28,
+   "r": 40
+  },
+  {
+   "t": "s",
+   "len": 60
+  }
+ ],
+ "widths": [
+  {
+   "s": 0,
+   "hw": 9.6
+  },
+  {
+   "s": 180,
+   "hw": 9.2
+  },
+  {
+   "s": 240,
+   "hw": 8.2
+  },
+  {
+   "s": 263,
+   "hw": 7.6
+  },
+  {
+   "s": 300,
+   "hw": 7.4
+  },
+  {
+   "s": 395,
+   "hw": 7.4
+  },
+  {
+   "s": 420,
+   "hw": 7.8
+  },
+  {
+   "s": 478,
+   "hw": 7.8
+  },
+  {
+   "s": 495,
+   "hw": 7.0
+  },
+  {
+   "s": 675,
+   "hw": 6.8
+  },
+  {
+   "s": 690,
+   "hw": 7.2
+  },
+  {
+   "s": 840,
+   "hw": 7.2
+  },
+  {
+   "s": 850,
+   "hw": 7.6
+  },
+  {
+   "s": 900,
+   "hw": 6.8
+  },
+  {
+   "s": 968,
+   "hw": 7.0
+  },
+  {
+   "s": 990,
+   "hw": 8.0
+  },
+  {
+   "s": 1074,
+   "hw": 8.2
+  },
+  {
+   "s": 1090,
+   "hw": 7.8
+  },
+  {
+   "s": 1180,
+   "hw": 7.8
+  },
+  {
+   "s": 1206,
+   "hw": 8.4
+  },
+  {
+   "s": 1325,
+   "hw": 8.2
+  },
+  {
+   "s": 1340,
+   "hw": 7.8
+  },
+  {
+   "s": 1497,
+   "hw": 7.6
+  }
+ ],
+ "zones": [
+  {
+   "from": 0,
+   "to": 263.7,
+   "type": "city",
+   "hw": 9.2,
+   "mood": "bright",
+   "style": "classic",
+   "label": "Lungomare Europa Nord"
+  },
+  {
+   "from": 263.7,
+   "to": 405.1,
+   "type": "city",
+   "hw": 7.4,
+   "mood": "bright",
+   "style": "classic",
+   "label": "Corso Umberto I"
+  },
+  {
+   "from": 405.1,
+   "to": 486.4,
+   "type": "city",
+   "hw": 7.8,
+   "mood": "golden",
+   "style": "classic",
+   "label": "Porto – Molo pescherecci"
+  },
+  {
+   "from": 486.4,
+   "to": 684.8,
+   "type": "hill",
+   "hw": 6.9,
+   "mood": "bright",
+   "style": "pink",
+   "label": "Salita a Soverato Superiore"
+  },
+  {
+   "from": 684.8,
+   "to": 846.2,
+   "type": "hilltop",
+   "hw": 7.2,
+   "mood": "bright",
+   "style": "classic",
+   "label": "Soverato Superiore – Matrice"
+  },
+  {
+   "from": 846.2,
+   "to": 890.2,
+   "type": "hill",
+   "hw": 7.6,
+   "mood": "golden",
+   "style": "pink",
+   "label": "Discesa panoramica"
+  },
+  {
+   "from": 890.2,
+   "to": 968.2,
+   "type": "tunnel",
+   "hw": 6.9,
+   "mood": "tunnel",
+   "variant": 1,
+   "label": "Galleria Santicelli"
+  },
+  {
+   "from": 968.2,
+   "to": 1074.5,
+   "type": "highway",
+   "hw": 8.1,
+   "mood": "golden",
+   "label": "Via Panoramica – Giardino Santicelli"
+  },
+  {
+   "from": 1074.5,
+   "to": 1204.2,
+   "type": "city",
+   "hw": 7.8,
+   "mood": "sunset",
+   "style": "classic",
+   "label": "Ponte sul Beltrame"
+  },
+  {
+   "from": 1204.2,
+   "to": 1325.6,
+   "type": "city",
+   "hw": 8.3,
+   "mood": "sunset",
+   "style": "classic",
+   "label": "Lungomare Sud"
+  },
+  {
+   "from": 1325.6,
+   "to": 1497.1,
+   "type": "final",
+   "hw": 7.7,
+   "mood": "sunset",
+   "style": "classic",
+   "label": "Teatro sul Mare"
+  }
+ ],
+ "mood": {
+  "golden": {
+   "skyTop": "#2f7fc8",
+   "skyBot": "#f7d58a",
+   "fog": "#e8c890",
+   "fogNear": 75,
+   "fogFar": 232,
+   "hemi": 1.35,
+   "sun": 1.6,
+   "ambient": 0.62
+  },
+  "sunset": {
+   "skyTop": "#2a2a7c",
+   "skyBot": "#f58a4a",
+   "fog": "#8a5a86",
+   "fogNear": 65,
+   "fogFar": 215,
+   "hemi": 1.2,
+   "sun": 1.35,
+   "ambient": 0.65
+  }
+ },
+ "branches": [
+  {
+   "name": "Vico del Porto",
+   "forkS": 336,
+   "mergeS": 436,
+   "forkLat": 3.6,
+   "mergeLat": 3.4,
+   "gate": 2.2,
+   "hw": 3.2,
+   "counts": true,
+   "surface": "alley",
+   "rampS": 20,
+   "save": 8,
+   "ctrl": [
+    {
+     "ds": 20,
+     "lat": 5.5
+    },
+    {
+     "ds": 46,
+     "lat": 8.0
+    },
+    {
+     "ds": 72,
+     "lat": 8.0
+    },
+    {
+     "ds": 94,
+     "lat": 5.5
+    }
+   ]
+  },
+  {
+   "name": "Scalinata della Matrice",
+   "forkS": 738,
+   "mergeS": 804,
+   "forkLat": 3.4,
+   "mergeLat": 3.0,
+   "gate": 2.0,
+   "hw": 3.0,
+   "counts": true,
+   "surface": "alley",
+   "rampS": 14,
+   "save": 6,
+   "ctrl": [
+    {
+     "ds": 12,
+     "lat": 9.0
+    },
+    {
+     "ds": 33,
+     "lat": 12.0
+    },
+    {
+     "ds": 54,
+     "lat": 9.0
+    }
+   ]
+  }
+ ],
+ "ramps": [
+  {
+   "path": 1,
+   "s": 20,
+   "lat": 0,
+   "width": 4.0,
+   "length": 5.2,
+   "height": 1.1,
+   "color": "#8e4e26"
+  },
+  {
+   "path": 2,
+   "s": 14,
+   "lat": 0,
+   "width": 3.8,
+   "length": 5.0,
+   "height": 1.0,
+   "color": "#8e4e26"
+  }
+ ],
+ "powerups": [
+  {
+   "path": 0,
+   "s": 40,
+   "lat": 1.6,
+   "type": "money"
+  },
+  {
+   "path": 0,
+   "s": 110,
+   "lat": -1.8,
+   "type": "time"
+  },
+  {
+   "path": 0,
+   "s": 175,
+   "lat": 1.4,
+   "type": "turbo"
+  },
+  {
+   "path": 0,
+   "s": 250,
+   "lat": -1.2,
+   "type": "money"
+  },
+  {
+   "path": 0,
+   "s": 300,
+   "lat": 1.2,
+   "type": "joker"
+  },
+  {
+   "path": 0,
+   "s": 360,
+   "lat": -1.4,
+   "type": "kick"
+  },
+  {
+   "path": 0,
+   "s": 432,
+   "lat": 1.2,
+   "type": "money"
+  },
+  {
+   "path": 0,
+   "s": 470,
+   "lat": -1.2,
+   "type": "time"
+  },
+  {
+   "path": 0,
+   "s": 520,
+   "lat": 1.0,
+   "type": "turbo"
+  },
+  {
+   "path": 0,
+   "s": 560,
+   "lat": -1.0,
+   "type": "joker"
+  },
+  {
+   "path": 0,
+   "s": 600,
+   "lat": 1.0,
+   "type": "kick"
+  },
+  {
+   "path": 0,
+   "s": 630,
+   "lat": -1.0,
+   "type": "money"
+  },
+  {
+   "path": 0,
+   "s": 668,
+   "lat": 1.0,
+   "type": "time"
+  },
+  {
+   "path": 0,
+   "s": 706,
+   "lat": -1.0,
+   "type": "turbo"
+  },
+  {
+   "path": 0,
+   "s": 726,
+   "lat": 1.0,
+   "type": "joker"
+  },
+  {
+   "path": 0,
+   "s": 790,
+   "lat": -1.2,
+   "type": "time"
+  },
+  {
+   "path": 0,
+   "s": 812,
+   "lat": 1.2,
+   "type": "money"
+  },
+  {
+   "path": 0,
+   "s": 866,
+   "lat": -1.2,
+   "type": "joker"
+  },
+  {
+   "path": 0,
+   "s": 882,
+   "lat": 1.0,
+   "type": "kick"
+  },
+  {
+   "path": 0,
+   "s": 935,
+   "lat": -1.6,
+   "type": "joker"
+  },
+  {
+   "path": 0,
+   "s": 955,
+   "lat": 1.4,
+   "type": "money"
+  },
+  {
+   "path": 0,
+   "s": 1000,
+   "lat": -1.6,
+   "type": "turbo"
+  },
+  {
+   "path": 0,
+   "s": 1030,
+   "lat": 1.6,
+   "type": "time"
+  },
+  {
+   "path": 0,
+   "s": 1060,
+   "lat": -1.4,
+   "type": "money"
+  },
+  {
+   "path": 0,
+   "s": 1092,
+   "lat": 1.2,
+   "type": "kick"
+  },
+  {
+   "path": 0,
+   "s": 1130,
+   "lat": -1.2,
+   "type": "time"
+  },
+  {
+   "path": 0,
+   "s": 1165,
+   "lat": 1.2,
+   "type": "turbo"
+  },
+  {
+   "path": 0,
+   "s": 1195,
+   "lat": -1.2,
+   "type": "money"
+  },
+  {
+   "path": 0,
+   "s": 1225,
+   "lat": 1.6,
+   "type": "joker"
+  },
+  {
+   "path": 0,
+   "s": 1258,
+   "lat": -1.6,
+   "type": "time"
+  },
+  {
+   "path": 0,
+   "s": 1288,
+   "lat": 1.4,
+   "type": "turbo"
+  },
+  {
+   "path": 0,
+   "s": 1315,
+   "lat": -1.2,
+   "type": "money"
+  },
+  {
+   "path": 0,
+   "s": 1345,
+   "lat": 1.2,
+   "type": "kick"
+  },
+  {
+   "path": 0,
+   "s": 1378,
+   "lat": -1.2,
+   "type": "time"
+  },
+  {
+   "path": 0,
+   "s": 1408,
+   "lat": 1.2,
+   "type": "turbo"
+  },
+  {
+   "path": 0,
+   "s": 1436,
+   "lat": -1.2,
+   "type": "joker"
+  },
+  {
+   "path": 0,
+   "s": 1458,
+   "lat": 1.2,
+   "type": "time"
+  },
+  {
+   "path": 0,
+   "s": 1472,
+   "lat": -1.4,
+   "type": "money"
+  },
+  {
+   "path": 1,
+   "s": 26,
+   "lat": -0.2,
+   "y": 2.3,
+   "type": "ingredient"
+  },
+  {
+   "path": 1,
+   "s": 34,
+   "lat": 0.4,
+   "type": "turbo"
+  },
+  {
+   "path": 2,
+   "s": 20,
+   "lat": -0.2,
+   "y": 2.2,
+   "type": "ingredient"
+  },
+  {
+   "path": 2,
+   "s": 28,
+   "lat": 0.3,
+   "type": "joker"
+  }
+ ],
+ "traffic": [
+  {
+   "s": 40,
+   "lat": -1.6,
+   "kind": "motorino",
+   "variant": "azzurro",
+   "speed": 12
+  },
+  {
+   "s": 62,
+   "lat": -2.4,
+   "kind": "van",
+   "variant": "plain",
+   "speed": 10,
+   "color": "#8fc4d9"
+  },
+  {
+   "s": 88,
+   "lat": 2.0,
+   "kind": "ape",
+   "variant": "verde",
+   "speed": 8.5,
+   "label": "peperoncini"
+  },
+  {
+   "s": 128,
+   "lat": 2.2,
+   "kind": "car",
+   "variant": "sedan",
+   "speed": 11,
+   "color": "#c9382e"
+  },
+  {
+   "s": 150,
+   "lat": 1.6,
+   "kind": "bus",
+   "speed": 7.5,
+   "label": "SOVERATO - CATANZARO"
+  },
+  {
+   "s": 196,
+   "lat": -2.0,
+   "kind": "car",
+   "variant": "hatch",
+   "speed": 10,
+   "color": "#f2c62e"
+  },
+  {
+   "s": 214,
+   "lat": -2.0,
+   "kind": "motorino",
+   "variant": "bianco",
+   "speed": 12.5
+  },
+  {
+   "s": 246,
+   "lat": 1.8,
+   "kind": "ape",
+   "speed": 8.5,
+   "label": "pesce"
+  },
+  {
+   "s": 282,
+   "lat": 1.4,
+   "kind": "ape",
+   "speed": 8.8,
+   "label": "pesce"
+  },
+  {
+   "s": 318,
+   "lat": 1.4,
+   "kind": "car",
+   "variant": "sedan",
+   "speed": 10,
+   "color": "#f2f0e6"
+  },
+  {
+   "s": 338,
+   "lat": -1.8,
+   "kind": "motorino",
+   "variant": "rosso",
+   "speed": 11.5
+  },
+  {
+   "s": 374,
+   "lat": -1.4,
+   "kind": "ape",
+   "variant": "bianco",
+   "speed": 8.2,
+   "label": "limoni"
+  },
+  {
+   "s": 398,
+   "lat": 1.6,
+   "kind": "motorino",
+   "variant": "azzurro",
+   "speed": 12
+  },
+  {
+   "s": 444,
+   "lat": 1.6,
+   "kind": "ape",
+   "speed": 8.0,
+   "label": "pesce"
+  },
+  {
+   "s": 474,
+   "lat": -1.6,
+   "kind": "motorino",
+   "variant": "bianco",
+   "speed": 11
+  },
+  {
+   "s": 508,
+   "lat": 1.2,
+   "kind": "car",
+   "variant": "hatch",
+   "speed": 9,
+   "color": "#f2f0e6"
+  },
+  {
+   "s": 540,
+   "lat": 1.2,
+   "kind": "ape",
+   "variant": "verde",
+   "speed": 7.6,
+   "label": "peperoncini"
+  },
+  {
+   "s": 575,
+   "lat": 1.0,
+   "kind": "motorino",
+   "variant": "azzurro",
+   "speed": 10.5
+  },
+  {
+   "s": 616,
+   "lat": -1.0,
+   "kind": "ape",
+   "speed": 7.2,
+   "label": "pesce"
+  },
+  {
+   "s": 640,
+   "lat": -1.0,
+   "kind": "car",
+   "variant": "hatch",
+   "speed": 8,
+   "color": "#c9382e"
+  },
+  {
+   "s": 660,
+   "lat": -1.0,
+   "kind": "motorino",
+   "variant": "rosso",
+   "speed": 10
+  },
+  {
+   "s": 704,
+   "lat": 1.0,
+   "kind": "car",
+   "variant": "hatch",
+   "speed": 8,
+   "color": "#f2f0e6"
+  },
+  {
+   "s": 756,
+   "lat": 1.2,
+   "kind": "ape",
+   "variant": "bianco",
+   "speed": 8.0,
+   "label": "limoni"
+  },
+  {
+   "s": 772,
+   "lat": -1.2,
+   "kind": "van",
+   "variant": "plain",
+   "speed": 8,
+   "color": "#f2f0e6"
+  },
+  {
+   "s": 820,
+   "lat": 1.2,
+   "kind": "motorino",
+   "variant": "azzurro",
+   "speed": 10
+  },
+  {
+   "s": 1008,
+   "lat": 1.2,
+   "kind": "bus",
+   "speed": 8.0,
+   "label": "SOVERATO - CATANZARO"
+  },
+  {
+   "s": 1052,
+   "lat": -1.4,
+   "kind": "ape",
+   "speed": 9.0,
+   "label": "pesce"
+  },
+  {
+   "s": 1068,
+   "lat": 1.4,
+   "kind": "motorino",
+   "variant": "rosso",
+   "speed": 11
+  },
+  {
+   "s": 1118,
+   "lat": 1.2,
+   "kind": "ape",
+   "variant": "verde",
+   "speed": 10.0,
+   "label": "peperoncini"
+  },
+  {
+   "s": 1140,
+   "lat": -1.2,
+   "kind": "car",
+   "variant": "sedan",
+   "speed": 11,
+   "color": "#8fc4d9"
+  },
+  {
+   "s": 1158,
+   "lat": -1.2,
+   "kind": "motorino",
+   "variant": "bianco",
+   "speed": 11.5
+  },
+  {
+   "s": 1192,
+   "lat": 1.3,
+   "kind": "motorino",
+   "variant": "azzurro",
+   "speed": 11.0
+  },
+  {
+   "s": 1250,
+   "lat": 1.5,
+   "kind": "bus",
+   "speed": 8.5,
+   "label": "SOVERATO - CATANZARO"
+  },
+  {
+   "s": 1272,
+   "lat": 1.8,
+   "kind": "van",
+   "variant": "plain",
+   "speed": 10,
+   "color": "#8fc4d9"
+  },
+  {
+   "s": 1296,
+   "lat": -1.8,
+   "kind": "ape",
+   "speed": 10.0,
+   "label": "pesce"
+  },
+  {
+   "s": 1318,
+   "lat": 1.5,
+   "kind": "motorino",
+   "variant": "rosso",
+   "speed": 12.0
+  },
+  {
+   "s": 1362,
+   "lat": 1.6,
+   "kind": "car",
+   "variant": "hatch",
+   "speed": 10,
+   "color": "#f2c62e"
+  },
+  {
+   "s": 1386,
+   "lat": -1.4,
+   "kind": "ape",
+   "variant": "verde",
+   "speed": 10.0,
+   "label": "peperoncini"
+  },
+  {
+   "s": 1416,
+   "lat": -1.4,
+   "kind": "van",
+   "variant": "plain",
+   "speed": 10,
+   "color": "#f2f0e6"
+  },
+  {
+   "s": 1432,
+   "lat": 1.3,
+   "kind": "motorino",
+   "variant": "azzurro",
+   "speed": 12.0
+  },
+  {
+   "s": 1464,
+   "lat": -1.4,
+   "kind": "motorino",
+   "variant": "bianco",
+   "speed": 11.0
+  }
+ ],
+ "noBuild": [
+  {
+   "side": 1,
+   "from": 0,
+   "to": 264
+  },
+  {
+   "side": 1,
+   "from": 404,
+   "to": 488
+  },
+  {
+   "side": -1,
+   "from": 688,
+   "to": 842
+  },
+  {
+   "side": 1,
+   "from": 686,
+   "to": 846
+  },
+  {
+   "side": -1,
+   "from": 968,
+   "to": 1076
+  },
+  {
+   "side": 1,
+   "from": 968,
+   "to": 1496
+  },
+  {
+   "side": -1,
+   "from": 1236,
+   "to": 1284
+  },
+  {
+   "side": 1,
+   "from": 1326,
+   "to": 1462
+  }
+ ]
+}

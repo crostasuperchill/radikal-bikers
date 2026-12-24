@@ -1,0 +1,66 @@
+{
+  "id": "./",
+  "name": "Radikal Bikers",
+  "short_name": "Radikal Bikers",
+  "description": "Remake web del classico arcade Radikal Bikers: consegne in scooter nella Milano degli anni '90, sei fattorini, gare 1-4 più tracciati custom (Torino, Soverato).",
+  "lang": "it",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0708",
+  "theme_color": "#0a0708",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Gara 1 — Margherita (Milano)",
+      "short_name": "Margherita",
+      "description": "Parti subito dalla Gara 1: Via Veneto, Milano.",
+      "url": "./?race=1&char=albert",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Gara 6 — Soverato",
+      "short_name": "Soverato",
+      "description": "Parti subito dal tracciato custom di Soverato.",
+      "url": "./?race=6&char=albert",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Contenuti custom — Radikal Bikers Web",
+  "_doc": "Manifest dei contenuti custom. Vedi docs/custom_content.md e docs/authoring_guide.md. I percorsi sono relativi a /custom/. Per attivare audio/modelli/skin copia i rispettivi *.example.json in *.json e aggiungi le sezioni qui sotto (vedi _esempi).",
+  "tracks": [
+    "tracks/esempio_torino.json",
+    "tracks/soverato.json"
+  ],
+  "audio": "audio/manifest.json",
+  "models": "models/manifest.json",
+  "_esempi": {
+    "audio": "audio/manifest.json",
+    "models": "models/manifest.json",
+    "skins": "skins/skins.json"
+  }
+}

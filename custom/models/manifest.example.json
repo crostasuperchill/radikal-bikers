@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "_doc": "Esempio di manifest MODELLI custom (relativo a /custom/models/). Copialo in public/custom/models/manifest.json e aggiungi \"models\": \"models/manifest.json\" in public/custom/manifest.json. Vedi public/custom/models/README.md.",
+  "models": [
+    {
+      "kind": "scooter",
+      "key": "player",
+      "_nota": "sostituisce la moto del giocatore (createScooter isRival:false). Richiede i nodi LeanGroup, WheelFront, WheelRear, Torso, LegR…",
+      "url": "esempio_scooter.glb",
+      "options": { "materials": "lambert", "autoScale": false }
+    },
+    {
+      "kind": "scooter",
+      "key": "rival",
+      "url": "esempio_scooter.glb",
+      "options": { "materials": "lambert", "autoScale": false }
+    },
+    {
+      "kind": "vehicle",
+      "key": "car:taxi",
+      "_nota": "chiavi veicolo: car:hatch, car:sedan, car:taxi, van:plain, van:poste, van:pizza, truck:px, truck:garbage, truck:orange",
+      "url": "auto.glb",
+      "options": { "vehicleKind": "car", "autoScale": true, "materials": "lambert" }
+    },
+    {
+      "kind": "vehicle",
+      "key": "ape:verde",
+      "_nota": "kind di traffico custom: ape/bus/motorino (vedi custom_content.md §5.1). Chiave = vehicleKey(kind, variant): ape:ape (default), ape:verde, bus:bus, motorino:motorino, motorino:azzurro…",
+      "url": "ape_verde.glb",
+      "options": { "vehicleKind": "ape", "materials": "lambert" }
+    },
+    {
+      "kind": "vehicle",
+      "key": "bus:bus",
+      "url": "bus.glb",
+      "options": { "vehicleKind": "bus", "materials": "lambert" }
+    },
+    {
+      "kind": "figure",
+      "key": "paolo",
+      "url": "paolo.glb",
+      "options": { "materials": "lambert", "autoScale": "height", "rotateY": 0 }
+    }
+  ]
+}

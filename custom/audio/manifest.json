@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "_doc": "Manifest audio custom (relativo a /custom/audio/). Referenziato da public/custom/manifest.json (\"audio\": \"audio/manifest.json\"). Le chiavi musica per tracciato sono `race<musicVariant>` (es. musicVariant:\"soverato\" -> racesoverato), come chiamate da game.js: audio.startMusic('race', def.musicVariant). Vedi docs/custom_content.md §6 e docs/authoring_guide.md §(c).",
+  "_credits": "Tarantella Ionio Ska — brano originale sintetizzato (numpy) per questo progetto, CC0.",
+  "music": {
+    "racesoverato": {
+      "url": "music/soverato.ogg",
+      "loop": true,
+      "gain": 0.85,
+      "loopStart": 0,
+      "loopEnd": 50.526
+    }
+  }
+}

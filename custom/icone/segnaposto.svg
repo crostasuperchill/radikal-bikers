@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" shape-rendering="crispEdges">
+  <!-- Segnaposto icona PS1-style 64x64 logici (pixel 2x). Sostituisci con la tua icona 64x64 o 128x128 PNG. -->
+  <rect width="128" height="128" fill="#17134f"/>
+  <rect x="8" y="8" width="112" height="112" fill="none" stroke="#ffe24a" stroke-width="4"/>
+  <rect x="20" y="20" width="88" height="88" fill="#2a7d5f"/>
+  <rect x="28" y="72" width="72" height="28" fill="#f6f3e9"/>
+  <rect x="28" y="72" width="72" height="6" fill="#c82a2a"/>
+  <rect x="34" y="84" width="60" height="4" fill="#22242c"/>
+  <rect x="34" y="92" width="40" height="4" fill="#22242c"/>
+  <!-- pizza -->
+  <rect x="44" y="28" width="40" height="8" fill="#f2c230"/>
+  <rect x="40" y="36" width="48" height="24" fill="#f2c230"/>
+  <rect x="48" y="44" width="8" height="8" fill="#c82a2a"/>
+  <rect x="64" y="40" width="8" height="8" fill="#c82a2a"/>
+  <rect x="74" y="50" width="8" height="8" fill="#c82a2a"/>
+  <rect x="52" y="52" width="8" height="8" fill="#2e8b3d"/>
+  <rect x="68" y="54" width="6" height="6" fill="#2e8b3d"/>
+  <text x="64" y="116" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="14" fill="#ffe24a">ICONA</text>
+</svg>
