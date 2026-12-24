@@ -1,0 +1,94 @@
+{
+ "round": "R6-ROMSCENE",
+ "world": 0,
+ "name": "MARGHERITA (level 1 / world 0)",
+ "source": {
+  "archive": "rom/iso_files/DATA.BIN",
+  "exe_resource_table": "rom/iso_files/SLES_019.43@0x38bdc (832 x {u32 offset,u32 size})",
+  "geometry_resource": 213,
+  "texture_pack_resource": 212,
+  "geometry_offset": 2093328,
+  "geometry_size": 335816,
+  "texture_offset": 1744896,
+  "texture_size": 348426,
+  "world0_table": "overlay 818 rel 0x5a854 stride 0x6c: group1=[212,213,214,215] group2=[218,216,217,220,221,222,219] group3=[225,223,224,227,228,229,226]"
+ },
+ "units": {
+  "source": "1 unit = 1 cm (assumed; world span 1188.7 m x 1339.6 m)",
+  "gltf": "metres, Y up (PS1 Y-down negated), origin = world bbox centre X/Z"
+ },
+ "geometry": {
+  "tiles": 131,
+  "tiles_count_verified": 131,
+  "polygons": 3960,
+  "triangles": 7620,
+  "textures_used": 49,
+  "materials": 49,
+  "primitives_codes": {
+   "0x2c": 3570,
+   "0x3c": 90,
+   "0x24": 296,
+   "0x34": 4
+  },
+  "flags": {
+   "08181000": 2301,
+   "08181001": 1269,
+   "08101000": 157,
+   "08101001": 139,
+   "0c241801": 45,
+   "0c241800": 45,
+   "0c181801": 3,
+   "0c181800": 1
+  },
+  "tile_grid": {
+   "rows": 15,
+   "cols": 17,
+   "cell_w": 8192,
+   "cell_h": 8192
+  }
+ },
+ "world_cm": {
+  "x": [
+   -59389,
+   59477
+  ],
+  "y_ps1_down": [
+   -7826,
+   2963
+  ],
+  "z": [
+   -68018,
+   65939
+  ]
+ },
+ "files": {
+  "glb": "level1_r213_margherita.glb",
+  "topdown_map": "level1_map_topdown.png",
+  "previews": [
+   "aerial_ne.png",
+   "aerial_nw.png",
+   "aerial_se.png",
+   "aerial_sw.png",
+   "street_tile000_r00c00.png",
+   "street_tile001_r00c01.png",
+   "street_tile002_r00c02.png",
+   "street_tile110_r12c13.png",
+   "street_tile114_r13c03.png"
+  ],
+  "textures_png_local": "rom/extracted/r6/tex212/ (r000..r054)",
+  "geometry_json_local": "rom/extracted/r6/level1_geometry.json",
+  "world_blocks_json_local": "rom/extracted/r6/world_blocks.json (probe_world_blocks.py)"
+ },
+ "other_world0_resources": {
+  "212": "surface pack, 55 records, all non-empty: world 0 textures (this file)",
+  "214": "57716 B path/graph (NOT decoded; opaque fixed-stride records)",
+  "215": "405000 B nibble mask (0xff=400931, 0x00=2210, 0xf0=981, 0x0f=878) drive/collision mask",
+  "218/225": "object tables (69/70 x {u32 id,u32 off,u32 size,u32 flags}) for 219/226",
+  "219/226": "object packs: 1258/1267 polys in 69/70 blocks (226 = 219 + block id152, 828 B); textured by 216/217",
+  "216/217": "texture packs for objects: 216 = vehicle atlas (128 recs, 65 non-empty), 217 = props/signs (102 recs, 32 non-empty)",
+  "220": "7492 B mixed placement/decor stream (partially decoded, see world_blocks.json)",
+  "221": "3460 B: u32 count=108, 32-byte records with absolute world (x,z,y) cm + object id (107/108 match table 218 ids)",
+  "222": "132 B: u32 count=8, 8 x 4 s32 (pairs of x,z points; hypothesis camera/zone pairs)",
+  "223/224/227/229": "byte-identical copies of 216/217/220/222; 228 differs from 221 slightly; 226 = 219 + 1 block"
+ }
+}
