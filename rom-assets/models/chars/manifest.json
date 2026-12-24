@@ -1,0 +1,130 @@
+{
+ "note": "PS1 character-select riders r698..r703, pack 697, r5: UV2/UV3 bow-tie fix + complete 16-part parse; built by tools/build_chars_r5.py",
+ "texture_pack": 697,
+ "ps1_order": [
+  "paolo",
+  "sofia",
+  "gus",
+  "mbelle",
+  "noodles",
+  "albert"
+ ],
+ "characters": [
+  {
+   "id": "paolo",
+   "file": "char_paolo.glb",
+   "resource": 699,
+   "quads": 282,
+   "triangles": 522,
+   "parts": 16,
+   "quads_uv2_uv3_swapped": 237,
+   "quads_skipped_unmapped": 1,
+   "materials": [
+    "697:0",
+    "697:1"
+   ],
+   "size_m": {
+    "width_x": 0.706,
+    "height_y": 1.895
+   },
+   "ps1_order": 0
+  },
+  {
+   "id": "sofia",
+   "file": "char_sofia.glb",
+   "resource": 698,
+   "quads": 361,
+   "triangles": 590,
+   "parts": 16,
+   "quads_uv2_uv3_swapped": 155,
+   "quads_skipped_unmapped": 0,
+   "materials": [
+    "697:1"
+   ],
+   "size_m": {
+    "width_x": 0.85,
+    "height_y": 1.905
+   },
+   "ps1_order": 1
+  },
+  {
+   "id": "gus",
+   "file": "char_gus.glb",
+   "resource": 703,
+   "quads": 289,
+   "triangles": 539,
+   "parts": 16,
+   "quads_uv2_uv3_swapped": 169,
+   "quads_skipped_unmapped": 0,
+   "materials": [
+    "697:1",
+    "697:4",
+    "697:9"
+   ],
+   "size_m": {
+    "width_x": 0.851,
+    "height_y": 1.859
+   },
+   "ps1_order": 2
+  },
+  {
+   "id": "mbelle",
+   "file": "char_mbelle.glb",
+   "resource": 701,
+   "quads": 289,
+   "triangles": 540,
+   "parts": 16,
+   "quads_uv2_uv3_swapped": 220,
+   "quads_skipped_unmapped": 0,
+   "materials": [
+    "697:0",
+    "697:5",
+    "697:7"
+   ],
+   "size_m": {
+    "width_x": 0.812,
+    "height_y": 1.898
+   },
+   "ps1_order": 3
+  },
+  {
+   "id": "noodles",
+   "file": "char_noodles.glb",
+   "resource": 700,
+   "quads": 310,
+   "triangles": 567,
+   "parts": 16,
+   "quads_uv2_uv3_swapped": 259,
+   "quads_skipped_unmapped": 22,
+   "materials": [
+    "697:3",
+    "697:5"
+   ],
+   "size_m": {
+    "width_x": 0.668,
+    "height_y": 1.888
+   },
+   "ps1_order": 4
+  },
+  {
+   "id": "albert",
+   "file": "char_albert.glb",
+   "resource": 702,
+   "quads": 254,
+   "triangles": 447,
+   "parts": 16,
+   "quads_uv2_uv3_swapped": 163,
+   "quads_skipped_unmapped": 0,
+   "materials": [
+    "697:0",
+    "697:2",
+    "697:5"
+   ],
+   "size_m": {
+    "width_x": 0.69,
+    "height_y": 1.893
+   },
+   "ps1_order": 5
+  }
+ ]
+}
