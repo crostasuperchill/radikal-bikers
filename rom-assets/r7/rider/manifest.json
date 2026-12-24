@@ -1,0 +1,163 @@
+{
+ "generator": "tools/parity/r7_rider/build_r7_rider.py",
+ "note": "PS1 in-race Albert rider = rig r702 + pack 697 (orange helmet tile, white-sleeve remap) + kit 113 scooter",
+ "files": {
+  "rig": "rider_r702_albert_rig.json",
+  "atlas": "textures/k697_r002_albert_atlas.png",
+  "helmet": "textures/k697_r005_helmet_orange.png",
+  "scooter": "scooter_113_r7.glb"
+ },
+ "sha256": {
+  "/Users/crosta/radikal-bikers/public/rom-assets/r7/rider/rider_r702_albert_rig.json": "abbbeda1ccbec953f3004c8856b678ff47fc10fbfde24215ed5b9419df931fdd",
+  "/Users/crosta/radikal-bikers/public/rom-assets/r7/rider/textures/k697_r002_albert_atlas.png": "e57b514c211685ff0f8990a3632a9e8453ae01bf7b56bf39f24f7513b8fc2c06",
+  "/Users/crosta/radikal-bikers/public/rom-assets/r7/rider/textures/k697_r005_helmet_orange.png": "9fa309f57f3472621c55e9d4e2d4bb5d591a08ff402779511705439772384c1d",
+  "/Users/crosta/radikal-bikers/public/rom-assets/r7/rider/scooter_113_r7.glb": "b76bf4afbfe5496999d4581a96afbbb13629dcb666e00c0078f6acc075d885b9"
+ },
+ "materials": [
+  "atlas",
+  "sleeve",
+  "helmet"
+ ],
+ "palette_calibration": {
+  "helmet_gain": [
+   1.135,
+   1.06,
+   0.85
+  ],
+  "sleeve_gain": [
+   1.12,
+   1.12,
+   1.18
+  ],
+  "plaid_gain": [
+   1.203,
+   1.211,
+   1.767
+  ]
+ },
+ "scooter": {
+  "scale": 0.00345,
+  "ground_raw": 12.0,
+  "axle_front": [
+   -0.0034500000000000017,
+   0.243225,
+   -0.8072999999999999
+  ],
+  "axle_rear": [
+   -0.0051750000000000025,
+   0.243225,
+   0.491625
+  ]
+ },
+ "poses": {
+  "seated": {
+   "sr": 0.0032,
+   "hip": [
+    -0.01,
+    0.948,
+    0.42
+   ],
+   "legLift": 22.0,
+   "hideHands": true,
+   "pose": {
+    "torso": -12.0,
+    "torsoZ": 0.0,
+    "head": 9.0,
+    "thighXL": -73.0,
+    "thighXR": -73.0,
+    "thighZL": -8.0,
+    "thighZR": -8.0,
+    "shinL": 59.0,
+    "shinR": 59.0,
+    "footL": 12.0,
+    "footR": 12.0,
+    "armXL": -20.0,
+    "armXR": -20.0,
+    "armZL": 25.0,
+    "armZR": 20.0,
+    "foreXL": -45.0,
+    "foreXR": -45.0,
+    "handXL": 0.0,
+    "handXR": 0.0
+   }
+  },
+  "go": {
+   "sr": 0.00295,
+   "hip": [
+    0.335,
+    1.116,
+    0.25
+   ],
+   "legLift": 0.0,
+   "headScale": {
+    "x": 1.09,
+    "y": 1.2,
+    "z": 1.06
+   },
+   "hideHands": false,
+   "pose": {
+    "torso": -5.0,
+    "torsoZ": 20.0,
+    "head": 3.0,
+    "thighXL": 33.0,
+    "thighZL": 3.0,
+    "shinL": 16.0,
+    "footL": 10.0,
+    "thighXR": -28.0,
+    "thighZR": -9.0,
+    "shinR": 60.0,
+    "footR": -26.0,
+    "armXL": -43.0,
+    "armZL": 62.0,
+    "foreXL": 30.0,
+    "handXL": 0.0,
+    "armXR": -10.0,
+    "armZR": -5.0,
+    "foreXR": -54.0,
+    "handXR": 0.0
+   }
+  },
+  "push": {
+   "sr": 0.003,
+   "hip": [
+    0.2,
+    1.004,
+    0.4
+   ],
+   "legLift": 0.0,
+   "headScale": {
+    "x": 1.07,
+    "y": 1.2,
+    "z": 1.07
+   },
+   "hideHands": true,
+   "pose": {
+    "torso": -1.5,
+    "torsoZ": 20.0,
+    "head": 20.0,
+    "thighXL": -59.0,
+    "thighZL": 15.0,
+    "shinL": 13.0,
+    "footL": 4.0,
+    "thighXR": 44.4,
+    "thighZR": -15.4,
+    "shinR": 0.0,
+    "footR": -19.0,
+    "armXL": -48.0,
+    "armZL": 43.0,
+    "foreXL": -15.0,
+    "handXL": 0.0,
+    "armXR": -10.0,
+    "armZR": -5.0,
+    "foreXR": -54.0,
+    "handXR": 0.0
+   }
+  }
+ },
+ "anim": {
+  "goUntil": 0.26,
+  "pushFrom": 0.32,
+  "pushUntil": 0.95,
+  "seatedAt": 1.33
+ }
+}
