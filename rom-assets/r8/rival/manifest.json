@@ -1,0 +1,111 @@
+{
+ "generator": "tools/parity/r8_models/build_rival.py",
+ "note": "Rival rider outfit derived from real ROM pack 697 (rec2 atlas, rec5 helmet) with UV-mask recolouring; palette ramps sampled from native PS1 race frames start_1_0s/start_2_0s.",
+ "source": {
+  "pack": 697,
+  "atlas_rec": 2,
+  "helmet_rec": 5,
+  "rig": "r702 (public/rom-assets/r7/rider/rider_r702_albert_rig.json)"
+ },
+ "ramps": {
+  "red": [
+   [
+    120,
+    0,
+    0
+   ],
+   [
+    248,
+    0,
+    0
+   ],
+   [
+    255,
+    80,
+    50
+   ]
+  ],
+  "green": [
+   [
+    0,
+    78,
+    8
+   ],
+   [
+    4,
+    160,
+    24
+   ],
+   [
+    80,
+    222,
+    96
+   ]
+  ],
+  "blue": [
+   [
+    40,
+    44,
+    98
+   ],
+   [
+    104,
+    112,
+    168
+   ],
+   [
+    160,
+    176,
+    224
+   ]
+  ],
+  "dark": [
+   [
+    18,
+    18,
+    24
+   ],
+   [
+    48,
+    48,
+    60
+   ],
+   [
+    96,
+    96,
+    110
+   ]
+  ],
+  "white": [
+   [
+    148,
+    150,
+    158
+   ],
+   [
+    232,
+    232,
+    232
+   ],
+   [
+    255,
+    255,
+    255
+   ]
+  ]
+ },
+ "texel_counts": {
+  "red": 14594,
+  "green": 1340,
+  "blue": 15362,
+  "dark": 450
+ },
+ "files": {
+  "atlas": "textures/k697_r002_rival_atlas.png",
+  "helmet": "textures/k697_r005_helmet_white.png"
+ },
+ "sha256": {
+  "/Users/crosta/radikal-bikers/public/rom-assets/r8/rival/textures/k697_r002_rival_atlas.png": "83fe8be390e53184c98a2f6b86a97a6e0ad921756181c5fa66347539847171f1",
+  "/Users/crosta/radikal-bikers/public/rom-assets/r8/rival/textures/k697_r005_helmet_white.png": "0bca98ad878b6696a04584e011a5349158b4353aea6dac3abee7692baf7b7b6f"
+ }
+}

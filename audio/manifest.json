@@ -324,6 +324,79 @@
       "url": "sfx/fmv_info.ogg",
       "gain": 1.03,
       "duck": 0.3
+    },
+    "select": {
+      "url": "sfx/ui_select.ogg",
+      "gain": 0.8,
+      "_note": "R8: blip UI derivato dal beep SPU reale SLES_019.43 0x49370 (sfx_beep = countdown.ogg): slice 0.080 s, rate 3/4 (dominante 2362 Hz), 65 ms, fade 2/30 ms. Nessuna sintesi. Vedi docs/parity/r8_audio.md"
+    },
+    "confirm": {
+      "url": "sfx/ui_confirm.ogg",
+      "gain": 0.85,
+      "_note": "R8: blip UI derivato dal beep SPU reale (slice 0.080 s, rate 1/1 = 3150 Hz, 130 ms, fade 2/50 ms). Vedi docs/parity/r8_audio.md"
+    },
+    "back": {
+      "url": "sfx/ui_back.ogg",
+      "gain": 0.85,
+      "_note": "R8: blip UI derivato dal beep SPU reale (slice 0.080 s, rate 1/2 = 1575 Hz, 110 ms, fade 2/55 ms). Vedi docs/parity/r8_audio.md"
+    },
+    "icon": {
+      "url": "sfx/pickup_icon.ogg",
+      "gain": 0.85,
+      "_note": "R8: pickup icona derivato dal beep SPU reale (slice 0.080 s, rate 5/4 = 3938 Hz, 85 ms, fade 2/45 ms). Sostituisce il synth 'icon'. Vedi docs/parity/r8_audio.md"
+    },
+    "target": {
+      "url": "sfx/target.ogg",
+      "gain": 0.9,
+      "_note": "R8: cues target/shortcut/rivale derivati dal beep SPU reale (slice 0.080 s, rate 3/4 = 2362 Hz, 200 ms, fade 3/90 ms). Sostituisce il synth 'target'. Vedi docs/parity/r8_audio.md"
+    },
+    "crash": {
+      "url": "sfx/ah.ogg",
+      "gain": 0.9,
+      "duck": 0.25,
+      "_note": "R8: la ROM non ha SFX campionati di crash (docs/rom_audio.md, rom/extracted/audio/manifest.json): mappato sul campione ROM reale voice_announcer_13_shout_ah_12 ('Ah!', VAG bank 0x85800, 1.269 s a 0.4719x, F0 ~197 Hz). Vedi docs/parity/r8_audio.md"
+    },
+    "crash_boom": {
+      "url": "sfx/shout_long_19.ogg",
+      "gain": 1.0,
+      "duck": 0.25,
+      "_note": "R8: veicolo distrutto -> voice_announcer_20_shout_long_19 (shout lungo non verbale, 2.106 s a 0.4719x). Nessun campione ROM dedicato. Vedi docs/parity/r8_audio.md"
+    },
+    "land": {
+      "url": "sfx/shout_short_20.ogg",
+      "gain": 2.3,
+      "duck": 0.12,
+      "_note": "R8: atterraggio -> voice_announcer_21_shout_20 (interiezione breve, 0.411 s a 0.4719x; gain 2.3 per portare il peak -8.8 dBFS a ~-1.6 dBFS). Nessun campione ROM dedicato. Vedi docs/parity/r8_audio.md"
+    },
+    "ped_hit": {
+      "url": "sfx/shout_03.ogg",
+      "gain": 1.05,
+      "duck": 0.2,
+      "_note": "R8: impatto pedone -> voice_announcer_04_shout_03 (shout non verbale, 1.036 s a 0.4719x). Chiave dedicata usata da src/peds.js via config.sfx.hit (snippet in docs/parity/r8_audio.md)"
+    },
+    "ped_fall": {
+      "url": "sfx/shout_04.ogg",
+      "gain": 1.15,
+      "duck": 0.15,
+      "_note": "R8: caduta pedone -> voice_announcer_05_shout_04 (shout maschile grave F0 ~126 Hz, 1.185 s a 0.4719x). Chiave dedicata per config.sfx.fall (docs/parity/r8_audio.md)"
+    },
+    "pickup_ingredient": {
+      "url": "sfx/woo.ogg",
+      "gain": 0.95,
+      "duck": 0.35,
+      "_note": "R8: ingrediente MEGA PIZZA -> voice_announcer_08_woo ('Woo!', 1.195 s a 0.4719x). Sostituisce l'icon generico nel ramo ingredient (snippet game.js in docs/parity/r8_audio.md)"
+    },
+    "ingredient": {
+      "url": "sfx/woo.ogg",
+      "gain": 0.95,
+      "duck": 0.35,
+      "_note": "R8: alias manifest di pickup_ingredient (stesso campione ROM voice_announcer_08_woo)"
+    },
+    "sofia_ok": {
+      "url": "sfx/sofia_ok.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_note": "R8-CHAR (file) + R8-AUDIO (integrazione manifest): conferma iniziali SOFIA = prima frase della banca VAG voice_tracknames_bank (blocchi 6459..7078, 0.39365 s ROM -> 0.834 s slowed 0.4719238x), corr 0.993 col dump SPU (tools/parity/r8_char/build_sofia_ok.py). Usata da main.js playCharOkSfx('sofia')"
     }
   },
   "_r4": {
@@ -379,5 +452,25 @@
     "loading_silent": "nessuna musica/jingle ROM trovata nei loading del longplay (163-170, 654-662, 1444-1452 s)",
     "results_retry_gameover_silent": "nessuna musica ROM nei pannelli bonus 827-832 s; RETRY!/GAME OVER senza musica (race_xa_ch1 ricomincia solo alla ripartenza gara ~1215 s)",
     "maps": "manifest keys/URLs unchanged in Round 5"
+  },
+  "_r8": {
+    "sources": "docs/parity/r8_audio.md, rom/extracted/audio/manifest.json, docs/rom_audio.md",
+    "rom_sfx_inventory": "La ROM PAL contiene solo 2 banche VAG voci (DATA.BIN) + 1 beep SPU (SLES_019.43 0x49370): nessun campione dedicato per crash/land/ped/pickup/engine. I suoni di gameplay R8 sono mappati su campioni ROM reali (voci rallentate 0.4719x) o derivati dal beep SPU reale (slice + rate + fade, nessuna sintesi).",
+    "ui_sfx_in_manifest": ["select", "confirm", "back"],
+    "ui_source": "SLES_019.43 0x49370 (sfx_beep, 0.676 s, dominante 3150 Hz, MD5 33bce4f7a5b2b823196c9265911cd964 = public/audio/sfx/countdown.ogg); file derivati da tools/parity/r8_audio/build_ui_blips.py",
+    "gameplay_sfx_mapping": {
+      "crash": { "url": "sfx/ah.ogg", "source": "rom/extracted/audio/ogg/voice_announcer_13_shout_ah_12.ogg" },
+      "crash_boom": { "url": "sfx/shout_long_19.ogg", "source": "rom/extracted/audio/ogg/voice_announcer_20_shout_long_19.ogg" },
+      "land": { "url": "sfx/shout_short_20.ogg", "source": "rom/extracted/audio/ogg/voice_announcer_21_shout_short_20.ogg" },
+      "ped_hit": { "url": "sfx/shout_03.ogg", "source": "rom/extracted/audio/ogg/voice_announcer_04_shout_03.ogg" },
+      "ped_fall": { "url": "sfx/shout_04.ogg", "source": "rom/extracted/audio/ogg/voice_announcer_05_shout_04.ogg" },
+      "icon": { "url": "sfx/pickup_icon.ogg", "source": "sfx_beep SLES_019.43 0x49370 slice 0.080 s rate 5/4 85 ms" },
+      "pickup_ingredient": { "url": "sfx/woo.ogg", "source": "rom/extracted/audio/ogg/voice_announcer_08_woo.ogg" },
+      "ingredient": { "url": "sfx/woo.ogg", "source": "alias di pickup_ingredient" },
+      "sofia_ok": { "url": "sfx/sofia_ok.ogg", "source": "R8-CHAR: voice_tracknames_bank blocchi 6459..7078 slowed 0.4719x (integrazione manifest R8-AUDIO)" },
+      "target": { "url": "sfx/target.ogg", "source": "sfx_beep SLES_019.43 0x49370 slice 0.080 s rate 3/4 200 ms" }
+    },
+    "remaining_synth": ["jump", "kick", "turbo", "finish", "loops engine/kick/turbo (nessun campione ROM dedicato)"],
+    "race_preload": "SampleAudioEngine.preloadMusic(mode, variant) + snippet main.js in docs/parity/r8_audio.md (F7a)"
   }
 }
