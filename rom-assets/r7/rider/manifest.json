@@ -9,7 +9,7 @@
  },
  "sha256": {
   "/Users/crosta/radikal-bikers/public/rom-assets/r7/rider/rider_r702_albert_rig.json": "abbbeda1ccbec953f3004c8856b678ff47fc10fbfde24215ed5b9419df931fdd",
-  "/Users/crosta/radikal-bikers/public/rom-assets/r7/rider/textures/k697_r002_albert_atlas.png": "e57b514c211685ff0f8990a3632a9e8453ae01bf7b56bf39f24f7513b8fc2c06",
+  "/Users/crosta/radikal-bikers/public/rom-assets/r7/rider/textures/k697_r002_albert_atlas.png": "99a043aafefaebf583a51fc89649ab7c4227e3af0a464ef45dbf5b808b388ffc",
   "/Users/crosta/radikal-bikers/public/rom-assets/r7/rider/textures/k697_r005_helmet_orange.png": "9fa309f57f3472621c55e9d4e2d4bb5d591a08ff402779511705439772384c1d",
   "/Users/crosta/radikal-bikers/public/rom-assets/r7/rider/scooter_113_r7.glb": "b76bf4afbfe5496999d4581a96afbbb13629dcb666e00c0078f6acc075d885b9"
  },
@@ -57,14 +57,14 @@
     0.948,
     0.42
    ],
-   "legLift": 22.0,
+   "legLift": 28.0,
    "hideHands": true,
    "pose": {
     "torso": -12.0,
     "torsoZ": 0.0,
     "head": 9.0,
-    "thighXL": -73.0,
-    "thighXR": -73.0,
+    "thighXL": -78.0,
+    "thighXR": -78.0,
     "thighZL": -8.0,
     "thighZR": -8.0,
     "shinL": 59.0,
@@ -152,6 +152,37 @@
     "foreXR": -54.0,
     "handXR": 0.0
    }
+  },
+  "cutscene": {
+   "sr": 0.0032,
+   "hip": [
+    -0.01,
+    0.948,
+    0.42
+   ],
+   "legLift": 28.0,
+   "hideHands": false,
+   "pose": {
+    "torso": -8.0,
+    "torsoZ": 0.0,
+    "head": 6.0,
+    "thighXL": -78.0,
+    "thighXR": -78.0,
+    "thighZL": -8.0,
+    "thighZR": -8.0,
+    "shinL": 59.0,
+    "shinR": 59.0,
+    "footL": 12.0,
+    "footR": 12.0,
+    "armXL": -50.0,
+    "armXR": -50.0,
+    "armZL": 25.0,
+    "armZR": 20.0,
+    "foreXL": -28.0,
+    "foreXR": -28.0,
+    "handXL": 0.0,
+    "handXR": 0.0
+   }
   }
  },
  "anim": {
@@ -159,5 +190,18 @@
   "pushFrom": 0.32,
   "pushUntil": 0.95,
   "seatedAt": 1.33
- }
+ },
+ "r9v_farfield_gain": {
+  "sleeve": [
+   1.07,
+   1.1,
+   1.07
+  ],
+  "plaid": [
+   1.05,
+   1.06,
+   1.15
+  ]
+ },
+ "r10_note": "R10-RIDER: cutscene pose (hands on grips, PS1 arrivo_cutscene) + flinch timeline in r7_rider.js"
 }

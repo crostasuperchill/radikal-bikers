@@ -1,62 +1,66 @@
 {
- "generator": "tools/parity/r8_models/build_rival.py",
- "note": "Rival rider outfit derived from real ROM pack 697 (rec2 atlas, rec5 helmet) with UV-mask recolouring; palette ramps sampled from native PS1 race frames start_1_0s/start_2_0s.",
+ "generator": "tools/parity/r10_rider/build_rival_v2.py",
+ "note": "Rival rider outfit derived from real ROM pack 697 (rec2 atlas, rec5 helmet) with UV-mask recolouring; green band painted per-texel from rig-space Y (native via_posta.png), ramps re-sampled from native PS1 race frames (via_posta, start_1_0s, start_2_0s).",
  "source": {
   "pack": 697,
   "atlas_rec": 2,
   "helmet_rec": 5,
   "rig": "r702 (public/rom-assets/r7/rider/rider_r702_albert_rig.json)"
  },
+ "band_raw_y": [
+  478.0,
+  508.0
+ ],
  "ramps": {
   "red": [
    [
-    120,
+    110,
     0,
     0
    ],
    [
-    248,
+    236,
     0,
     0
    ],
    [
     255,
-    80,
-    50
+    64,
+    12
    ]
   ],
   "green": [
    [
     0,
-    78,
-    8
+    72,
+    0
    ],
    [
-    4,
+    0,
     160,
-    24
+    0
    ],
    [
-    80,
-    222,
-    96
+    0,
+    224,
+    24
    ]
   ],
   "blue": [
    [
-    40,
     44,
-    98
+    48,
+    104
    ],
    [
-    104,
-    112,
-    168
+    94,
+    102,
+    164
    ],
    [
-    160,
-    176,
-    224
+    150,
+    166,
+    216
    ]
   ],
   "dark": [
@@ -95,8 +99,8 @@
   ]
  },
  "texel_counts": {
-  "red": 14594,
-  "green": 1340,
+  "red": 15592,
+  "green": 342,
   "blue": 15362,
   "dark": 450
  },
@@ -105,7 +109,7 @@
   "helmet": "textures/k697_r005_helmet_white.png"
  },
  "sha256": {
-  "/Users/crosta/radikal-bikers/public/rom-assets/r8/rival/textures/k697_r002_rival_atlas.png": "83fe8be390e53184c98a2f6b86a97a6e0ad921756181c5fa66347539847171f1",
-  "/Users/crosta/radikal-bikers/public/rom-assets/r8/rival/textures/k697_r005_helmet_white.png": "0bca98ad878b6696a04584e011a5349158b4353aea6dac3abee7692baf7b7b6f"
+  "/private/var/folders/lb/3r9bgqss0594l1xt6vm4gq980000gn/T/opencode/r10_rider/public/rom-assets/r8/rival/textures/k697_r002_rival_atlas.png": "1a0068c1e2e104829c1241138115cae017b63d7cd77f188415721fe095f0d341",
+  "/private/var/folders/lb/3r9bgqss0594l1xt6vm4gq980000gn/T/opencode/r10_rider/public/rom-assets/r8/rival/textures/k697_r005_helmet_white.png": "0bca98ad878b6696a04584e011a5349158b4353aea6dac3abee7692baf7b7b6f"
  }
 }

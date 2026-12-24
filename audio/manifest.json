@@ -342,6 +342,18 @@
       "gain": 1.0,
       "duck": 0.15,
       "_note": "R9-AUDIO (corretto 24/12): suono di HIT del pedone investito in Gara 1, cattura SPU reale PCSX-Redux (wavdump, route tools/parity/r9_audio/routes/ped2_L1503_1525.buttons.txt). Allineamento 50 Hz: frame 1545 = t 30.90 s = istante impatto/lancio; onset audio 30.90 s (RMS 0.041->0.205); durata 0.439 s (30.901-31.340), 44.1 kHz mono, fade 3/8 ms, peak -1 dBFS. Effetto SPU-rendered (nessun match VAG ROM). Riprodotto in _hitPed su cfg.sfx.hit; atterraggio muto. Evidenza: tools/parity/r9_audio/ped_hit_ps1_provenance.json, docs/parity/r9_audio.md."
+    },
+    "letter_move_ps1": {
+      "url": "sfx/letter_move_ps1.ogg",
+      "gain": 0.85,
+      "duck": 0.2,
+      "_note": "R10-FLOW: tick reale del cursore lettere nella schermata iniziali PS1 (destra/sinistra), cattura SPU PCSX-Redux PAL wavdump (anchor char_albert.sstate, route tools/parity/r10_flow/routes/letters_clean.txt, input left f260-264 -> onset 5.287143 s, durata 0.06805 s, 44.1 kHz mono, fade 1/8 ms, peak -1 dBFS). Riprodotto identico (corr 0.9999) in 12 passi iniziali (letters_clean 4, letters_albert 5, del_albert 3) e in 7 movimenti cursore titolo/sottomenu (title_clean 5, title_nav 2, corr 0.99997); nessun match VAG/beep ROM (effetto SPU-rendered). Usato da main.js onSound('letterMove') in charselect.js pressDir() e title_screen.js onMove('move'). Evidenza: tools/parity/r10_flow/letter_sfx_provenance.json, docs/parity/r10_flow.md."
+    },
+    "letter_press_ps1": {
+      "url": "sfx/letter_press_ps1.ogg",
+      "gain": 0.85,
+      "duck": 0.2,
+      "_note": "R10-FLOW: suono reale della pressione CROSS nella schermata iniziali PS1 (lock lettera / conferma), cattura SPU PCSX-Redux PAL wavdump (anchor char_albert.sstate, route routes/letters_clean.txt, input cross f350-354 -> onset 7.095873 s, durata 0.28338 s, 44.1 kHz mono, fade 1.5/12 ms, peak -1 dBFS). Riprodotto identico (corr 0.9999) in 7 CROSS iniziali (letters_clean 2, letters_albert 2, del_albert 3), coincide con i 4 burst 0.27-0.36 s picco 0.736 di R8-CHAR ed e lo stesso suono dell'apertura sottomenu da RADIKAL (title_clean cross f135 -> onset 3.756 s, corr 0.99999). Nessun match VAG/beep ROM. Usato da main.js onSound('letterPress') in charselect.js confirmLetter()/deleteLetter() e title_screen.js onMove('subOpen'). Evidenza: tools/parity/r10_flow/letter_sfx_provenance.json, docs/parity/r10_flow.md."
     }
   },
   "_r4": {
@@ -462,7 +474,8 @@
     ],
     "kept_from_r8": [
       "sofia_ok (R8-CHAR: cattura PCSX-Redux, okStart, voce per personaggio)"
-    ]
+    ],
+    "ui_menu": "R10: su titolo/sottomenu/iniziali esistono due blip SPU reali (letter_move_ps1, letter_press_ps1) catturati in PCSX-Redux e collegati in main.js/charselect.js/title_screen.js; cambio personaggio, ingresso iniziali, CROSS INIZIA e ritorno restano muti; conferma personaggio = voce ROM R8-CHAR. Vedi _r10."
   },
   "_r9": {
     "sources": "docs/parity/r9_audio.md, tools/parity/r9_audio/ped_hit_ps1_provenance.json, tools/parity/r9_audio/caps/**",
@@ -501,5 +514,28 @@
     "ped_hit": "suono reale SPU-rendered al HIT (ped_hit_ps1, onset 30.90 s = frame 1545 impatto/lancio); atterraggio MUTO (nessun secondo evento nel wavdump)",
     "dog": "collisione cane = dog_hit_ps1 (cattura SPU reale PCSX-Redux, evento 3.24-3.49 s dopo collisione frame 160; controllo near-miss senza evento); cane non colpito: nessun suono di collisione",
     "ui_menu": "nessun beep/blip su titolo, sottomenu, selezione personaggio, iniziali (cursore/lettere/conferma); resta solo la voce di conferma personaggio a okStart (R8-CHAR)"
+  },
+  "_r10": {
+    "sources": "docs/parity/r10_flow.md, tools/parity/r10_flow/letter_sfx_provenance.json, tools/parity/r10_flow/routes/*.txt",
+    "supersedes": "_r9.ui_menu per la sola schermata iniziali: cattura SPU PCSX-Redux diretta (anchor char_albert.sstate) con ring visibile e input tastiera PS1",
+    "initials_screen": {
+      "letter_move_ps1": "tick cursore ruota lettere (destra/sinistra, anche hold-repeat): cattura letters_clean f260-264 left, 5.287143-5.355193 s, 0.068 s; 12/12 istanze corr>=0.9999 (letters_clean 4, letters_albert 5, del_albert 3)",
+      "letter_press_ps1": "pressione CROSS in iniziali (lock lettera, DEL, conferma finale): cattura letters_clean f350-354 cross, 7.095873-7.379252 s, 0.283 s; 7/7 istanze corr>=0.9999 (letters_clean 2, letters_albert 2, del_albert 3); uguale ai 4 burst 0.27-0.36 s picco 0.736 di R8-CHAR",
+      "silent_verified": "cambio personaggio in char select (right/left: letters_clean f80/f125/f170), CROSS di ingresso in iniziali (letters_clean f215, del_albert f60, letters_albert f15), CROSS INIZIA in sottomenu (title_clean f300): nessun evento audio nel wavdump",
+      "confirm_voice": "voce per-personaggio a okStart 0.56 s dopo il CROSS finale invariata (R8-CHAR, corr 0.9875-0.9967)"
+    },
+    "title_submenu": {
+      "letter_move_ps1": "tick cursore menu (ArrowUp/Down in titolo e sottomenu): title_clean onset 0.661/1.364/2.068/4.682/5.385 s, title_nav 0.661/1.364/2.068/5.083 s; 7/7 corr>=0.99993 con il tick iniziali",
+      "letter_press_ps1": "arrivo del sottomenu dopo CROSS su RADIKAL (slide main->sub ~1.03 s): title_clean CROSS f135 -> evento 3.756-4.036 s (0.279 s), corr 0.99999 col press iniziali; flusso title_nav analogo (3.956 s)",
+      "silent_verified": "CROSS INIZIA in sottomenu -> char select (title_clean f300), back/ritorno al titolo e transizioni char select: nessun evento audio"
+    },
+    "no_synthesis": "solo segnale SPU catturato, ritagliato, fade e normalizzato -1 dBFS (tools/parity/r10_flow/build_letter_sfx.py); nessuna derivazione dal beep, nessun oscillatore",
+    "independent_confirmation": "R10-AUDIOHUD (docs/parity/r10_audiohud.md, ui_blips_provenance.json): stessi due blip SPU reali catturati indipendentemente (move 68.12 ms, confirm 285.10 ms, corr 1.0), nessun match VAG/XA ROM; nessuna sintesi. I nomi ui_move_ps1/ui_confirm_ps1 non sono usati: valgono letter_move_ps1/letter_press_ps1.",
+    "audit_race": {
+      "countdown_race": "RIMOSSO l'uso in gara (game.js): cattura SPU PS1 timeout_long (4600 frame, 92.46 s, anchor race_letsgo senza input) senza alcun sfx_beep in tutta la corsa e nel countdown RETRY!? (max |corr| 0.031 a rate 1.0/0.75/0.5/0.4719) nonostante timer 10->0; la voce countdown resta in libreria come campione ROM reale (MD5=sfx_beep) non usata in gara.",
+      "timeout_voices": "Cattura SPU PS1 timeout_long (92.46 s): times_up @63.50 s corr 0.723 (TIME OUT!!); RETRY!? 9..1 (nessun beep); game_over @82.65 s corr 0.957 (schermata GAME OVER) -> game_over spostato in main.js (onGameFinish/onGameOver); lose NON riprodotto in timeout (max |corr| 0.163) -> rimosso da _failRace('time'); resta per l'arrivo 2\u00b0 posto (longplay R5 0.433 @1206.93 s).",
+      "high_speed": "RIMOSSO play('high_speed'): nessuna evidenza diretta in Gara 1 (winfull max |corr| 0.257, timeout_idle 0.092, win_turbo 0.177; frame f2145..f2220: 096 km/h senza HIGH SPEED!!, turbo non confermato in quella cattura). Campione ROM reale lasciato in libreria non usato. HUD HIGH SPEED!! resta non verificato (nessun frame PS1 Gara 1 con turbo/high speed).",
+      "still_unverified": "Voci/beep di libreria senza match diretto nel contesto Gara 1: speed_indicator, time_extended, lets_go_2, shout_*, track_* (non chiamati in gara); HIGH SPEED!! HUD non referenziato; char3..7/race3..4 musica per altri circuiti non osservati nel longplay."
+    }
   }
 }
