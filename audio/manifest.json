@@ -1,25 +1,28 @@
 {
   "version": 2,
-  "_doc": "Audio ROM originale Radikal Bikers PS1 (estratto da WAVE.XA / *.STR / DATA.BIN / SLES_019.43, vedi docs/rom_audio.md e docs/parity/w5_audio.md). music.* = tracce XA; music.char1..char7 = jingle personaggi MANONE..MANSEVEN (one-shot); sfx.* = voci annunciatore (banca VAG 25 clip), nomi circuito (banca VAG 19 clip), beep countdown, sting fmv_info. I loop sintetici (motore/turbo/kick) e gli SFX non presenti nella ROM restano nel fallback AudioEngine (src/audio.js). music.briefing = loop di music/char1.ogg (ROM MANONE.STR, jingle personaggio confermato nel menu del riferimento) usato per mappa/briefing. I campi opzionali gain e duck (0..1: attenuazione musica durante la voce) sono gestiti da SampleAudioEngine.",
+  "_doc": "Audio Radikal Bikers PS1 (Round 4). Campioni VAG delle banche annunciatore/nomi circuito rigenerati al playback rate misurato sul longplay PS1: R=1933/4096=0.4719238x (pitch SPU 0x078D, i VAG decodificati a 44100 Hz suonano nel gioco a ~20812 Hz: a 1.0x erano 2.12x troppo veloci/acuti). Vedi docs/parity/r4_audio.md. music.menu e music.results -> music/silence.ogg perche' nel riferimento 0-170 s titolo/menu e risultati non riproducono musica ROM (i vecchi file menu.ogg=fmv_intro_theme e results.ogg=fmv_outro_theme restano in public/audio/music per riattivarli cambiando l'url). music.briefing = fmv_manone one-shot (loop false, 9.44 s sincrono al video). music.race = race_xa_ch0 (rate 1.0, parte a 0 s). sfx.countdown (beep SLES) e fmv_info restano a rate 1.0. sfx.* voci/nomi sono rallentati 2.119x nei file; gain/duck invariati. Campi opzionali: gain, duck, rate/playbackRate (moltiplicatore velocita'), loopStart/loopEnd, startOffset.",
   "music": {
     "menu": {
-      "url": "music/menu.ogg",
+      "url": "music/silence.ogg",
       "loop": true,
       "loopStart": 0,
-      "loopEnd": 33.5,
-      "gain": 0.85
+      "loopEnd": 2.0,
+      "gain": 0.5,
+      "_note": "R4: nel riferimento il titolo/menu non ha musica ROM (silenzio tra una battuta e l'altra); per riattivare un tema: url -> \"music/menu.ogg\" (fmv_intro_theme, XA 37800 Hz, rate 1.0)"
     },
     "briefing": {
       "url": "music/char1.ogg",
-      "loop": true,
-      "gain": 0.9
+      "loop": false,
+      "gain": 1.35,
+      "_note": "R4: MANONE (fmv_manone, XA 37800 Hz rate 1.0) confermato a 80.21 s nel rif. (corr 0.96); one-shot 9.44 s. Gain 1.35: nel rif. il contributo RMS di MANONE e' 0.80x quello di race_xa_ch0 (qui 1.35*0.125 / (0.78*0.276) = 0.78)"
     },
     "race": {
       "url": "music/race.ogg",
       "loop": true,
       "loopStart": 0,
       "loopEnd": 155.5,
-      "gain": 0.78
+      "gain": 0.78,
+      "_note": "R4: race_xa_ch0 confermato a 100.83 s nel rif. (corr 0.87-0.90, rate 1.0, gain rel. 0.054)"
     },
     "race2": {
       "url": "music/race2.ogg",
@@ -43,11 +46,12 @@
       "gain": 0.66
     },
     "results": {
-      "url": "music/results.ogg",
+      "url": "music/silence.ogg",
       "loop": true,
       "loopStart": 0,
-      "loopEnd": 23.5,
-      "gain": 0.82
+      "loopEnd": 2.0,
+      "gain": 0.5,
+      "_note": "R4: nei risultati del riferimento (156-164 s) non suona musica ROM; per riattivare: url -> \"music/results.ogg\" (fmv_outro_theme), gain 0.82"
     },
     "char1": {
       "url": "music/char1.ogg",
@@ -320,5 +324,42 @@
       "gain": 1.03,
       "duck": 0.3
     }
+  },
+  "_r4": {
+    "vag_playback_rate": 0.471923828125,
+    "vad_pitch_value": "0x078D",
+    "evidence": {
+      "margherita_2": {
+        "ref_t": 73.586,
+        "rate": 0.4719,
+        "corr_44k": 0.95
+      },
+      "yeah": {
+        "ref_t": 72.938,
+        "rate": 0.47192,
+        "corr_44k": 0.67
+      },
+      "power_kick": {
+        "ref_t": 135.729,
+        "rate": 0.47195,
+        "corr_44k": 0.28
+      },
+      "shout_04": {
+        "ref_t": 132.472,
+        "rate": 0.4719,
+        "corr_44k": 0.31
+      },
+      "manone": {
+        "ref_t": 80.214,
+        "rate": 0.99994,
+        "corr_44k": 0.96
+      },
+      "race_xa_ch0": {
+        "ref_t": 100.83,
+        "rate": 0.99994,
+        "corr_44k": 0.89
+      }
+    },
+    "note": "dettagli e mappatura per schermata in docs/parity/r4_audio.md"
   }
 }
