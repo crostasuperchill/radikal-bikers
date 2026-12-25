@@ -1,0 +1,124 @@
+{
+ "source": "DATA.BIN res 218/219 (world 0 object pack, blocks 10/24/26/28) + res 217 texture records 0/51/53/55/57/59",
+ "scale_m_per_unit": 0.003,
+ "models": {
+  "dog": {
+   "name": "ps1_dog_slot105",
+   "desc": "orange dog, actor slot105 handler181, res221 rec105",
+   "block": 10,
+   "flags": 3,
+   "items": 56,
+   "tris": 110,
+   "glb": "public/rom-assets/r8/npcs/dog.glb",
+   "bytes": 10380,
+   "bbox_min": [
+    -0.183,
+    0.0,
+    -0.69
+   ],
+   "bbox_max": [
+    0.183,
+    0.648,
+    0.363
+   ],
+   "dims_m": [
+    0.366,
+    0.648,
+    1.053
+   ],
+   "tex_hist": {
+    "51": 109,
+    "0": 1
+   }
+  },
+  "runner": {
+   "name": "ps1_runner",
+   "desc": "orange runner, actor slots 1-2 handler40, res221 rec1-2",
+   "block": 26,
+   "flags": 3,
+   "items": 68,
+   "tris": 117,
+   "glb": "public/rom-assets/r8/npcs/runner.glb",
+   "bytes": 10800,
+   "bbox_min": [
+    -0.228,
+    -0.003,
+    -0.177
+   ],
+   "bbox_max": [
+    0.234,
+    1.98,
+    0.09
+   ],
+   "dims_m": [
+    0.462,
+    1.983,
+    0.267
+   ],
+   "tex_hist": {
+    "59": 98,
+    "55": 19
+   }
+  },
+  "ped_heavy": {
+   "name": "ps1_ped_heavy",
+   "desc": "heavy standing pedestrian (yellow top/blue trousers), actor slot5 handler27, res221 rec5",
+   "block": 24,
+   "flags": 3,
+   "items": 78,
+   "tris": 134,
+   "glb": "public/rom-assets/r8/npcs/ped_heavy.glb",
+   "bytes": 14256,
+   "bbox_min": [
+    -0.435,
+    -0.003,
+    -0.342
+   ],
+   "bbox_max": [
+    0.435,
+    1.692,
+    0.291
+   ],
+   "dims_m": [
+    0.87,
+    1.695,
+    0.633
+   ],
+   "tex_hist": {
+    "59": 107,
+    "53": 20,
+    "0": 7
+   }
+  },
+  "ped_blue": {
+   "name": "ps1_ped_blue",
+   "desc": "standing pedestrian (white/blue), actor slot6 handler54, res221 rec6",
+   "block": 28,
+   "flags": 3,
+   "items": 68,
+   "tris": 117,
+   "glb": "public/rom-assets/r8/npcs/ped_blue.glb",
+   "bytes": 13564,
+   "bbox_min": [
+    -0.228,
+    -0.003,
+    -0.177
+   ],
+   "bbox_max": [
+    0.234,
+    1.98,
+    0.09
+   ],
+   "dims_m": [
+    0.462,
+    1.983,
+    0.267
+   ],
+   "tex_hist": {
+    "59": 98,
+    "55": 5,
+    "57": 14
+   }
+  }
+ }
+}
