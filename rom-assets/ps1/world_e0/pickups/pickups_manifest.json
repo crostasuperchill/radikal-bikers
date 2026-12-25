@@ -6,11 +6,14 @@
   104
  ],
  "ps1_to_m": 0.00390625,
+ "renderer_scale": 2.0,
+ "note_scale": "geometria GLB 1.953x1.5625x1.953 m (raw 500x400x500 * 1/256); il PS1 disegna i pickup x2 = 4.0x3.2x4.0 m (R8-PICKUPS, scaling visuale in src/r7_pickups.js)",
+ "color0_rule": "sRGB->linear (tint/128)^2.2",
  "pickups": {
   "kick": {
    "obj_id": 35,
    "glb": "pickup_kick.glb",
-   "bytes": 3684,
+   "bytes": 3724,
    "polys": 6,
    "bbox_raw": {
     "x": [
@@ -57,7 +60,7 @@
   "time": {
    "obj_id": 39,
    "glb": "pickup_time.glb",
-   "bytes": 3684,
+   "bytes": 3724,
    "polys": 6,
    "bbox_raw": {
     "x": [
@@ -104,7 +107,7 @@
   "turbo": {
    "obj_id": 40,
    "glb": "pickup_turbo.glb",
-   "bytes": 3688,
+   "bytes": 3724,
    "polys": 6,
    "bbox_raw": {
     "x": [

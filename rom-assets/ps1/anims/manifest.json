@@ -3,8 +3,8 @@
  "generator":"tools/ps1_extract/extract_anims.py",
  "source":"Radikal Bikers PS1 PAL SLES_019.43 + DATA.BIN (66 clip: r36..r78, r117..r173 flame kit, r773..r781)",
  "library":"library.json",
- "bytes":391461,
- "sha256":"dd70ebf6b1bc4bf294afb600b9292b7911d706c643e7086cd6d629522688d723",
+ "bytes":391541,
+ "sha256":"4111bcd654ca6f10cd6cce4e583169262d2ac78aad5c0c9258608b52521ad82b",
  "count":66,
  "counts_by_category":{
   "race":43,
@@ -806,14 +806,14 @@
   }
  ],
  "ok_anim":{
-  "paolo":775,
-  "albert":775,
+  "paolo":776,
+  "albert":776,
+  "gus":776,
+  "noodles":776,
   "sofia":778,
-  "gus":779,
-  "noodles":780,
-  "mbelle":781
+  "mbelle":778
  },
- "transform":"M_gltf = diag(-PS1_TO_M,-PS1_TO_M,-PS1_TO_M) * [R|t]  (det=+1); SLERP su quaternioni + lerp lineare su t_gltf",
+ "transform":"M_gltf = diag(-1,1,1) * diag(-PS1_TO_M,-PS1_TO_M,-PS1_TO_M) * [R|t] = diag(PS1_TO_M,-PS1_TO_M,-PS1_TO_M) * [R|t] (det=-1, convenzione R13/PS1); SLERP su quaternioni + lerp lineare su t_gltf",
  "fps":50.0,
  "ps1_to_m":0.00390625
 }

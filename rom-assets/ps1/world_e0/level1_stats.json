@@ -1,13 +1,13 @@
 {
  "source": "DATA.BIN r212 (pack 212) + r213 (level 1)",
  "ps1_to_m": 0.00390625,
- "glb_bytes": 1054264,
+ "glb_bytes": 1054280,
  "tris": 7620,
  "polys": 3960,
  "materials": 49,
  "textures_used": 49,
- "color0_rule": "tint/128 linear (max channel 1.992188 for tint 255; old ^2.2 value 4.5549 removed)",
- "color0_max": 1.992188,
+ "color0_rule": "sRGB->linear (tint/128)^2.2 (max channel 4.555399 for tint 255; R13 recipe restored)",
+ "color0_max": 4.555399,
  "tint_hist": {
   "(100, 100, 125)": 2740,
   "(70, 75, 75)": 10,
