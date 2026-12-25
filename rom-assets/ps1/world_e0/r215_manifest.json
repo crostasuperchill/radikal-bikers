@@ -1,0 +1,31 @@
+{
+ "resource": 215,
+ "bytes": 405000,
+ "cols": 900,
+ "rows": 900,
+ "bytes_per_row": 450,
+ "nibble_order": "colonna 2c = byte[c] & 0xF (lo), colonna 2c+1 = byte[c] >> 4 (hi)",
+ "hist": [
+  6279,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  803721
+ ],
+ "count_0xF": 803721,
+ "count_0x0": 6279,
+ "non_0xF": 6279,
+ "grid_bin": "r215_nibbles.bin (900*900 uint8, valore 0..15)",
+ "mask_png": "r215_mask.png (900x900 L, nibble*17)"
+}

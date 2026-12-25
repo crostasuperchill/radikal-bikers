@@ -109,7 +109,7 @@
   "helmet": "textures/k697_r005_helmet_white.png"
  },
  "sha256": {
-  "/private/var/folders/lb/3r9bgqss0594l1xt6vm4gq980000gn/T/opencode/r10_rider/public/rom-assets/r8/rival/textures/k697_r002_rival_atlas.png": "1a0068c1e2e104829c1241138115cae017b63d7cd77f188415721fe095f0d341",
-  "/private/var/folders/lb/3r9bgqss0594l1xt6vm4gq980000gn/T/opencode/r10_rider/public/rom-assets/r8/rival/textures/k697_r005_helmet_white.png": "0bca98ad878b6696a04584e011a5349158b4353aea6dac3abee7692baf7b7b6f"
+  "scratch/r10_rider/public/rom-assets/r8/rival/textures/k697_r002_rival_atlas.png": "1a0068c1e2e104829c1241138115cae017b63d7cd77f188415721fe095f0d341",
+  "scratch/r10_rider/public/rom-assets/r8/rival/textures/k697_r005_helmet_white.png": "0bca98ad878b6696a04584e011a5349158b4353aea6dac3abee7692baf7b7b6f"
  }
 }

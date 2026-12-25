@@ -1,0 +1,282 @@
+{
+ "source": "DATA.BIN r219 world-0 blocks 10/24/26/28 + pack 217 records 0/51/53/55/57/59",
+ "ps1_to_m": 0.00390625,
+ "rig_coords": "RAW model units (unscaled), Y up; ps1_anim_player applies M_gltf = diag(-PS1_TO_M,-PS1_TO_M,-PS1_TO_M) * [R|t]",
+ "color0": "linear tint/128",
+ "models": {
+  "dog": {
+   "block": 10,
+   "actor": "slot 105 handler 181",
+   "flags": 3,
+   "parts": 11,
+   "polys": 56,
+   "tris": 110,
+   "glb": "rig_dog.glb",
+   "bytes": 20128,
+   "anims": [
+    72,
+    73
+   ],
+   "textures": [
+    0,
+    51
+   ],
+   "header_i32": [
+    11,
+    6,
+    1,
+    2129884,
+    -61,
+    61,
+    0,
+    216,
+    -121,
+    230
+   ],
+   "part_polys": [
+    1,
+    16,
+    4,
+    6,
+    4,
+    4,
+    5,
+    5,
+    2,
+    2,
+    7
+   ],
+   "bbox_raw": {
+    "x": [
+     -61,
+     61
+    ],
+    "y": [
+     0,
+     216
+    ],
+    "z": [
+     -121,
+     230
+    ]
+   },
+   "size_m": [
+    0.4766,
+    0.8438,
+    1.3711
+   ]
+  },
+  "ped_heavy": {
+   "block": 24,
+   "actor": "slot 5 handler 27 (Caffe signora)",
+   "flags": 3,
+   "parts": 16,
+   "polys": 78,
+   "tris": 134,
+   "glb": "rig_ped_heavy.glb",
+   "bytes": 30600,
+   "anims": [
+    61,
+    62,
+    63,
+    64,
+    77
+   ],
+   "textures": [
+    0,
+    53,
+    59
+   ],
+   "header_i32": [
+    16,
+    0,
+    1,
+    0,
+    -145,
+    145,
+    -1,
+    564,
+    -97,
+    114
+   ],
+   "part_polys": [
+    5,
+    3,
+    13,
+    6,
+    6,
+    3,
+    3,
+    5,
+    5,
+    5,
+    4,
+    4,
+    3,
+    3,
+    5,
+    5
+   ],
+   "bbox_raw": {
+    "x": [
+     -145,
+     145
+    ],
+    "y": [
+     -1,
+     564
+    ],
+    "z": [
+     -97,
+     114
+    ]
+   },
+   "size_m": [
+    1.1328,
+    2.207,
+    0.8242
+   ]
+  },
+  "runner": {
+   "block": 26,
+   "actor": "slots 1-2 handler 40",
+   "flags": 3,
+   "parts": 16,
+   "polys": 68,
+   "tris": 117,
+   "glb": "rig_runner.glb",
+   "bytes": 24124,
+   "anims": [
+    55,
+    57,
+    59,
+    76
+   ],
+   "textures": [
+    55,
+    59
+   ],
+   "header_i32": [
+    16,
+    373,
+    1,
+    2129888,
+    -76,
+    78,
+    -1,
+    660,
+    -30,
+    59
+   ],
+   "part_polys": [
+    5,
+    3,
+    9,
+    3,
+    3,
+    3,
+    3,
+    5,
+    5,
+    5,
+    4,
+    4,
+    3,
+    3,
+    5,
+    5
+   ],
+   "bbox_raw": {
+    "x": [
+     -76,
+     78
+    ],
+    "y": [
+     -1,
+     660
+    ],
+    "z": [
+     -30,
+     59
+    ]
+   },
+   "size_m": [
+    0.6016,
+    2.582,
+    0.3477
+   ]
+  },
+  "ped_blue": {
+   "block": 28,
+   "actor": "slot 6 handler 54 (Caffe uomo)",
+   "flags": 3,
+   "parts": 16,
+   "polys": 68,
+   "tris": 117,
+   "glb": "rig_ped_blue.glb",
+   "bytes": 27524,
+   "anims": [
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+   ],
+   "textures": [
+    55,
+    57,
+    59
+   ],
+   "header_i32": [
+    16,
+    373,
+    1,
+    0,
+    -76,
+    78,
+    -1,
+    660,
+    -30,
+    59
+   ],
+   "part_polys": [
+    5,
+    3,
+    9,
+    3,
+    3,
+    3,
+    3,
+    5,
+    5,
+    5,
+    4,
+    4,
+    3,
+    3,
+    5,
+    5
+   ],
+   "bbox_raw": {
+    "x": [
+     -76,
+     78
+    ],
+    "y": [
+     -1,
+     660
+    ],
+    "z": [
+     -30,
+     59
+    ]
+   },
+   "size_m": [
+    0.6016,
+    2.582,
+    0.3477
+   ]
+  }
+ }
+}

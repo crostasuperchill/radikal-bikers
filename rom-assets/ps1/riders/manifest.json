@@ -1,0 +1,1229 @@
+{
+ "generator": "tools/ps1_extract/extract_riders.py",
+ "source": "SLES_019.43 TOC + DATA.BIN (r818 overlay rider table +0x000000, pack 697, r15..r28, r29..r34, r698..r703)",
+ "ps1_to_m": 0.00390625,
+ "part_order": [
+  "head",
+  "neck",
+  "torso",
+  "hips",
+  "upperArmL",
+  "upperArmR",
+  "foreArmL",
+  "foreArmR",
+  "handL",
+  "handR",
+  "thighL",
+  "thighR",
+  "shinL",
+  "shinR",
+  "footL",
+  "footR"
+ ],
+ "vertex_convention": "raw PS1 rest-pose coordinates (x,y,z int16); runtime applies src/ps1_anim_player.js matrices (M_gltf = diag(-PS1_TO_M,-PS1_TO_M,-PS1_TO_M)*[R|t])",
+ "quad_order": "PS1 Z-order (0,1,3,2): exported vertices [V0,V1,V3,V2] with UV/color tails [0,1,2,3]",
+ "color": "COLOR_0 = rgb/128 from PS1 vertex/flat RGB (Gouraud 0x3c/0x34 per vertex, flat 0x24/0x2c single)",
+ "resolution_policy": {
+  "79_81": "valid records of the character in-race outfit pack (paolo pack 705 rec79; noodles pack 706 rec79/81) -> real ROM texels, 0 quads lost",
+  "55": "not present in any pack: select rigs fall back to pack 697 body atlas record; race rigs to same-part dominant valid record",
+  "0_21": "empty placeholder slots in race outfits -> same-part dominant valid record"
+ },
+ "select": {
+  "paolo": {
+   "id": "paolo",
+   "file": "select_paolo.glb",
+   "resource": 699,
+   "pack": 697,
+   "body_atlas_rec": 0,
+   "counts": {
+    "items": 283,
+    "quads": 241,
+    "tris": 42,
+    "triangles": 524,
+    "vertices": 1090,
+    "color_vertices_non_neutral": 504
+   },
+   "materials": [
+    "r697_rec0",
+    "r697_rec1",
+    "r25_rec79"
+   ],
+   "resolutions": [
+    {
+     "part": 3,
+     "off": 7236,
+     "vf0_lo": 79,
+     "resolved_pack": 25,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    }
+   ],
+   "sha256": "beeb2fdb3e383f3f86c2f6614f891b2a968fb09e132e81c189079fbed7e880ff",
+   "bytes": 163112
+  },
+  "sofia": {
+   "id": "sofia",
+   "file": "select_sofia.glb",
+   "resource": 698,
+   "pack": 697,
+   "body_atlas_rec": 1,
+   "counts": {
+    "items": 361,
+    "quads": 229,
+    "tris": 132,
+    "triangles": 590,
+    "vertices": 1312,
+    "color_vertices_non_neutral": 308
+   },
+   "materials": [
+    "r697_rec1"
+   ],
+   "resolutions": [],
+   "sha256": "a105d2137b142d5644e2b25eaa85d8cd64cb186df9cc9c2069e9f323c7df9717",
+   "bytes": 103000
+  },
+  "gus": {
+   "id": "gus",
+   "file": "select_gus.glb",
+   "resource": 703,
+   "pack": 697,
+   "body_atlas_rec": 4,
+   "counts": {
+    "items": 289,
+    "quads": 250,
+    "tris": 39,
+    "triangles": 539,
+    "vertices": 1117,
+    "color_vertices_non_neutral": 591
+   },
+   "materials": [
+    "r697_rec1",
+    "r697_rec4",
+    "r697_rec9"
+   ],
+   "resolutions": [],
+   "sha256": "0d18ac0f4ce823d047e84179a8be42e2519bd9add3efe8927fed5a9268e5535d",
+   "bytes": 156652
+  },
+  "mbelle": {
+   "id": "mbelle",
+   "file": "select_mbelle.glb",
+   "resource": 701,
+   "pack": 697,
+   "body_atlas_rec": 7,
+   "counts": {
+    "items": 289,
+    "quads": 251,
+    "tris": 38,
+    "triangles": 540,
+    "vertices": 1118,
+    "color_vertices_non_neutral": 460
+   },
+   "materials": [
+    "r697_rec0",
+    "r697_rec5",
+    "r697_rec7"
+   ],
+   "resolutions": [],
+   "sha256": "3733aa9e2ba36b7161b4eff09ab145c5d61fa24290bf1781182adb3faccd41e6",
+   "bytes": 176140
+  },
+  "noodles": {
+   "id": "noodles",
+   "file": "select_noodles.glb",
+   "resource": 700,
+   "pack": 697,
+   "body_atlas_rec": 3,
+   "counts": {
+    "items": 332,
+    "quads": 272,
+    "tris": 60,
+    "triangles": 604,
+    "vertices": 1268,
+    "color_vertices_non_neutral": 422
+   },
+   "materials": [
+    "r697_rec3",
+    "r697_rec5",
+    "r21_rec79",
+    "r21_rec81"
+   ],
+   "resolutions": [
+    {
+     "part": 0,
+     "off": 2960,
+     "vf0_lo": 55,
+     "resolved_pack": 697,
+     "resolved_rec": 3,
+     "how": "primary_atlas"
+    },
+    {
+     "part": 2,
+     "off": 4044,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 3,
+     "off": 5032,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 3,
+     "off": 5112,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 3,
+     "off": 5272,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 3,
+     "off": 5752,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 3,
+     "off": 6232,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 5,
+     "off": 10048,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 6,
+     "off": 13488,
+     "vf0_lo": 81,
+     "resolved_pack": 21,
+     "resolved_rec": 81,
+     "how": "race_pack"
+    },
+    {
+     "part": 6,
+     "off": 13576,
+     "vf0_lo": 81,
+     "resolved_pack": 21,
+     "resolved_rec": 81,
+     "how": "race_pack"
+    },
+    {
+     "part": 7,
+     "off": 14392,
+     "vf0_lo": 81,
+     "resolved_pack": 21,
+     "resolved_rec": 81,
+     "how": "race_pack"
+    },
+    {
+     "part": 10,
+     "off": 16400,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 10,
+     "off": 16480,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 10,
+     "off": 18108,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 11,
+     "off": 18772,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 11,
+     "off": 18844,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 11,
+     "off": 18924,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 11,
+     "off": 19148,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 13,
+     "off": 22332,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 13,
+     "off": 22412,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 13,
+     "off": 22492,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    },
+    {
+     "part": 13,
+     "off": 23316,
+     "vf0_lo": 79,
+     "resolved_pack": 21,
+     "resolved_rec": 79,
+     "how": "race_pack"
+    }
+   ],
+   "sha256": "896c13ff9ddc37c49ce086bb92a833cf37a534d0897aaf030f030a619974abe9",
+   "bytes": 131028
+  },
+  "albert": {
+   "id": "albert",
+   "file": "select_albert.glb",
+   "resource": 702,
+   "pack": 697,
+   "body_atlas_rec": 2,
+   "counts": {
+    "items": 254,
+    "quads": 193,
+    "tris": 61,
+    "triangles": 447,
+    "vertices": 955,
+    "color_vertices_non_neutral": 112
+   },
+   "materials": [
+    "r697_rec0",
+    "r697_rec2",
+    "r697_rec5"
+   ],
+   "resolutions": [],
+   "sha256": "bc633c98281444da57f27af0342596d9de51eb6c528293bcdd4ee67d66966250",
+   "bytes": 179196
+  }
+ },
+ "race": {
+  "sofia": {
+   "id": "sofia",
+   "file": "race_sofia.glb",
+   "resource": 34,
+   "pack": 27,
+   "pack_equiv_resource": 704,
+   "table_board": "r818+0x000000",
+   "source": "hi_rig",
+   "counts": {
+    "items": 269,
+    "quads": 213,
+    "tris": 56,
+    "triangles": 482,
+    "vertices": 1020,
+    "color_vertices_non_neutral": 168
+   },
+   "materials": [
+    "r27_rec82",
+    "r27_rec85",
+    "r27_rec89",
+    "r27_rec87",
+    "r27_rec88",
+    "r27_rec83",
+    "r27_rec84",
+    "r27_rec90",
+    "r27_rec76"
+   ],
+   "resolutions": [
+    {
+     "part": 0,
+     "off": 3128,
+     "vf0_lo": 0,
+     "resolved_pack": 27,
+     "resolved_rec": 85,
+     "how": "part_dominant"
+    },
+    {
+     "part": 2,
+     "off": 5300,
+     "vf0_lo": 0,
+     "resolved_pack": 27,
+     "resolved_rec": 88,
+     "how": "part_dominant"
+    },
+    {
+     "part": 2,
+     "off": 5380,
+     "vf0_lo": 0,
+     "resolved_pack": 27,
+     "resolved_rec": 88,
+     "how": "part_dominant"
+    }
+   ],
+   "sha256": "25500a929fa937dee56a714d4647090deeb2269f13abd564a95250a0163b65b7",
+   "bytes": 69868
+  },
+  "paolo": {
+   "id": "paolo",
+   "file": "race_paolo.glb",
+   "resource": 33,
+   "pack": 25,
+   "pack_equiv_resource": 705,
+   "table_board": "r818+0x000000",
+   "source": "hi_rig",
+   "counts": {
+    "items": 283,
+    "quads": 241,
+    "tris": 42,
+    "triangles": 524,
+    "vertices": 1090,
+    "color_vertices_non_neutral": 14
+   },
+   "materials": [
+    "r25_rec77",
+    "r25_rec78",
+    "r25_rec79",
+    "r25_rec81",
+    "r25_rec80",
+    "r25_rec76"
+   ],
+   "resolutions": [
+    {
+     "part": 0,
+     "off": 2048,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 78,
+     "how": "part_dominant"
+    },
+    {
+     "part": 0,
+     "off": 2432,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 78,
+     "how": "part_dominant"
+    },
+    {
+     "part": 2,
+     "off": 5092,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 79,
+     "how": "part_dominant"
+    },
+    {
+     "part": 2,
+     "off": 5172,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 79,
+     "how": "part_dominant"
+    },
+    {
+     "part": 3,
+     "off": 6428,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 3,
+     "off": 6588,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 3,
+     "off": 6748,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 3,
+     "off": 7068,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    }
+   ],
+   "sha256": "22f79a2c5e2d9915e8045f5c9ee966de3bec6a909334f2c6e4c9f37e871787e9",
+   "bytes": 73728
+  },
+  "albert": {
+   "id": "albert",
+   "file": "race_albert.glb",
+   "resource": 29,
+   "pack": 15,
+   "pack_equiv_resource": 708,
+   "table_board": "r818+0x000000",
+   "source": "hi_rig",
+   "counts": {
+    "items": 252,
+    "quads": 190,
+    "tris": 62,
+    "triangles": 442,
+    "vertices": 946,
+    "color_vertices_non_neutral": 0
+   },
+   "materials": [
+    "r15_rec77",
+    "r15_rec78",
+    "r15_rec79",
+    "r15_rec81",
+    "r15_rec76"
+   ],
+   "resolutions": [
+    {
+     "part": 5,
+     "off": 11056,
+     "vf0_lo": 0,
+     "resolved_pack": 15,
+     "resolved_rec": 79,
+     "how": "part_dominant"
+    },
+    {
+     "part": 5,
+     "off": 11136,
+     "vf0_lo": 0,
+     "resolved_pack": 15,
+     "resolved_rec": 79,
+     "how": "part_dominant"
+    }
+   ],
+   "sha256": "6fdaae539e09a2cfe5c73e6d1d0177b73050f3f74ac75e8eb43c200e4f42b168",
+   "bytes": 68060
+  },
+  "gus": {
+   "id": "gus",
+   "file": "race_gus.glb",
+   "resource": 30,
+   "pack": 17,
+   "pack_equiv_resource": 709,
+   "table_board": "r818+0x000000",
+   "source": "hi_rig",
+   "counts": {
+    "items": 289,
+    "quads": 250,
+    "tris": 39,
+    "triangles": 539,
+    "vertices": 1117,
+    "color_vertices_non_neutral": 605
+   },
+   "materials": [
+    "r17_rec77",
+    "r17_rec85",
+    "r17_rec79",
+    "r17_rec81",
+    "r17_rec80",
+    "r17_rec76"
+   ],
+   "resolutions": [
+    {
+     "part": 0,
+     "off": 1764,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 85,
+     "how": "part_dominant"
+    },
+    {
+     "part": 0,
+     "off": 1836,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 85,
+     "how": "part_dominant"
+    },
+    {
+     "part": 0,
+     "off": 3672,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 85,
+     "how": "part_dominant"
+    },
+    {
+     "part": 3,
+     "off": 7276,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 4,
+     "off": 8412,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 79,
+     "how": "part_dominant"
+    },
+    {
+     "part": 4,
+     "off": 8492,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 79,
+     "how": "part_dominant"
+    },
+    {
+     "part": 4,
+     "off": 10244,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 79,
+     "how": "part_dominant"
+    },
+    {
+     "part": 4,
+     "off": 10324,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 79,
+     "how": "part_dominant"
+    },
+    {
+     "part": 7,
+     "off": 14624,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 79,
+     "how": "part_dominant"
+    },
+    {
+     "part": 7,
+     "off": 16328,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 79,
+     "how": "part_dominant"
+    },
+    {
+     "part": 9,
+     "off": 17520,
+     "vf0_lo": 0,
+     "resolved_pack": 17,
+     "resolved_rec": 80,
+     "how": "part_dominant"
+    },
+    {
+     "part": 9,
+     "off": 17600,
+     "vf0_lo": 0,
+     "resolved_pack": 17,
+     "resolved_rec": 80,
+     "how": "part_dominant"
+    },
+    {
+     "part": 10,
+     "off": 19496,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 11,
+     "off": 21580,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 12,
+     "off": 22480,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 12,
+     "off": 22552,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 12,
+     "off": 22632,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 13,
+     "off": 23276,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 13,
+     "off": 23356,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 13,
+     "off": 23444,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    }
+   ],
+   "sha256": "1b44c32e412c796e863b1059e1bb24cbd1c32baca87a4f1976f30af0e01ee4a5",
+   "bytes": 70012
+  },
+  "mbelle": {
+   "id": "mbelle",
+   "file": "race_mbelle.glb",
+   "resource": 31,
+   "pack": 19,
+   "pack_equiv_resource": 707,
+   "table_board": "r818+0x000000",
+   "source": "hi_rig",
+   "counts": {
+    "items": 301,
+    "quads": 255,
+    "tris": 46,
+    "triangles": 556,
+    "vertices": 1158,
+    "color_vertices_non_neutral": 45
+   },
+   "materials": [
+    "r19_rec76",
+    "r19_rec77",
+    "r19_rec78",
+    "r19_rec79",
+    "r19_rec81",
+    "r19_rec80"
+   ],
+   "resolutions": [],
+   "sha256": "8467f666dcf58a6085a8431793af60927d882e25e5e339acb9705d4ec758f202",
+   "bytes": 78248
+  },
+  "noodles": {
+   "id": "noodles",
+   "file": "race_noodles.glb",
+   "resource": 32,
+   "pack": 21,
+   "pack_equiv_resource": 706,
+   "table_board": "r818+0x000000",
+   "source": "hi_rig",
+   "counts": {
+    "items": 332,
+    "quads": 272,
+    "tris": 60,
+    "triangles": 604,
+    "vertices": 1268,
+    "color_vertices_non_neutral": 362
+   },
+   "materials": [
+    "r21_rec76",
+    "r21_rec78",
+    "r21_rec81",
+    "r21_rec79",
+    "r21_rec77"
+   ],
+   "resolutions": [
+    {
+     "part": 0,
+     "off": 1964,
+     "vf0_lo": 55,
+     "resolved_pack": 21,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 0,
+     "off": 3116,
+     "vf0_lo": 55,
+     "resolved_pack": 21,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 0,
+     "off": 3384,
+     "vf0_lo": 55,
+     "resolved_pack": 21,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    }
+   ],
+   "sha256": "9f6973f0b757184b592ceb79b331a82db2336732b7ad4228abd882742cd59e9e",
+   "bytes": 78864
+  }
+ },
+ "race_lod0": {
+  "sofia": {
+   "id": "sofia",
+   "file": "race_lod0_sofia.glb",
+   "resource": 1,
+   "pack": 27,
+   "hi_rig": 34,
+   "counts": {
+    "items": 177,
+    "quads": 159,
+    "tris": 18,
+    "triangles": 336,
+    "vertices": 690,
+    "color_vertices_non_neutral": 103
+   },
+   "materials": [
+    "r27_rec82",
+    "r27_rec85",
+    "r27_rec89",
+    "r27_rec87",
+    "r27_rec88",
+    "r27_rec76",
+    "r27_rec83",
+    "r27_rec84",
+    "r27_rec90"
+   ],
+   "resolutions": [
+    {
+     "part": 0,
+     "off": 3128,
+     "vf0_lo": 0,
+     "resolved_pack": 27,
+     "resolved_rec": 85,
+     "how": "part_dominant"
+    },
+    {
+     "part": 2,
+     "off": 5276,
+     "vf0_lo": 0,
+     "resolved_pack": 27,
+     "resolved_rec": 88,
+     "how": "part_dominant"
+    }
+   ],
+   "sha256": "751bfd7a78ac295bcb219b0b9b757b4232bbf44e2432581bddb4df2dc57601bf",
+   "bytes": 57660
+  },
+  "paolo": {
+   "id": "paolo",
+   "file": "race_lod0_paolo.glb",
+   "resource": 2,
+   "pack": 25,
+   "hi_rig": 33,
+   "counts": {
+    "items": 180,
+    "quads": 168,
+    "tris": 12,
+    "triangles": 348,
+    "vertices": 708,
+    "color_vertices_non_neutral": 14
+   },
+   "materials": [
+    "r25_rec77",
+    "r25_rec78",
+    "r25_rec79",
+    "r25_rec81",
+    "r25_rec80",
+    "r25_rec76"
+   ],
+   "resolutions": [
+    {
+     "part": 0,
+     "off": 2048,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 78,
+     "how": "part_dominant"
+    },
+    {
+     "part": 0,
+     "off": 2432,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 78,
+     "how": "part_dominant"
+    },
+    {
+     "part": 2,
+     "off": 5092,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 79,
+     "how": "part_dominant"
+    },
+    {
+     "part": 2,
+     "off": 5172,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 79,
+     "how": "part_dominant"
+    },
+    {
+     "part": 3,
+     "off": 6428,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 3,
+     "off": 6588,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 3,
+     "off": 6748,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 3,
+     "off": 7068,
+     "vf0_lo": 0,
+     "resolved_pack": 25,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    }
+   ],
+   "sha256": "86fe6d560c015220e81809a978bbd0f6d0caadc0c5a619d6f6c0d1dcda988d2c",
+   "bytes": 58876
+  },
+  "albert": {
+   "id": "albert",
+   "file": "race_lod0_albert.glb",
+   "resource": 3,
+   "pack": 15,
+   "hi_rig": 29,
+   "counts": {
+    "items": 175,
+    "quads": 155,
+    "tris": 20,
+    "triangles": 330,
+    "vertices": 680,
+    "color_vertices_non_neutral": 0
+   },
+   "materials": [
+    "r15_rec77",
+    "r15_rec78",
+    "r15_rec79",
+    "r15_rec81",
+    "r15_rec76"
+   ],
+   "resolutions": [],
+   "sha256": "82a205c396a4fd2f349a7486835d82613889295245d8052034475177c985306c",
+   "bytes": 57792
+  },
+  "gus": {
+   "id": "gus",
+   "file": "race_lod0_gus.glb",
+   "resource": 4,
+   "pack": 17,
+   "hi_rig": 30,
+   "counts": {
+    "items": 177,
+    "quads": 164,
+    "tris": 13,
+    "triangles": 341,
+    "vertices": 695,
+    "color_vertices_non_neutral": 326
+   },
+   "materials": [
+    "r17_rec77",
+    "r17_rec85",
+    "r17_rec79",
+    "r17_rec81",
+    "r17_rec80",
+    "r17_rec76"
+   ],
+   "resolutions": [
+    {
+     "part": 0,
+     "off": 1764,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 85,
+     "how": "part_dominant"
+    },
+    {
+     "part": 0,
+     "off": 1836,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 85,
+     "how": "part_dominant"
+    },
+    {
+     "part": 0,
+     "off": 3672,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 85,
+     "how": "part_dominant"
+    },
+    {
+     "part": 3,
+     "off": 5952,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 3,
+     "off": 6604,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 7,
+     "off": 10120,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 79,
+     "how": "part_dominant"
+    },
+    {
+     "part": 10,
+     "off": 12052,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 11,
+     "off": 13244,
+     "vf0_lo": 21,
+     "resolved_pack": 17,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    }
+   ],
+   "sha256": "e75cf341604c48140ef3f1c5632be83b28d813be693e88b486c8b0de7a760692",
+   "bytes": 53604
+  },
+  "mbelle": {
+   "id": "mbelle",
+   "file": "race_lod0_mbelle.glb",
+   "resource": 5,
+   "pack": 19,
+   "hi_rig": 31,
+   "counts": {
+    "items": 181,
+    "quads": 163,
+    "tris": 18,
+    "triangles": 344,
+    "vertices": 706,
+    "color_vertices_non_neutral": 0
+   },
+   "materials": [
+    "r19_rec76",
+    "r19_rec77",
+    "r19_rec78",
+    "r19_rec79",
+    "r19_rec81",
+    "r19_rec80"
+   ],
+   "resolutions": [],
+   "sha256": "d2f7f137a8ce0b89154c301b0e40099c59bfb4f6113d59a9f9506f55763b7b48",
+   "bytes": 60660
+  },
+  "noodles": {
+   "id": "noodles",
+   "file": "race_lod0_noodles.glb",
+   "resource": 6,
+   "pack": 21,
+   "hi_rig": 32,
+   "counts": {
+    "items": 187,
+    "quads": 171,
+    "tris": 16,
+    "triangles": 358,
+    "vertices": 732,
+    "color_vertices_non_neutral": 221
+   },
+   "materials": [
+    "r21_rec76",
+    "r21_rec78",
+    "r21_rec81",
+    "r21_rec79",
+    "r21_rec77"
+   ],
+   "resolutions": [
+    {
+     "part": 0,
+     "off": 1964,
+     "vf0_lo": 55,
+     "resolved_pack": 21,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 0,
+     "off": 3116,
+     "vf0_lo": 55,
+     "resolved_pack": 21,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    },
+    {
+     "part": 0,
+     "off": 3384,
+     "vf0_lo": 55,
+     "resolved_pack": 21,
+     "resolved_rec": 81,
+     "how": "part_dominant"
+    }
+   ],
+   "sha256": "e5f62355c238c0757a7db5400d359b3f434820039b0371b09434cdfb695e7b2c",
+   "bytes": 58024
+  }
+ },
+ "rival": {
+  "id": "rival",
+  "file": "rival.glb",
+  "resource": 7,
+  "pack": 23,
+  "table_record": 6,
+  "table_hi_rig_inconsistent": 34,
+  "note": "r818 rider table record 6: body r7 (Paolo geometry) + tex r23/r24 (red jersey, green yoke, white helmet, blue jeans); hi_rig field r34 is Sofia geometry and is not used",
+  "counts": {
+   "items": 180,
+   "quads": 168,
+   "tris": 12,
+   "triangles": 348,
+   "vertices": 708,
+   "color_vertices_non_neutral": 14
+  },
+  "materials": [
+   "r23_rec77",
+   "r23_rec78",
+   "r23_rec79",
+   "r23_rec81",
+   "r23_rec80",
+   "r23_rec76"
+  ],
+  "resolutions": [
+   {
+    "part": 0,
+    "off": 2048,
+    "vf0_lo": 0,
+    "resolved_pack": 23,
+    "resolved_rec": 78,
+    "how": "part_dominant"
+   },
+   {
+    "part": 0,
+    "off": 2432,
+    "vf0_lo": 0,
+    "resolved_pack": 23,
+    "resolved_rec": 78,
+    "how": "part_dominant"
+   },
+   {
+    "part": 2,
+    "off": 5092,
+    "vf0_lo": 0,
+    "resolved_pack": 23,
+    "resolved_rec": 79,
+    "how": "part_dominant"
+   },
+   {
+    "part": 2,
+    "off": 5172,
+    "vf0_lo": 0,
+    "resolved_pack": 23,
+    "resolved_rec": 79,
+    "how": "part_dominant"
+   },
+   {
+    "part": 3,
+    "off": 6428,
+    "vf0_lo": 0,
+    "resolved_pack": 23,
+    "resolved_rec": 81,
+    "how": "part_dominant"
+   },
+   {
+    "part": 3,
+    "off": 6748,
+    "vf0_lo": 0,
+    "resolved_pack": 23,
+    "resolved_rec": 81,
+    "how": "part_dominant"
+   }
+  ],
+  "sha256": "3926510727d350622c4d27180d33a00eed3322ef3e40af9a5e380644c72afc2a",
+  "bytes": 58120
+ },
+ "total_items_exported": 4791
+}

@@ -8,10 +8,10 @@
   "scooter": "scooter_113_r7.glb"
  },
  "sha256": {
-  "/Users/crosta/radikal-bikers/public/rom-assets/r7/rider/rider_r702_albert_rig.json": "abbbeda1ccbec953f3004c8856b678ff47fc10fbfde24215ed5b9419df931fdd",
-  "/Users/crosta/radikal-bikers/public/rom-assets/r7/rider/textures/k697_r002_albert_atlas.png": "99a043aafefaebf583a51fc89649ab7c4227e3af0a464ef45dbf5b808b388ffc",
-  "/Users/crosta/radikal-bikers/public/rom-assets/r7/rider/textures/k697_r005_helmet_orange.png": "9fa309f57f3472621c55e9d4e2d4bb5d591a08ff402779511705439772384c1d",
-  "/Users/crosta/radikal-bikers/public/rom-assets/r7/rider/scooter_113_r7.glb": "b76bf4afbfe5496999d4581a96afbbb13629dcb666e00c0078f6acc075d885b9"
+  "public/rom-assets/r7/rider/rider_r702_albert_rig.json": "abbbeda1ccbec953f3004c8856b678ff47fc10fbfde24215ed5b9419df931fdd",
+  "public/rom-assets/r7/rider/textures/k697_r002_albert_atlas.png": "99a043aafefaebf583a51fc89649ab7c4227e3af0a464ef45dbf5b808b388ffc",
+  "public/rom-assets/r7/rider/textures/k697_r005_helmet_orange.png": "9fa309f57f3472621c55e9d4e2d4bb5d591a08ff402779511705439772384c1d",
+  "public/rom-assets/r7/rider/scooter_113_r7.glb": "b76bf4afbfe5496999d4581a96afbbb13629dcb666e00c0078f6acc075d885b9"
  },
  "materials": [
   "atlas",

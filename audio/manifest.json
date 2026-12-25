@@ -1,6 +1,33 @@
 {
-  "version": 2,
-  "_doc": "Audio Radikal Bikers PS1 (Round 4 + R5 + R9-AUDIO). REGOLA ASSOLUTA R9: nessuna sintesi, nessun oscillatore, nessun fallback sintetico; un suono suona SOLO se il file e' un campione reale con evidenza diretta (ROM VAG/XA o cattura SPU PCSX-Redux nel contesto preciso). SFX/loop mancante = MUTO. R9-AUDIO ha rimosso le chiavi dedotte/non verificate di R8 (select, confirm, back, icon, target, crash, crash_boom, land, ped_hit, ped_fall, pickup_ingredient, ingredient) e i file derivati ui_select/ui_confirm/ui_back/pickup_icon/target.ogg. Aggiunti ped_hit_ps1 (cattura SPU reale del HIT pedone in Gara 1, frame 1545 = t 30.90 s) e dog_hit_ps1 (cattura SPU reale del HIT cane, frame 160 = t 3.20 s). Restano solo musica XA/FMV reale e voci ROM annunciatore/nomi circuito con provenienza verificata (docs/parity/r4_audio.md, r5_audio.md, r8_char.md, r9_audio.md). Vedi docs/parity/r9_audio.md per l'audit completo.",
+  "version": 3,
+  "_doc": "Audio Radikal Bikers PS1 — Wave 1 audio-spu (r15). Fonte di verita': 64 sample SPU/ADPCM standalone estratti da DATA.BIN con le tabelle ESATTE di SLES_019.43 (r35 bank1 41 sample @0x38994; r816 bank0 23 sample @0x38a38), pitch 0x078D (1933/4096*44100 = 20811.84 Hz) ricampionato a 44.1 kHz (4096/1933), picco decodificato <= -1 dBFS. Ogni file di parlato/SFX e' UN SOLO sample (nessun incollaggio: rimossi bonus/ah/high_speed/shout_long_05/shout_16/trackname_07_diavola_2/track_margherita e il falso countdown.ogg). Loop hardware di StartLoops 0x80022330: engine=r35[23], kick/rev/skid=r35[24], turbo/secondary=r35[37]. Musiche XA/STR ricodificate dai master WAV jPSXdec con picco decodificato <= -1 dBFS; race.ogg loopEnd = 165.8133 s (durata intera). Evidenze: docs/parity/r9_audio.md (nota SUPERSEDE), tools/parity/r15_audio/bank_report.json, tools/parity/r15_audio/README.md.",
+  "engine": {
+    "loop": {
+      "url": "loops/engine_r35_23.ogg",
+      "loop": true,
+      "gain": 0.64,
+      "rate": 1.0,
+      "_note": "r35[23] StartLoops voce 0+1 (0x80022330 sample 0x17). winfull: f0 145.3 Hz @100 km/h vs 115.75 Hz del sample -> rate 1.255; bed PS1 RMS 0.0483. engineBus = vol.engine^2 * masterOut(0.9): con slider #opt-engine default 55 -> 0.3025*0.9*0.64*RMS(loop 0.274) = 0.0477 RMS in uscita (= PS1)."
+    }
+  },
+  "kick": {
+    "loop": {
+      "url": "loops/rev_kick_skid_r35_24.ogg",
+      "loop": true,
+      "gain": 0.35,
+      "rate": 1.0,
+      "_note": "r35[24] StartLoops voce 2 (sample 0x18): rev/turbo/kick/skid loop 0.339 s; winfull 5.51-7.20/24.42-25.44/38.94-41.0/48.06-49.1 s."
+    }
+  },
+  "turbo": {
+    "loop": {
+      "url": "loops/secondary_r35_37.ogg",
+      "loop": true,
+      "gain": 0.18,
+      "rate": 1.0,
+      "_note": "r35[37] StartLoops voce 3 (sample 0x25): loop secondario 0.994 s; winfull 38.0-43.5 s (fase TURBO, timer PS1 300 frame = 6.0 s in 0x8008925c)."
+    }
+  },
   "music": {
     "menu": {
       "url": "music/silence.ogg",
@@ -8,43 +35,42 @@
       "loopStart": 0,
       "loopEnd": 2.0,
       "gain": 0.5,
-      "_note": "R4/R5: nel riferimento il titolo/menu non ha musica ROM (silenzio tra una battuta e l'altra). NON riattivare menu.ogg come 'tema menu': R5 ha misurato che fmv_intro_theme (menu.ogg) e' un estratto di race_xa_ch1 = race2.ogg (xcorr 0.952), quindi suonerebbe la musica di race2."
+      "_note": "R4/R5: nel titolo/menu del riferimento nessuna musica ROM. menu.ogg = fmv_intro_theme (estratto di race2 xcorr 0.952): non riattivare."
     },
     "briefing": {
       "url": "music/char1.ogg",
       "loop": false,
-      "gain": 1.35,
-      "_note": "R4: MANONE (fmv_manone = char1.ogg, XA 37800 Hz rate 1.0) confermato a 80.21 s nel rif. (corr 0.96); one-shot 9.44 s. Gain 1.35: nel rif. il contributo RMS di MANONE e' 0.80x quello di race_xa_ch0 (qui 1.35*0.125 / (0.78*0.276) = 0.78). R5: questa chiave resta il briefing del circuito 1; il longplay mostra che il briefing del circuito 2 (CAPRICCIOSA, 754.2-760.2 s) suona fmv_mantwo = char2.ogg (corr 0.94-0.95): flow/main devono chiamare startMusic('char' + (deliveryIndex+1)) (vedi docs/parity/r5_audio.md)."
+      "gain": 1.36,
+      "_note": "MANONE (fmv_manone) = briefing circuito 1, one-shot 9.44 s (R4 corr 0.976). gain 1.36 compensa la normalizzazione a -1 dBFS (prima overshoot +2.18 dBFS)."
     },
     "race": {
       "url": "music/race.ogg",
       "loop": true,
       "loopStart": 0,
-      "loopEnd": 155.5,
-      "gain": 0.78,
-      "_note": "R4: race_xa_ch0 confermato a 100.83 s nel rif. (corr 0.87-0.90, rate 1.0, gain rel. 0.054). R5: race.ogg ricompare anche nella gara subito dopo il livello 1 nel longplay (173.54 s offset 68.0 corr 0.893; 208-218 s offset 85-93 corr 0.84-0.88): la gara 2 del longplay usa ancora race_xa_ch0. Il remake per delivery 2 seleziona race2 (variant '2'): vedi docs/parity/r5_audio.md (punto aperto per main)."
+      "loopEnd": 165.8133,
+      "gain": 0.89,
+      "_note": "WAVE.XA ch0 = race_xa_ch0 (R4 corr 0.87-0.90): durata esatta 165.8133 s; loopEnd = 165.8133 (nessun taglio dei 10.3 s finali). gain 0.89 compensa la normalizzazione a -1 dBFS."
     },
     "race2": {
       "url": "music/race2.ogg",
       "loop": true,
       "loopStart": 0,
       "loopEnd": 155.0,
-      "gain": 0.75,
-      "_note": "R5: race_xa_ch1 confermato in gare successive del longplay: 1218.8 s (offset 68.0, corr 0.864), 1272.48 s (offset 64.0, corr 0.921), 1422.39 s (offset 98.0, corr 0.897). E' anche la sorgente di menu.ogg/results.ogg (fmv_intro/outro_theme, xcorr 0.952/0.980)."
+      "gain": 0.85
     },
     "race3": {
       "url": "music/race3.ogg",
       "loop": true,
       "loopStart": 0,
       "loopEnd": 238.0,
-      "gain": 0.68
+      "gain": 0.78
     },
     "race4": {
       "url": "music/race4.ogg",
       "loop": true,
       "loopStart": 0,
       "loopEnd": 238.0,
-      "gain": 0.66
+      "gain": 0.82
     },
     "results": {
       "url": "music/silence.ogg",
@@ -52,22 +78,22 @@
       "loopStart": 0,
       "loopEnd": 2.0,
       "gain": 0.5,
-      "_note": "R4/R5: nei risultati del riferimento (156-164 s, pannelli bonus 648-651 / 829-832 s) non suona musica ROM. NON riattivare results.ogg come 'tema risultati': R5 ha misurato che fmv_outro_theme (results.ogg) e' un estratto di race_xa_ch1 = race2.ogg (xcorr 0.980); i match di results.ogg a 824.16 s e menu.ogg a 1430.03 s nel longplay sono in realta' race2.ogg che suona in gara."
+      "_note": "R4/R5: nessuna musica ROM nei risultati; results.ogg = fmv_outro_theme (estratto di race2 xcorr 0.98): non riattivare."
     },
     "char1": {
       "url": "music/char1.ogg",
       "loop": false,
-      "gain": 0.9
+      "gain": 0.91
     },
     "char2": {
       "url": "music/char2.ogg",
       "loop": false,
-      "gain": 0.9
+      "gain": 0.84
     },
     "char3": {
       "url": "music/char3.ogg",
       "loop": false,
-      "gain": 0.9
+      "gain": 0.91
     },
     "char4": {
       "url": "music/char4.ogg",
@@ -91,463 +117,1495 @@
     }
   },
   "sfx": {
-    "countdown": {
-      "url": "sfx/countdown.ogg",
-      "gain": 0.75
-    },
-    "go": {
-      "url": "sfx/go.ogg",
-      "gain": 1.07,
-      "duck": 0.35
-    },
     "win": {
       "url": "sfx/win.ogg",
-      "gain": 0.79,
-      "duck": 0.35
-    },
-    "lose": {
-      "url": "sfx/lose.ogg",
-      "gain": 1.33,
-      "duck": 0.35
-    },
-    "you_win": {
-      "url": "sfx/win.ogg",
-      "gain": 0.79,
-      "duck": 0.35
-    },
-    "you_lose": {
-      "url": "sfx/lose.ogg",
-      "gain": 1.33,
-      "duck": 0.35
-    },
-    "lets_go_2": {
-      "url": "sfx/lets_go_2.ogg",
-      "gain": 1.05,
-      "duck": 0.35
-    },
-    "extra_time": {
-      "url": "sfx/extra_time.ogg",
-      "gain": 1.16,
-      "duck": 0.35
-    },
-    "time_extended": {
-      "url": "sfx/time_extended.ogg",
-      "gain": 1.09,
-      "duck": 0.35
-    },
-    "times_up": {
-      "url": "sfx/times_up.ogg",
-      "gain": 1.2,
-      "duck": 0.35
-    },
-    "power_kick": {
-      "url": "sfx/power_kick.ogg",
-      "gain": 0.75,
-      "duck": 0.35
-    },
-    "turbo_voice": {
-      "url": "sfx/turbo_voice.ogg",
-      "gain": 0.75,
-      "duck": 0.35
-    },
-    "speed_indicator": {
-      "url": "sfx/speed_indicator.ogg",
-      "gain": 1.01,
-      "duck": 0.35
-    },
-    "high_speed": {
-      "url": "sfx/high_speed.ogg",
-      "gain": 1.12,
-      "duck": 0.35
-    },
-    "game_over": {
-      "url": "sfx/game_over.ogg",
-      "gain": 1.05,
-      "duck": 0.35
-    },
-    "woo": {
-      "url": "sfx/woo.ogg",
-      "gain": 0.99,
-      "duck": 0.35
-    },
-    "yeah": {
-      "url": "sfx/yeah.ogg",
-      "gain": 1.09,
-      "duck": 0.35
-    },
-    "bonus": {
-      "url": "sfx/bonus.ogg",
-      "gain": 1.07,
-      "duck": 0.35
-    },
-    "ah": {
-      "url": "sfx/ah.ogg",
-      "gain": 0.75,
-      "duck": 0.35
-    },
-    "shout_02": {
-      "url": "sfx/shout_02.ogg",
-      "gain": 1.36,
-      "duck": 0.35
-    },
-    "shout_03": {
-      "url": "sfx/shout_03.ogg",
-      "gain": 1.18,
-      "duck": 0.35
-    },
-    "shout_04": {
-      "url": "sfx/shout_04.ogg",
-      "gain": 1.31,
-      "duck": 0.35
-    },
-    "shout_long_05": {
-      "url": "sfx/shout_long_05.ogg",
-      "gain": 1.0,
-      "duck": 0.35
-    },
-    "shout_16": {
-      "url": "sfx/shout_16.ogg",
-      "gain": 1.21,
-      "duck": 0.35
-    },
-    "shout_long_19": {
-      "url": "sfx/shout_long_19.ogg",
-      "gain": 0.91,
-      "duck": 0.35
-    },
-    "shout_short_20": {
-      "url": "sfx/shout_short_20.ogg",
-      "gain": 1.6,
-      "duck": 0.35
-    },
-    "track_america": {
-      "url": "sfx/trackname_03_america.ogg",
-      "gain": 1.08,
-      "duck": 0.3
-    },
-    "track_diavola": {
-      "url": "sfx/trackname_05_diavola.ogg",
-      "gain": 1.06,
-      "duck": 0.3
-    },
-    "track_diavola_2": {
-      "url": "sfx/trackname_07_diavola_2.ogg",
-      "gain": 0.83,
-      "duck": 0.3
-    },
-    "track_fantasia": {
-      "url": "sfx/trackname_06_fantasia.ogg",
-      "gain": 1.04,
-      "duck": 0.3
-    },
-    "track_marinara": {
-      "url": "sfx/trackname_12_marinara.ogg",
-      "gain": 0.86,
-      "duck": 0.3
-    },
-    "track_reggiana": {
-      "url": "sfx/trackname_19_reggiana.ogg",
-      "gain": 0.95,
-      "duck": 0.3
-    },
-    "track_radikal_bikers": {
-      "url": "sfx/trackname_18_radikal_bikers.ogg",
-      "gain": 1.05,
-      "duck": 0.3
-    },
-    "track_next_circuit": {
-      "url": "sfx/trackname_14_next_circuit.ogg",
-      "gain": 1.02,
-      "duck": 0.3
-    },
-    "track_margherita": {
-      "url": "sfx/track_margherita.ogg",
-      "gain": 0.88,
-      "duck": 0.3
-    },
-    "trackname_01_circuit_a": {
-      "url": "sfx/trackname_01_circuit_a.ogg",
-      "gain": 0.88,
-      "duck": 0.3
-    },
-    "trackname_02_circuit_b": {
-      "url": "sfx/trackname_02_circuit_b.ogg",
-      "gain": 1.12,
-      "duck": 0.3
-    },
-    "trackname_04_short": {
-      "url": "sfx/trackname_04_short.ogg",
-      "gain": 1.21,
-      "duck": 0.3
-    },
-    "trackname_08_circuit_c": {
-      "url": "sfx/trackname_08_circuit_c.ogg",
-      "gain": 1.07,
-      "duck": 0.3
-    },
-    "trackname_09_margherita_1": {
-      "url": "sfx/trackname_09_margherita_1.ogg",
-      "gain": 0.75,
-      "duck": 0.3
-    },
-    "trackname_10_margherita_2": {
-      "url": "sfx/trackname_10_margherita_2.ogg",
-      "gain": 1.07,
-      "duck": 0.3
-    },
-    "trackname_11_short": {
-      "url": "sfx/trackname_11_short.ogg",
-      "gain": 1.25,
-      "duck": 0.3
-    },
-    "trackname_13_circuit_d": {
-      "url": "sfx/trackname_13_circuit_d.ogg",
-      "gain": 0.93,
-      "duck": 0.3
-    },
-    "trackname_15_circuit_e": {
-      "url": "sfx/trackname_15_circuit_e.ogg",
-      "gain": 0.93,
-      "duck": 0.3
-    },
-    "trackname_16_circuit_f": {
-      "url": "sfx/trackname_16_circuit_f.ogg",
-      "gain": 1.09,
-      "duck": 0.3
-    },
-    "trackname_17_circuit_g": {
-      "url": "sfx/trackname_17_circuit_g.ogg",
-      "gain": 0.89,
-      "duck": 0.3
-    },
-    "fmv_info": {
-      "url": "sfx/fmv_info.ogg",
-      "gain": 1.03,
-      "duck": 0.3
-    },
-    "sofia_ok": {
-      "url": "sfx/sofia_ok.ogg",
       "gain": 0.9,
       "duck": 0.35,
-      "_note": "R8-CHAR (file) + R8-AUDIO (integrazione manifest): conferma iniziali SOFIA = prima frase della banca VAG voice_tracknames_bank (blocchi 6459..7078, 0.39365 s ROM -> 0.834 s slowed 0.4719238x), corr 0.993 col dump SPU (tools/parity/r8_char/build_sofia_ok.py). Usata da main.js playCharOkSfx('sofia')"
+      "_slot": "r35[0]",
+      "_role": "win_voice"
     },
-    "dog_hit_ps1": {
-      "url": "sfx/dog_hit_ps1.ogg",
-      "gain": 1.0,
-      "duck": 0.15,
-      "_note": "R9-AUDIO: collisione con il cane (PS1 actor slot 105) in Gara 1, cattura SPU reale PCSX-Redux (wavdump, route tools/parity/r9_audio/routes/doghit_R130_150.buttons.txt; trigger frame 124, collisione frame 160 = t=3.20 s, evento SPU 3.235-3.495 s, 0.26 s, 44.1 kHz mono, fade 3/8 ms, peak -1 dBFS). Effetto SPU-rendered (nessun match con voci/beep VAG ROM ne con ped_hit_ps1); assente nella route near-miss doghit_R128_148. Evidenza: tools/parity/r9_audio/dog_hit_ps1_provenance.json, docs/parity/r9_audio.md."
-    },
-    "crash_graze_ps1": {
-      "url": "sfx/crash_graze_ps1.ogg",
-      "gain": 1.0,
-      "duck": 0.15,
-      "_note": "R13-AUDIO: lato sinistro / sfioramento auto in Gara 1, cattura SPU reale PCSX-Redux PAL (winfull/out.wav, contatto f450-460 = 9.0-9.2 s; evento SPU 9.47-10.29 s). Corrisponde al SOLO burst A (9.545-9.904 s nativo, 0.359 s, playback 0.4719238x) della banca VAG annunciatore voice_announcer_13_shout_ah_12 (ah.ogg); burst B (9.914-10.129 s) non suonato dalla PS1 e rimosso. Match: NCC prefisso 0.80 s = +0.69 @9.589 s, coseno spettrale 0.83; 12 parziali 1 Hz identici. Evidenza: tools/parity/r13_audio/crash_ps1_provenance.json, docs/parity/r13_audio.md. Trigger: _startGraze."
+    "spu_r35_01": {
+      "url": "sfx/r35_01.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r35[1]",
+      "_role": "voice_unused"
     },
     "crash_hit_ps1": {
       "url": "sfx/crash_hit_ps1.ogg",
       "gain": 1.0,
       "duck": 0.15,
-      "_note": "R13-AUDIO: tamponamento / investimento auto in Gara 1, cattura SPU reale PCSX-Redux PAL (winfull/out.wav, collisione f1354-1356 = 27.08-27.12 s; evento SPU 27.146-27.86 s). Corrisponde al SOLO burst A (1.025-1.369 s nativo, 0.344 s, playback 0.4719238x) della banca VAG annunciatore voice_announcer_02_bonus_or_shout_01 (bonus.ogg); burst B (1.384-1.564 s) non suonato dalla PS1 e rimosso. Match: NCC prefisso 0.65 s = +0.73 @27.146 s, coseno spettrale 0.85. Evidenza: tools/parity/r13_audio/crash_ps1_provenance.json, docs/parity/r13_audio.md. Trigger: _startCrash."
+      "_slot": "r35[2]",
+      "_role": "crash_hit"
+    },
+    "spu_r35_03": {
+      "url": "sfx/r35_03.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r35[3]",
+      "_role": "voice"
+    },
+    "shout_02": {
+      "url": "sfx/shout_02.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[4]",
+      "_role": "voice"
+    },
+    "shout_03": {
+      "url": "sfx/shout_03.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[5]",
+      "_role": "voice"
+    },
+    "shout_04": {
+      "url": "sfx/shout_04.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[6]",
+      "_role": "voice"
+    },
+    "spu_r35_07": {
+      "url": "sfx/r35_07.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r35[7]",
+      "_role": "voice"
+    },
+    "dog_hit_ps1": {
+      "url": "sfx/dog_hit_ps1.ogg",
+      "gain": 1.0,
+      "duck": 0.15,
+      "_slot": "r35[8]",
+      "_role": "dog_hit"
+    },
+    "spu_r35_09": {
+      "url": "sfx/r35_09.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r35[9]",
+      "_role": "ambient_voice"
+    },
+    "spu_r35_10": {
+      "url": "sfx/r35_10.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r35[10]",
+      "_role": "voice"
+    },
+    "spu_r35_11": {
+      "url": "sfx/r35_11.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r35[11]",
+      "_role": "voice"
+    },
+    "extra_time": {
+      "url": "sfx/extra_time.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[12]",
+      "_role": "extra_time"
+    },
+    "woo": {
+      "url": "sfx/woo.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[13]",
+      "_role": "woo"
+    },
+    "game_over": {
+      "url": "sfx/game_over.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[14]",
+      "_role": "game_over"
+    },
+    "spu_r35_15": {
+      "url": "sfx/r35_15.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r35[15]",
+      "_role": "voice"
+    },
+    "spu_r35_16": {
+      "url": "sfx/r35_16.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r35[16]",
+      "_role": "voice"
+    },
+    "spu_r35_17": {
+      "url": "sfx/r35_17.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r35[17]",
+      "_role": "voice"
+    },
+    "crash_graze_ps1": {
+      "url": "sfx/crash_graze_ps1.ogg",
+      "gain": 1.0,
+      "duck": 0.15,
+      "_slot": "r35[18]",
+      "_role": "crash_graze"
+    },
+    "spu_r35_19": {
+      "url": "sfx/r35_19.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r35[19]",
+      "_role": "crash_impact_alt"
+    },
+    "go": {
+      "url": "sfx/go.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r35[20]",
+      "_role": "go"
+    },
+    "delivery_ps1": {
+      "url": "sfx/delivery_ps1.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[21]",
+      "_role": "delivery_or_pickup"
+    },
+    "yeah": {
+      "url": "sfx/yeah.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[22]",
+      "_role": "yeah"
+    },
+    "power_kick": {
+      "url": "sfx/power_kick.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[25]",
+      "_role": "voice"
+    },
+    "spu_r35_26": {
+      "url": "sfx/r35_26.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r35[26]",
+      "_role": "burst_6khz"
+    },
+    "spu_r35_27": {
+      "url": "sfx/r35_27.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r35[27]",
+      "_role": "voice"
     },
     "ped_hit_ps1": {
       "url": "sfx/ped_hit_ps1.ogg",
       "gain": 1.0,
       "duck": 0.15,
-      "_note": "R9-AUDIO (corretto 24/12): suono di HIT del pedone investito in Gara 1, cattura SPU reale PCSX-Redux (wavdump, route tools/parity/r9_audio/routes/ped2_L1503_1525.buttons.txt). Allineamento 50 Hz: frame 1545 = t 30.90 s = istante impatto/lancio; onset audio 30.90 s (RMS 0.041->0.205); durata 0.439 s (30.901-31.340), 44.1 kHz mono, fade 3/8 ms, peak -1 dBFS. Effetto SPU-rendered (nessun match VAG ROM). Riprodotto in _hitPed su cfg.sfx.hit; atterraggio muto. Evidenza: tools/parity/r9_audio/ped_hit_ps1_provenance.json, docs/parity/r9_audio.md."
+      "_slot": "r35[28]",
+      "_role": "ped_hit"
     },
-    "letter_move_ps1": {
-      "url": "sfx/letter_move_ps1.ogg",
-      "gain": 0.85,
+    "time_extended": {
+      "url": "sfx/time_extended.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[29]",
+      "_role": "time_extended"
+    },
+    "spu_r35_30": {
+      "url": "sfx/r35_30.ogg",
+      "gain": 0.9,
       "duck": 0.2,
-      "_note": "R10-FLOW: tick reale del cursore lettere nella schermata iniziali PS1 (destra/sinistra), cattura SPU PCSX-Redux PAL wavdump (anchor char_albert.sstate, route tools/parity/r10_flow/routes/letters_clean.txt, input left f260-264 -> onset 5.287143 s, durata 0.06805 s, 44.1 kHz mono, fade 1/8 ms, peak -1 dBFS). Riprodotto identico (corr 0.9999) in 12 passi iniziali (letters_clean 4, letters_albert 5, del_albert 3) e in 7 movimenti cursore titolo/sottomenu (title_clean 5, title_nav 2, corr 0.99997); nessun match VAG/beep ROM (effetto SPU-rendered). Usato da main.js onSound('letterMove') in charselect.js pressDir() e title_screen.js onMove('move'). Evidenza: tools/parity/r10_flow/letter_sfx_provenance.json, docs/parity/r10_flow.md."
+      "_slot": "r35[30]",
+      "_role": "voice"
+    },
+    "beep_ps1": {
+      "url": "sfx/beep_r35_31.ogg",
+      "gain": 0.6,
+      "duck": 0.0,
+      "_note": "r35[31] beep 3272 Hz 0.231 s (PlaySFX 0x800705c0/0x80070714 nel timer countdown 0x800704ec). Sostituisce il falso countdown.ogg (sfx_beep da SLES+0x49370).",
+      "_slot": "r35[31]",
+      "_role": "beep_3272hz"
+    },
+    "times_up": {
+      "url": "sfx/times_up.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[32]",
+      "_role": "times_up"
+    },
+    "shout_long_19": {
+      "url": "sfx/shout_long_19.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[33]",
+      "_role": "voice"
+    },
+    "spu_r35_34": {
+      "url": "sfx/r35_34.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r35[34]",
+      "_role": "voice"
+    },
+    "shout_short_20": {
+      "url": "sfx/shout_short_20.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[35]",
+      "_role": "voice"
+    },
+    "lose": {
+      "url": "sfx/lose.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[36]",
+      "_role": "lose"
+    },
+    "turbo_voice": {
+      "url": "sfx/turbo_voice.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[38]",
+      "_role": "voice"
+    },
+    "speed_indicator": {
+      "url": "sfx/speed_indicator.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[39]",
+      "_role": "voice"
+    },
+    "lets_go_2": {
+      "url": "sfx/lets_go_2.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r35[40]",
+      "_role": "voice"
     },
     "letter_press_ps1": {
       "url": "sfx/letter_press_ps1.ogg",
       "gain": 0.85,
       "duck": 0.2,
-      "_note": "R10-FLOW: suono reale della pressione CROSS nella schermata iniziali PS1 (lock lettera / conferma), cattura SPU PCSX-Redux PAL wavdump (anchor char_albert.sstate, route routes/letters_clean.txt, input cross f350-354 -> onset 7.095873 s, durata 0.28338 s, 44.1 kHz mono, fade 1.5/12 ms, peak -1 dBFS). Riprodotto identico (corr 0.9999) in 7 CROSS iniziali (letters_clean 2, letters_albert 2, del_albert 3), coincide con i 4 burst 0.27-0.36 s picco 0.736 di R8-CHAR ed e lo stesso suono dell'apertura sottomenu da RADIKAL (title_clean cross f135 -> onset 3.756 s, corr 0.99999). Nessun match VAG/beep ROM. Usato da main.js onSound('letterPress') in charselect.js confirmLetter()/deleteLetter() e title_screen.js onMove('subOpen'). Evidenza: tools/parity/r10_flow/letter_sfx_provenance.json, docs/parity/r10_flow.md."
+      "_slot": "r816[0]",
+      "_role": "ui_press"
+    },
+    "letter_move_ps1": {
+      "url": "sfx/letter_move_ps1.ogg",
+      "gain": 0.85,
+      "duck": 0.2,
+      "_slot": "r816[1]",
+      "_role": "ui_move"
+    },
+    "trackname_01_circuit_a": {
+      "url": "sfx/trackname_01_circuit_a.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[2]",
+      "_role": "trackname_01"
+    },
+    "trackname_02_circuit_b": {
+      "url": "sfx/trackname_02_circuit_b.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[3]",
+      "_role": "trackname_02"
+    },
+    "trackname_03_america": {
+      "url": "sfx/trackname_03_america.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[4]",
+      "_role": "trackname_america"
+    },
+    "trackname_04_short": {
+      "url": "sfx/trackname_04_short.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[5]",
+      "_role": "trackname_04"
+    },
+    "trackname_05_diavola": {
+      "url": "sfx/trackname_05_diavola.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[6]",
+      "_role": "trackname_05"
+    },
+    "spu_r816_07": {
+      "url": "sfx/r816_07.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r816[7]",
+      "_role": "trackname_07"
+    },
+    "trackname_06_fantasia": {
+      "url": "sfx/trackname_06_fantasia.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[8]",
+      "_role": "trackname_fantasia"
+    },
+    "sofia_ok": {
+      "url": "sfx/sofia_ok.ogg",
+      "gain": 0.9,
+      "duck": 0.35,
+      "_slot": "r816[9]",
+      "_role": "sofia_ok"
+    },
+    "spu_r816_10": {
+      "url": "sfx/r816_10.ogg",
+      "gain": 0.9,
+      "duck": 0.2,
+      "_slot": "r816[10]",
+      "_role": "woo_dup"
+    },
+    "trackname_08_circuit_c": {
+      "url": "sfx/trackname_08_circuit_c.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[11]",
+      "_role": "trackname_08"
+    },
+    "trackname_09_margherita_1": {
+      "url": "sfx/trackname_09_margherita_1.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[12]",
+      "_role": "trackname_09"
+    },
+    "trackname_10_margherita_2": {
+      "url": "sfx/trackname_10_margherita_2.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[13]",
+      "_role": "trackname_10_yeah"
+    },
+    "trackname_11_short": {
+      "url": "sfx/trackname_11_short.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[14]",
+      "_role": "trackname_11"
+    },
+    "trackname_12_marinara": {
+      "url": "sfx/trackname_12_marinara.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[15]",
+      "_role": "trackname_marinara"
+    },
+    "trackname_13_circuit_d": {
+      "url": "sfx/trackname_13_circuit_d.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[16]",
+      "_role": "trackname_13"
+    },
+    "trackname_14_next_circuit": {
+      "url": "sfx/trackname_14_next_circuit.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[17]",
+      "_role": "trackname_next"
+    },
+    "trackname_15_circuit_e": {
+      "url": "sfx/trackname_15_circuit_e.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[18]",
+      "_role": "trackname_15"
+    },
+    "trackname_16_circuit_f": {
+      "url": "sfx/trackname_16_circuit_f.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[19]",
+      "_role": "trackname_16"
+    },
+    "trackname_17_circuit_g": {
+      "url": "sfx/trackname_17_circuit_g.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[20]",
+      "_role": "trackname_17"
+    },
+    "trackname_18_radikal_bikers": {
+      "url": "sfx/trackname_18_radikal_bikers.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[21]",
+      "_role": "trackname_radikal"
+    },
+    "trackname_19_reggiana": {
+      "url": "sfx/trackname_19_reggiana.ogg",
+      "gain": 0.9,
+      "duck": 0.3,
+      "_slot": "r816[22]",
+      "_role": "trackname_reggiana"
+    },
+    "you_win": {
+      "url": "sfx/win.ogg",
+      "gain": 0.9,
+      "duck": 0.35
+    },
+    "you_lose": {
+      "url": "sfx/lose.ogg",
+      "gain": 0.9,
+      "duck": 0.35
+    },
+    "track_america": {
+      "url": "sfx/trackname_03_america.ogg",
+      "gain": 0.9,
+      "duck": 0.3
+    },
+    "track_diavola": {
+      "url": "sfx/trackname_05_diavola.ogg",
+      "gain": 0.9,
+      "duck": 0.3
+    },
+    "track_fantasia": {
+      "url": "sfx/trackname_06_fantasia.ogg",
+      "gain": 0.9,
+      "duck": 0.3
+    },
+    "track_marinara": {
+      "url": "sfx/trackname_12_marinara.ogg",
+      "gain": 0.9,
+      "duck": 0.3
+    },
+    "track_reggiana": {
+      "url": "sfx/trackname_19_reggiana.ogg",
+      "gain": 0.9,
+      "duck": 0.3
+    },
+    "track_radikal_bikers": {
+      "url": "sfx/trackname_18_radikal_bikers.ogg",
+      "gain": 0.9,
+      "duck": 0.3
+    },
+    "track_next_circuit": {
+      "url": "sfx/trackname_14_next_circuit.ogg",
+      "gain": 0.9,
+      "duck": 0.3
+    },
+    "fmv_info": {
+      "url": "sfx/fmv_info.ogg",
+      "gain": 1.055,
+      "duck": 0.3,
+      "_note": "INFO.STR XA ricodificato con picco decodificato <= -1 dBFS (gain compensa la scala 0.976)."
     }
   },
-  "_r4": {
-    "vag_playback_rate": 0.471923828125,
-    "vad_pitch_value": "0x078D",
-    "evidence": {
-      "margherita_2": {
-        "ref_t": 73.586,
-        "rate": 0.4719,
-        "corr_44k": 0.95
-      },
-      "yeah": {
-        "ref_t": 72.938,
-        "rate": 0.47192,
-        "corr_44k": 0.67
-      },
-      "power_kick": {
-        "ref_t": 135.729,
-        "rate": 0.47195,
-        "corr_44k": 0.28
-      },
-      "shout_04": {
-        "ref_t": 132.472,
-        "rate": 0.4719,
-        "corr_44k": 0.31
-      },
-      "manone": {
-        "ref_t": 80.214,
-        "rate": 0.99994,
-        "corr_44k": 0.96
-      },
-      "race_xa_ch0": {
-        "ref_t": 100.83,
-        "rate": 0.99994,
-        "corr_44k": 0.89
-      }
+  "_bank_r35": [
+    {
+      "slot": "r35[0]",
+      "file": "sfx/win.ogg",
+      "manifest_key": "win",
+      "loop": false,
+      "role": "win_voice",
+      "offset_hex": "0x0",
+      "size_bytes": 12576,
+      "duration_s": 1.0575,
+      "ogg_peak_dbfs": -1.131,
+      "ogg_rms": 0.24835,
+      "ncc_vs_rom": 0.99905,
+      "dominant_hz": 290.7,
+      "evidence": "PlaySFX 0x8006fb88 (0x8006f83c); winfull 56.89 s NCC 1.00 (annuncio vittoria)"
     },
-    "note": "dettagli e mappatura per schermata in docs/parity/r4_audio.md"
-  },
-  "_r5": {
-    "sources": "docs/parity/r5_audio.md, docs/shots/r5_audio/ref_scan_r5.json, ref_focus_r5.json",
-    "no_synthetic_music": "SampleAudioEngine: musica assente/non decodificabile => kind 'silent', mai fallback.startMusic; beep UI (select/confirm/back/menu) muti se non elencati (stats.uiSuppressed)",
-    "ui_sfx_in_manifest": [],
-    "briefing_by_circuit": {
-      "circuit1_manone": {
-        "file": "music/char1.ogg",
-        "ref_t": 80.214,
-        "corr": 0.976,
-        "round": 4
-      },
-      "circuit2_capricciosa": {
-        "file": "music/char2.ogg",
-        "ref_t": 754.2,
-        "window": "754.2-760.2",
-        "corr": 0.94
-      }
+    {
+      "slot": "r35[1]",
+      "file": "sfx/r35_01.ogg",
+      "manifest_key": "spu_r35_01",
+      "loop": false,
+      "role": "voice_unused",
+      "offset_hex": "0x3120",
+      "size_bytes": 13216,
+      "duration_s": 1.1113,
+      "ogg_peak_dbfs": -1.237,
+      "ogg_rms": 0.14887,
+      "ncc_vs_rom": 0.9966,
+      "dominant_hz": 818.3,
+      "evidence": "nessuna chiamata PlaySFX in ov818; il vecchio you_win lo incollava per adiacenza di banco"
     },
-    "race_xa": {
-      "race_xa_ch0": [
-        {
-          "ref_t": 100.83,
-          "corr": "0.87-0.90",
-          "round": 4
-        },
-        {
-          "ref_t": 173.54,
-          "off": 68.0,
-          "corr": 0.893
-        },
-        {
-          "ref_t": "208-218",
-          "off": "85-93",
-          "corr": "0.84-0.88"
-        }
-      ],
-      "race_xa_ch1": [
-        {
-          "ref_t": 1218.8,
-          "off": 68.0,
-          "corr": 0.864
-        },
-        {
-          "ref_t": 1272.48,
-          "off": 64.0,
-          "corr": 0.921
-        },
-        {
-          "ref_t": 1422.39,
-          "off": 98.0,
-          "corr": 0.897
-        }
-      ]
+    {
+      "slot": "r35[2]",
+      "file": "sfx/crash_hit_ps1.ogg",
+      "manifest_key": "crash_hit_ps1",
+      "loop": false,
+      "role": "crash_hit",
+      "offset_hex": "0x64c0",
+      "size_bytes": 8736,
+      "duration_s": 0.7346,
+      "ogg_peak_dbfs": -1.207,
+      "ogg_rms": 0.20366,
+      "ncc_vs_rom": 0.99495,
+      "dominant_hz": 1695.7,
+      "evidence": "winfull 27.15 s (tamponamento auto) NCC 0.73, spettro coerente (R13); unico utilizzo in winfull"
     },
-    "menu_results_are_race2": {
-      "menu_vs_race2_xcorr": 0.952,
-      "results_vs_race2_xcorr": 0.98
+    {
+      "slot": "r35[3]",
+      "file": "sfx/r35_03.ogg",
+      "manifest_key": "spu_r35_03",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x86e0",
+      "size_bytes": 18960,
+      "duration_s": 1.5943,
+      "ogg_peak_dbfs": -1.005,
+      "ogg_rms": 0.09212,
+      "ncc_vs_rom": 0.99408,
+      "dominant_hz": 236.9,
+      "evidence": "nessuna occorrenza in winfull (max |NCC| 0.14); il vecchio bonus.ogg lo incollava dopo r35[2]"
     },
-    "loading_silent": "nessuna musica/jingle ROM trovata nei loading del longplay (163-170, 654-662, 1444-1452 s)",
-    "results_retry_gameover_silent": "nessuna musica ROM nei pannelli bonus 827-832 s; RETRY!/GAME OVER senza musica (race_xa_ch1 ricomincia solo alla ripartenza gara ~1215 s)",
-    "maps": "manifest keys/URLs unchanged in Round 5"
-  },
-  "_r8": {
-    "status": "SUPERATO da R9-AUDIO (24/12): mappature dedotte rimosse perche non verificate nel contesto PS1",
-    "sources": "docs/parity/r8_audio.md, docs/parity/r9_audio.md",
-    "removed_in_r9": [
-      "select",
-      "confirm",
-      "back",
-      "icon",
-      "target",
-      "crash",
-      "crash_boom",
-      "land",
-      "ped_hit",
-      "ped_fall",
-      "pickup_ingredient",
-      "ingredient"
-    ],
-    "kept_from_r8": [
-      "sofia_ok (R8-CHAR: cattura PCSX-Redux, okStart, voce per personaggio)"
-    ],
-    "ui_menu": "R10: su titolo/sottomenu/iniziali esistono due blip SPU reali (letter_move_ps1, letter_press_ps1) catturati in PCSX-Redux e collegati in main.js/charselect.js/title_screen.js; cambio personaggio, ingresso iniziali, CROSS INIZIA e ritorno restano muti; conferma personaggio = voce ROM R8-CHAR. Vedi _r10."
-  },
-  "_r9": {
-    "sources": "docs/parity/r9_audio.md, tools/parity/r9_audio/ped_hit_ps1_provenance.json, tools/parity/r9_audio/caps/**",
-    "no_synthesis": "SampleAudioEngine: synth=false forzato, _synthSfx e loop sintetici rimossi; main.js synth:false fallback:null",
+    {
+      "slot": "r35[4]",
+      "file": "sfx/shout_02.ogg",
+      "manifest_key": "shout_02",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0xd0f0",
+      "size_bytes": 19200,
+      "duration_s": 1.6145,
+      "ogg_peak_dbfs": -1.644,
+      "ogg_rms": 0.10816,
+      "ncc_vs_rom": 0.98628,
+      "dominant_hz": 140.0,
+      "evidence": "PlaySFX 0x8008a1f0 (volume da velocita') e 0x8008e740; winfull 22.86 s NCC 0.58"
+    },
+    {
+      "slot": "r35[5]",
+      "file": "sfx/shout_03.ogg",
+      "manifest_key": "shout_03",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x11bf0",
+      "size_bytes": 14080,
+      "duration_s": 1.1839,
+      "ogg_peak_dbfs": -1.071,
+      "ogg_rms": 0.15328,
+      "ncc_vs_rom": 0.98233,
+      "dominant_hz": 209.9,
+      "evidence": "PlaySFX 0x80082240 (tabella risultati 0x8007b5f4); winfull 27.16 s NCC 0.59"
+    },
+    {
+      "slot": "r35[6]",
+      "file": "sfx/shout_04.ogg",
+      "manifest_key": "shout_04",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x152f0",
+      "size_bytes": 21472,
+      "duration_s": 1.8055,
+      "ogg_peak_dbfs": -1.406,
+      "ogg_rms": 0.10753,
+      "ncc_vs_rom": 0.98791,
+      "dominant_hz": 317.6,
+      "evidence": "PlaySFX 0x8008ce58/0x8008d104/0x8008d308/0x8008d4cc/0x8008d6a0 (controlli collisione)"
+    },
+    {
+      "slot": "r35[7]",
+      "file": "sfx/r35_07.ogg",
+      "manifest_key": "spu_r35_07",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x1a6d0",
+      "size_bytes": 10928,
+      "duration_s": 0.9189,
+      "ogg_peak_dbfs": -1.159,
+      "ogg_rms": 0.08956,
+      "ncc_vs_rom": 0.98866,
+      "dominant_hz": 651.4,
+      "evidence": "PlaySFX 0x8008cb4c (controllo collisione); winfull 24.02 s NCC 0.82"
+    },
+    {
+      "slot": "r35[8]",
+      "file": "sfx/dog_hit_ps1.ogg",
+      "manifest_key": "dog_hit_ps1",
+      "loop": false,
+      "role": "dog_hit",
+      "offset_hex": "0x1d180",
+      "size_bytes": 4496,
+      "duration_s": 0.3781,
+      "ogg_peak_dbfs": -1.45,
+      "ogg_rms": 0.24477,
+      "ncc_vs_rom": 0.99348,
+      "dominant_hz": 1792.6,
+      "evidence": "PlaySFX 0x8008e978 (controllo collisione cane); cattura doghit_R130_150 3.246 s NCC 0.72, assente in near-miss"
+    },
+    {
+      "slot": "r35[9]",
+      "file": "sfx/r35_09.ogg",
+      "manifest_key": "spu_r35_09",
+      "loop": false,
+      "role": "ambient_voice",
+      "offset_hex": "0x1e310",
+      "size_bytes": 7104,
+      "duration_s": 0.5974,
+      "ogg_peak_dbfs": -1.006,
+      "ogg_rms": 0.24466,
+      "ncc_vs_rom": 0.99678,
+      "dominant_hz": 489.9,
+      "evidence": "winfull + doghit 3.00 s (presente sia in HIT sia in near-miss): voce ambientale, non il suono di collisione"
+    },
+    {
+      "slot": "r35[10]",
+      "file": "sfx/r35_10.ogg",
+      "manifest_key": "spu_r35_10",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x1fed0",
+      "size_bytes": 14336,
+      "duration_s": 1.2055,
+      "ogg_peak_dbfs": -1.036,
+      "ogg_rms": 0.11759,
+      "ncc_vs_rom": 0.99323,
+      "dominant_hz": 2228.7,
+      "evidence": "PlaySFX 0x800a0e08/0x800a0f24 (updater pedoni 0x8009f3a4)"
+    },
+    {
+      "slot": "r35[11]",
+      "file": "sfx/r35_11.ogg",
+      "manifest_key": "spu_r35_11",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x236d0",
+      "size_bytes": 16784,
+      "duration_s": 1.4113,
+      "ogg_peak_dbfs": -1.323,
+      "ogg_rms": 0.18187,
+      "ncc_vs_rom": 0.99616,
+      "dominant_hz": 102.3,
+      "evidence": "PlaySFX 0x800858cc/0x80087fec/0x8008ab2c/0x8008cd10 dopo 0x800a8e7c (entita' liberata)"
+    },
+    {
+      "slot": "r35[12]",
+      "file": "sfx/extra_time.ogg",
+      "manifest_key": "extra_time",
+      "loop": false,
+      "role": "extra_time",
+      "offset_hex": "0x27860",
+      "size_bytes": 15216,
+      "duration_s": 1.2795,
+      "ogg_peak_dbfs": -1.228,
+      "ogg_rms": 0.11084,
+      "ncc_vs_rom": 0.99692,
+      "dominant_hz": 1711.9,
+      "evidence": "PlaySFX 0x80089564 (0x80089564 pickup time); winfull 53.97 s NCC 0.68"
+    },
+    {
+      "slot": "r35[13]",
+      "file": "sfx/woo.ogg",
+      "manifest_key": "woo",
+      "loop": false,
+      "role": "woo",
+      "offset_hex": "0x2b3d0",
+      "size_bytes": 16768,
+      "duration_s": 1.41,
+      "ogg_peak_dbfs": -1.087,
+      "ogg_rms": 0.16909,
+      "ncc_vs_rom": 0.99901,
+      "dominant_hz": 786.0,
+      "evidence": "PCM identico a r816[10]; PlaySFX 0x80089520 (0x80089444) e 0x8007dfc0 (conferma personaggio MBELLE, R8)"
+    },
+    {
+      "slot": "r35[14]",
+      "file": "sfx/game_over.ogg",
+      "manifest_key": "game_over",
+      "loop": false,
+      "role": "game_over",
+      "offset_hex": "0x2f550",
+      "size_bytes": 19904,
+      "duration_s": 1.6737,
+      "ogg_peak_dbfs": -1.201,
+      "ogg_rms": 0.14839,
+      "ncc_vs_rom": 0.9985,
+      "dominant_hz": 667.5,
+      "evidence": "PlaySFX 0x800707e0 (timer 0x800704ec a fine countdown); winfull/old game_over"
+    },
+    {
+      "slot": "r35[15]",
+      "file": "sfx/r35_15.ogg",
+      "manifest_key": "spu_r35_15",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x34310",
+      "size_bytes": 5056,
+      "duration_s": 0.4251,
+      "ogg_peak_dbfs": -1.317,
+      "ogg_rms": 0.22049,
+      "ncc_vs_rom": 0.99401,
+      "dominant_hz": 1658.1,
+      "evidence": "PlaySFX 0x8008229c (tabella risultati 0x8007b5f4, alternativa a r35[2])"
+    },
+    {
+      "slot": "r35[16]",
+      "file": "sfx/r35_16.ogg",
+      "manifest_key": "spu_r35_16",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x356d0",
+      "size_bytes": 12368,
+      "duration_s": 1.04,
+      "ogg_peak_dbfs": -1.831,
+      "ogg_rms": 0.08537,
+      "ncc_vs_rom": 0.99552,
+      "dominant_hz": 1211.2,
+      "evidence": "PlaySFX 0x8008910c (0x80089044 pickup apply); il vecchio high_speed lo incollava a 15 e 17"
+    },
+    {
+      "slot": "r35[17]",
+      "file": "sfx/r35_17.ogg",
+      "manifest_key": "spu_r35_17",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x38720",
+      "size_bytes": 9248,
+      "duration_s": 0.7776,
+      "ogg_peak_dbfs": -1.013,
+      "ogg_rms": 0.12707,
+      "ncc_vs_rom": 0.9808,
+      "dominant_hz": 791.3,
+      "evidence": "PlaySFX 0x80082078/0x8008a208/0x8008f0ac/0x80096c54; winfull 22.86 s e 54.81 s"
+    },
+    {
+      "slot": "r35[18]",
+      "file": "sfx/crash_graze_ps1.ogg",
+      "manifest_key": "crash_graze_ps1",
+      "loop": false,
+      "role": "crash_graze",
+      "offset_hex": "0x3ab40",
+      "size_bytes": 9040,
+      "duration_s": 0.7602,
+      "ogg_peak_dbfs": -1.004,
+      "ogg_rms": 0.2897,
+      "ncc_vs_rom": 0.99901,
+      "dominant_hz": 1178.9,
+      "evidence": "PlaySFX 0x80021ac8 via 0x80083678 con arg 0x12 (0x8008dd18/0x8008de48); winfull 9.55 s (sfioramento) NCC 0.66; R13"
+    },
+    {
+      "slot": "r35[19]",
+      "file": "sfx/r35_19.ogg",
+      "manifest_key": "spu_r35_19",
+      "loop": false,
+      "role": "crash_impact_alt",
+      "offset_hex": "0x3ce90",
+      "size_bytes": 7360,
+      "duration_s": 0.6189,
+      "ogg_peak_dbfs": -1.014,
+      "ogg_rms": 0.25331,
+      "ncc_vs_rom": 0.99947,
+      "dominant_hz": 242.2,
+      "evidence": "PlaySFX via 0x80083678 con arg 0x13 (0x8008dc74/0x8008de48); il vecchio ah.ogg lo incollava dopo r35[18]"
+    },
+    {
+      "slot": "r35[20]",
+      "file": "sfx/go.ogg",
+      "manifest_key": "go",
+      "loop": false,
+      "role": "go",
+      "offset_hex": "0x3eb50",
+      "size_bytes": 8928,
+      "duration_s": 0.7507,
+      "ogg_peak_dbfs": -1.024,
+      "ogg_rms": 0.17251,
+      "ncc_vs_rom": 0.99743,
+      "dominant_hz": 463.0,
+      "evidence": "PlaySFX 0x80070948/0x800711a4 (partenza gara); winfull 70.07 s NCC 0.57"
+    },
+    {
+      "slot": "r35[21]",
+      "file": "sfx/delivery_ps1.ogg",
+      "manifest_key": "delivery_ps1",
+      "loop": false,
+      "role": "delivery_or_pickup",
+      "offset_hex": "0x40e30",
+      "size_bytes": 7232,
+      "duration_s": 0.6081,
+      "ogg_peak_dbfs": -1.086,
+      "ogg_rms": 0.14521,
+      "ncc_vs_rom": 0.99453,
+      "dominant_hz": 86.1,
+      "evidence": "PlaySFX 0x8008ea94 (handler consegna 0x8008e9e4) e 0x8008ac20/b03c/c390/c548/c6d4/c900/ca24; winfull 6.54/11.44/47.97/50.54 s NCC 0.8"
+    },
+    {
+      "slot": "r35[22]",
+      "file": "sfx/yeah.ogg",
+      "manifest_key": "yeah",
+      "loop": false,
+      "role": "yeah",
+      "offset_hex": "0x42a70",
+      "size_bytes": 13472,
+      "duration_s": 1.1328,
+      "ogg_peak_dbfs": -1.183,
+      "ogg_rms": 0.15512,
+      "ncc_vs_rom": 0.99537,
+      "dominant_hz": 446.8,
+      "evidence": "PCM identico a r816[13]; PlaySFX 0x8008950c (0x80089444); conferma personaggio ALBERT/GUS (R8) e coda del vecchio yeah (r35[21]+r35[22])"
+    },
+    {
+      "slot": "r35[23]",
+      "file": "loops/engine_r35_23.ogg",
+      "manifest_key": "engine",
+      "loop": true,
+      "role": "loop_engine",
+      "offset_hex": "0x45f10",
+      "size_bytes": 5248,
+      "duration_s": 0.4413,
+      "ogg_peak_dbfs": -1.066,
+      "ogg_rms": 0.27399,
+      "ncc_vs_rom": 0.99355,
+      "dominant_hz": 344.5,
+      "evidence": "StartLoops 0x80022330 voci 0+1 (sample 0x17); winfull 13.2-15.0 s letto a f0 145.3 Hz vs 115.75 Hz del sample -> rate ~1.255 @100 km/h"
+    },
+    {
+      "slot": "r35[24]",
+      "file": "loops/rev_kick_skid_r35_24.ogg",
+      "manifest_key": "kick",
+      "loop": true,
+      "role": "loop_rev_kick_skid",
+      "offset_hex": "0x47390",
+      "size_bytes": 4032,
+      "duration_s": 0.339,
+      "ogg_peak_dbfs": -1.052,
+      "ogg_rms": 0.42481,
+      "ncc_vs_rom": 0.99959,
+      "dominant_hz": 1227.4,
+      "evidence": "StartLoops 0x80022330 voce 2 (sample 0x18); winfull 5.51-7.20 / 24.42-25.44 / 38.94-41.0 / 48.06-49.1 s (pattern 0.339 s)"
+    },
+    {
+      "slot": "r35[25]",
+      "file": "sfx/power_kick.ogg",
+      "manifest_key": "power_kick",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x48350",
+      "size_bytes": 15600,
+      "duration_s": 1.3118,
+      "ogg_peak_dbfs": -1.003,
+      "ogg_rms": 0.16898,
+      "ncc_vs_rom": 0.99647,
+      "dominant_hz": 969.0,
+      "evidence": "PlaySFX 0x8008978c (0x80089718 pickup apply); il vecchio power_kick.ogg incollava r35[23]+r35[24]+r35[25]"
+    },
+    {
+      "slot": "r35[26]",
+      "file": "sfx/r35_26.ogg",
+      "manifest_key": "spu_r35_26",
+      "loop": false,
+      "role": "burst_6khz",
+      "offset_hex": "0x4c040",
+      "size_bytes": 3776,
+      "duration_s": 0.3175,
+      "ogg_peak_dbfs": -1.14,
+      "ogg_rms": 0.23658,
+      "ncc_vs_rom": 0.96769,
+      "dominant_hz": 6529.9,
+      "evidence": "PlaySFX 0x8008e8f4/0x800a0b08/0x800a0c18 (controlli collisione); burst 0.318 s, FFT dominante ~6.5 kHz"
+    },
+    {
+      "slot": "r35[27]",
+      "file": "sfx/r35_27.ogg",
+      "manifest_key": "spu_r35_27",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x4cf00",
+      "size_bytes": 21440,
+      "duration_s": 1.8028,
+      "ogg_peak_dbfs": -1.214,
+      "ogg_rms": 0.10151,
+      "ncc_vs_rom": 0.99301,
+      "dominant_hz": 134.6,
+      "evidence": "PlaySFX 0x800a057c (updater pedoni 0x8009f3a4); il vecchio shout_16 lo incollava dopo r35[26]"
+    },
+    {
+      "slot": "r35[28]",
+      "file": "sfx/ped_hit_ps1.ogg",
+      "manifest_key": "ped_hit_ps1",
+      "loop": false,
+      "role": "ped_hit",
+      "offset_hex": "0x522c0",
+      "size_bytes": 9616,
+      "duration_s": 0.8086,
+      "ogg_peak_dbfs": -1.205,
+      "ogg_rms": 0.13628,
+      "ncc_vs_rom": 0.9867,
+      "dominant_hz": 716.0,
+      "evidence": "PlaySFX 0x8008e2e0/0x8008e618/0x8008e7ac/0x8008e840/0x8008ea20 (controlli collisione); cattura ped2 30.896 s NCC 0.88"
+    },
+    {
+      "slot": "r35[29]",
+      "file": "sfx/time_extended.ogg",
+      "manifest_key": "time_extended",
+      "loop": false,
+      "role": "time_extended",
+      "offset_hex": "0x54850",
+      "size_bytes": 9984,
+      "duration_s": 0.8395,
+      "ogg_peak_dbfs": -1.028,
+      "ogg_rms": 0.30007,
+      "ncc_vs_rom": 0.99689,
+      "dominant_hz": 834.4,
+      "evidence": "winfull 55.30 s NCC 1.00 (pannello bonus); il vecchio time_extended incollava r35[29]+r35[30]"
+    },
+    {
+      "slot": "r35[30]",
+      "file": "sfx/r35_30.ogg",
+      "manifest_key": "spu_r35_30",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x56f50",
+      "size_bytes": 13440,
+      "duration_s": 1.1301,
+      "ogg_peak_dbfs": -1.862,
+      "ogg_rms": 0.11654,
+      "ncc_vs_rom": 0.99526,
+      "dominant_hz": 1539.6,
+      "evidence": "PlaySFX 0x8007d9a4 (funzione 0x8007d748)"
+    },
+    {
+      "slot": "r35[31]",
+      "file": "sfx/beep_r35_31.ogg",
+      "manifest_key": "beep_ps1",
+      "loop": false,
+      "role": "beep_3272hz",
+      "offset_hex": "0x5a3d0",
+      "size_bytes": 2752,
+      "duration_s": 0.2314,
+      "ogg_peak_dbfs": -1.085,
+      "ogg_rms": 0.48801,
+      "ncc_vs_rom": 0.99978,
+      "dominant_hz": 3283.8,
+      "evidence": "PlaySFX 0x800705c0/0x80070714 (timer 0x800704ec: tick di ogni cifra del countdown) e 0x800acf9c/0x800b0e54; beep 0.231 s ~3272 Hz (sostituisce il falso countdown.ogg da SLES+0x49370)"
+    },
+    {
+      "slot": "r35[32]",
+      "file": "sfx/times_up.ogg",
+      "manifest_key": "times_up",
+      "loop": false,
+      "role": "times_up",
+      "offset_hex": "0x5ae90",
+      "size_bytes": 12224,
+      "duration_s": 1.0279,
+      "ogg_peak_dbfs": -1.012,
+      "ogg_rms": 0.13461,
+      "ncc_vs_rom": 0.99497,
+      "dominant_hz": 1528.9,
+      "evidence": "PlaySFX 0x80077c54 (funzione 0x80077280); master plan r35[32]=times_up"
+    },
+    {
+      "slot": "r35[33]",
+      "file": "sfx/shout_long_19.ogg",
+      "manifest_key": "shout_long_19",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x5de50",
+      "size_bytes": 26496,
+      "duration_s": 2.228,
+      "ogg_peak_dbfs": -1.065,
+      "ogg_rms": 0.20597,
+      "ncc_vs_rom": 0.98789,
+      "dominant_hz": 215.3,
+      "evidence": "PlaySFX 0x80078624 (funzione 0x80078388)"
+    },
+    {
+      "slot": "r35[34]",
+      "file": "sfx/r35_34.ogg",
+      "manifest_key": "spu_r35_34",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x645d0",
+      "size_bytes": 6400,
+      "duration_s": 0.5382,
+      "ogg_peak_dbfs": -1.353,
+      "ogg_rms": 0.10355,
+      "ncc_vs_rom": 0.98574,
+      "dominant_hz": 888.2,
+      "evidence": "PlaySFX 0x8008bf78 (dopo il check 0x80082e58)"
+    },
+    {
+      "slot": "r35[35]",
+      "file": "sfx/shout_short_20.ogg",
+      "manifest_key": "shout_short_20",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x65ed0",
+      "size_bytes": 10320,
+      "duration_s": 0.8678,
+      "ogg_peak_dbfs": -1.103,
+      "ogg_rms": 0.11373,
+      "ncc_vs_rom": 0.97069,
+      "dominant_hz": 1216.6,
+      "evidence": "PlaySFX 0x8007ea68 (funzione 0x8007e8ec)"
+    },
+    {
+      "slot": "r35[36]",
+      "file": "sfx/lose.ogg",
+      "manifest_key": "lose",
+      "loop": false,
+      "role": "lose",
+      "offset_hex": "0x68720",
+      "size_bytes": 12976,
+      "duration_s": 1.0911,
+      "ogg_peak_dbfs": -1.041,
+      "ogg_rms": 0.14071,
+      "ncc_vs_rom": 0.99919,
+      "dominant_hz": 398.4,
+      "evidence": "PlaySFX 0x8007da7c/0x8007dd28/0x8007dd64/0x8007dda0/0x8007ddd8 (0x8007d748/0x8007dacc) e 0x80080998"
+    },
+    {
+      "slot": "r35[37]",
+      "file": "loops/secondary_r35_37.ogg",
+      "manifest_key": "turbo",
+      "loop": true,
+      "role": "loop_secondary",
+      "offset_hex": "0x6b9d0",
+      "size_bytes": 11824,
+      "duration_s": 0.9943,
+      "ogg_peak_dbfs": -1.168,
+      "ogg_rms": 0.38672,
+      "ncc_vs_rom": 0.99991,
+      "dominant_hz": 619.1,
+      "evidence": "StartLoops 0x80022330 voce 3 (sample 0x25); winfull 38.0-43.5 s (fase TURBO, ~5.8 s = 290 frame; timer PS1 300 frame in 0x8008925c)"
+    },
+    {
+      "slot": "r35[38]",
+      "file": "sfx/turbo_voice.ogg",
+      "manifest_key": "turbo_voice",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x6e800",
+      "size_bytes": 14848,
+      "duration_s": 1.2485,
+      "ogg_peak_dbfs": -1.252,
+      "ogg_rms": 0.13361,
+      "ncc_vs_rom": 0.99399,
+      "dominant_hz": 5733.2,
+      "evidence": "PlaySFX 0x800892b8 (0x8008925c pickup apply, timer 300 frame = 6.0 s = TURBO); il vecchio turbo_voice incollava r35[37]+r35[38]"
+    },
+    {
+      "slot": "r35[39]",
+      "file": "sfx/speed_indicator.ogg",
+      "manifest_key": "speed_indicator",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x72200",
+      "size_bytes": 13792,
+      "duration_s": 1.1597,
+      "ogg_peak_dbfs": -1.003,
+      "ogg_rms": 0.16625,
+      "ncc_vs_rom": 0.9959,
+      "dominant_hz": 6454.6,
+      "evidence": "PlaySFX 0x8008da74/0x800993dc; winfull non isolato (max 0.17)"
+    },
+    {
+      "slot": "r35[40]",
+      "file": "sfx/lets_go_2.ogg",
+      "manifest_key": "lets_go_2",
+      "loop": false,
+      "role": "voice",
+      "offset_hex": "0x757e0",
+      "size_bytes": 14272,
+      "duration_s": 1.2001,
+      "ogg_peak_dbfs": -1.122,
+      "ogg_rms": 0.13406,
+      "ncc_vs_rom": 0.99769,
+      "dominant_hz": 371.4,
+      "evidence": "PlaySFX 0x800893ac (0x80089350 pickup apply); vecchio lets_go_2 = prefisso di r35[40]"
+    }
+  ],
+  "_bank_r816": [
+    {
+      "slot": "r816[0]",
+      "file": "sfx/letter_press_ps1.ogg",
+      "manifest_key": "letter_press_ps1",
+      "loop": false,
+      "role": "ui_press",
+      "offset_hex": "0x0",
+      "size_bytes": 3424,
+      "duration_s": 0.2879,
+      "ogg_peak_dbfs": -1.335,
+      "ogg_rms": 0.16702,
+      "ncc_vs_rom": 0.99266,
+      "dominant_hz": 156.1,
+      "evidence": "PlaySFX 0x80077b4c/0x80080f04; cattura R10 0.9999 (0.283 s)"
+    },
+    {
+      "slot": "r816[1]",
+      "file": "sfx/letter_move_ps1.ogg",
+      "manifest_key": "letter_move_ps1",
+      "loop": false,
+      "role": "ui_move",
+      "offset_hex": "0xd60",
+      "size_bytes": 848,
+      "duration_s": 0.0713,
+      "ogg_peak_dbfs": -1.291,
+      "ogg_rms": 0.15872,
+      "ncc_vs_rom": 0.98696,
+      "dominant_hz": 210.3,
+      "evidence": "39 chiamate PlaySFX ov817 (tick cursore); cattura R10 0.9999 (0.071 s)"
+    },
+    {
+      "slot": "r816[2]",
+      "file": "sfx/trackname_01_circuit_a.ogg",
+      "manifest_key": "trackname_01_circuit_a",
+      "loop": false,
+      "role": "trackname_01",
+      "offset_hex": "0x10b0",
+      "size_bytes": 20448,
+      "duration_s": 1.7194,
+      "ogg_peak_dbfs": -1.05,
+      "ogg_rms": 0.19092,
+      "ncc_vs_rom": 0.99923,
+      "dominant_hz": 215.3,
+      "evidence": "PlaySFX 0x8006e9ac; R4 NCC 1.00 con voice_trackname_01_circuit_a"
+    },
+    {
+      "slot": "r816[3]",
+      "file": "sfx/trackname_02_circuit_b.ogg",
+      "manifest_key": "trackname_02_circuit_b",
+      "loop": false,
+      "role": "trackname_02",
+      "offset_hex": "0x6090",
+      "size_bytes": 21696,
+      "duration_s": 1.8244,
+      "ogg_peak_dbfs": -1.057,
+      "ogg_rms": 0.14022,
+      "ncc_vs_rom": 0.99796,
+      "dominant_hz": 452.2,
+      "evidence": "PlaySFX 0x8006ed04; R4 NCC 0.99 con voice_trackname_02_circuit_b"
+    },
+    {
+      "slot": "r816[4]",
+      "file": "sfx/trackname_03_america.ogg",
+      "manifest_key": "trackname_03_america",
+      "loop": false,
+      "role": "trackname_america",
+      "offset_hex": "0xb550",
+      "size_bytes": 15104,
+      "duration_s": 1.2701,
+      "ogg_peak_dbfs": -1.052,
+      "ogg_rms": 0.16078,
+      "ncc_vs_rom": 0.99734,
+      "dominant_hz": 678.3,
+      "evidence": "PlaySFX 0x8006df38/0x8006dfe8 (ramo 4/22); R4 NCC 1.00 con voice_trackname_03_america"
+    },
+    {
+      "slot": "r816[5]",
+      "file": "sfx/trackname_04_short.ogg",
+      "manifest_key": "trackname_04_short",
+      "loop": false,
+      "role": "trackname_04",
+      "offset_hex": "0xf050",
+      "size_bytes": 13696,
+      "duration_s": 1.1517,
+      "ogg_peak_dbfs": -1.581,
+      "ogg_rms": 0.13398,
+      "ncc_vs_rom": 0.99749,
+      "dominant_hz": 952.8,
+      "evidence": "PlaySFX 0x8006f830/0x8006f918 (ramo 5/6); R4 NCC 0.76 (era tagliato nel vecchio split)"
+    },
+    {
+      "slot": "r816[6]",
+      "file": "sfx/trackname_05_diavola.ogg",
+      "manifest_key": "trackname_05_diavola",
+      "loop": false,
+      "role": "trackname_05",
+      "offset_hex": "0x125d0",
+      "size_bytes": 11120,
+      "duration_s": 0.9351,
+      "ogg_peak_dbfs": -1.238,
+      "ogg_rms": 0.17004,
+      "ncc_vs_rom": 0.99715,
+      "dominant_hz": 296.1,
+      "evidence": "primo dei due sample che il vecchio trackname_05_diavola.ogg incollava (r816[6]+r816[7]); PlaySFX ov817 ramo 6 (0x8006f820/0x8006f908)"
+    },
+    {
+      "slot": "r816[7]",
+      "file": "sfx/r816_07.ogg",
+      "manifest_key": "spu_r816_07",
+      "loop": false,
+      "role": "trackname_07",
+      "offset_hex": "0x15140",
+      "size_bytes": 4176,
+      "duration_s": 0.3512,
+      "ogg_peak_dbfs": -1.124,
+      "ogg_rms": 0.22273,
+      "ncc_vs_rom": 0.99701,
+      "dominant_hz": 285.3,
+      "evidence": "PlaySFX 0x8006ee0c/0x8007814c; il vecchio trackname_05_diavola lo incollava dopo r816[6]"
+    },
+    {
+      "slot": "r816[8]",
+      "file": "sfx/trackname_06_fantasia.ogg",
+      "manifest_key": "trackname_06_fantasia",
+      "loop": false,
+      "role": "trackname_fantasia",
+      "offset_hex": "0x16190",
+      "size_bytes": 14704,
+      "duration_s": 1.2364,
+      "ogg_peak_dbfs": -1.013,
+      "ogg_rms": 0.15778,
+      "ncc_vs_rom": 0.9955,
+      "dominant_hz": 554.5,
+      "evidence": "R4 NCC 0.99 con voice_trackname_06_fantasia"
+    },
+    {
+      "slot": "r816[9]",
+      "file": "sfx/sofia_ok.ogg",
+      "manifest_key": "sofia_ok",
+      "loop": false,
+      "role": "sofia_ok",
+      "offset_hex": "0x19b00",
+      "size_bytes": 10448,
+      "duration_s": 0.8785,
+      "ogg_peak_dbfs": -1.405,
+      "ogg_rms": 0.24882,
+      "ncc_vs_rom": 0.99853,
+      "dominant_hz": 2422.5,
+      "evidence": "PlaySFX 0x8007d7ac (0x8007d748 in ov817); cattura R8-CHAR sofia okStart 0.9875; il vecchio 07_diavola_2 lo incollava"
+    },
+    {
+      "slot": "r816[10]",
+      "file": "sfx/r816_10.ogg",
+      "manifest_key": "spu_r816_10",
+      "loop": false,
+      "role": "woo_dup",
+      "offset_hex": "0x1c3d0",
+      "size_bytes": 16768,
+      "duration_s": 1.41,
+      "ogg_peak_dbfs": -1.087,
+      "ogg_rms": 0.16909,
+      "ncc_vs_rom": 0.99901,
+      "dominant_hz": 786.0,
+      "evidence": "PCM identico a r35[13] (woo); PlaySFX 0x8007dfc0 (conferma personaggio MBELLE, R8)"
+    },
+    {
+      "slot": "r816[11]",
+      "file": "sfx/trackname_08_circuit_c.ogg",
+      "manifest_key": "trackname_08_circuit_c",
+      "loop": false,
+      "role": "trackname_08",
+      "offset_hex": "0x20550",
+      "size_bytes": 25344,
+      "duration_s": 2.1311,
+      "ogg_peak_dbfs": -1.03,
+      "ogg_rms": 0.13711,
+      "ncc_vs_rom": 0.99798,
+      "dominant_hz": 1232.8,
+      "evidence": "R4 NCC 1.00 con voice_trackname_08_circuit_c"
+    },
+    {
+      "slot": "r816[12]",
+      "file": "sfx/trackname_09_margherita_1.ogg",
+      "manifest_key": "trackname_09_margherita_1",
+      "loop": false,
+      "role": "trackname_09",
+      "offset_hex": "0x26850",
+      "size_bytes": 14944,
+      "duration_s": 1.2566,
+      "ogg_peak_dbfs": -1.352,
+      "ogg_rms": 0.2227,
+      "ncc_vs_rom": 0.99388,
+      "dominant_hz": 2939.3,
+      "evidence": "PlaySFX 0x8007d3b8/0x8007e394/0x8007fef8/0x80080158; conferma personaggio PAOLO/NOODLES (R8); R4 NCC 0.99"
+    },
+    {
+      "slot": "r816[13]",
+      "file": "sfx/trackname_10_margherita_2.ogg",
+      "manifest_key": "trackname_10_margherita_2",
+      "loop": false,
+      "role": "trackname_10_yeah",
+      "offset_hex": "0x2a2b0",
+      "size_bytes": 13472,
+      "duration_s": 1.1328,
+      "ogg_peak_dbfs": -1.183,
+      "ogg_rms": 0.15512,
+      "ncc_vs_rom": 0.99537,
+      "dominant_hz": 446.8,
+      "evidence": "PCM identico a r35[22] (yeah); PlaySFX 0x8007dbcc/0x8007e65c; conferma personaggio ALBERT/GUS (R8, corr 0.99-0.997)"
+    },
+    {
+      "slot": "r816[14]",
+      "file": "sfx/trackname_11_short.ogg",
+      "manifest_key": "trackname_11_short",
+      "loop": false,
+      "role": "trackname_11",
+      "offset_hex": "0x2d750",
+      "size_bytes": 12480,
+      "duration_s": 1.0494,
+      "ogg_peak_dbfs": -1.955,
+      "ogg_rms": 0.08302,
+      "ncc_vs_rom": 0.99574,
+      "dominant_hz": 619.1,
+      "evidence": "R4 NCC 0.91 con voice_trackname_11_short"
+    },
+    {
+      "slot": "r816[15]",
+      "file": "sfx/trackname_12_marinara.ogg",
+      "manifest_key": "trackname_12_marinara",
+      "loop": false,
+      "role": "trackname_marinara",
+      "offset_hex": "0x30810",
+      "size_bytes": 12832,
+      "duration_s": 1.079,
+      "ogg_peak_dbfs": -1.035,
+      "ogg_rms": 0.19457,
+      "ncc_vs_rom": 0.99842,
+      "dominant_hz": 172.3,
+      "evidence": "R4 NCC 1.00 con voice_trackname_12_marinara"
+    },
+    {
+      "slot": "r816[16]",
+      "file": "sfx/trackname_13_circuit_d.ogg",
+      "manifest_key": "trackname_13_circuit_d",
+      "loop": false,
+      "role": "trackname_13",
+      "offset_hex": "0x33a30",
+      "size_bytes": 23008,
+      "duration_s": 1.9347,
+      "ogg_peak_dbfs": -1.129,
+      "ogg_rms": 0.15271,
+      "ncc_vs_rom": 0.99864,
+      "dominant_hz": 215.3,
+      "evidence": "PlaySFX 0x8006eb00; R4 NCC 0.99 con voice_trackname_13_circuit_d"
+    },
+    {
+      "slot": "r816[17]",
+      "file": "sfx/trackname_14_next_circuit.ogg",
+      "manifest_key": "trackname_14_next_circuit",
+      "loop": false,
+      "role": "trackname_next",
+      "offset_hex": "0x39410",
+      "size_bytes": 14192,
+      "duration_s": 1.1934,
+      "ogg_peak_dbfs": -1.047,
+      "ogg_rms": 0.17363,
+      "ncc_vs_rom": 0.99794,
+      "dominant_hz": 253.0,
+      "evidence": "R4 NCC 1.00 con voice_trackname_14_next_circuit"
+    },
+    {
+      "slot": "r816[18]",
+      "file": "sfx/trackname_15_circuit_e.ogg",
+      "manifest_key": "trackname_15_circuit_e",
+      "loop": false,
+      "role": "trackname_15",
+      "offset_hex": "0x3cb80",
+      "size_bytes": 23072,
+      "duration_s": 1.9401,
+      "ogg_peak_dbfs": -1.078,
+      "ogg_rms": 0.15756,
+      "ncc_vs_rom": 0.99829,
+      "dominant_hz": 732.1,
+      "evidence": "PlaySFX 0x8006ebac; R4 NCC 0.98 con voice_trackname_15_circuit_e"
+    },
+    {
+      "slot": "r816[19]",
+      "file": "sfx/trackname_16_circuit_f.ogg",
+      "manifest_key": "trackname_16_circuit_f",
+      "loop": false,
+      "role": "trackname_16",
+      "offset_hex": "0x425a0",
+      "size_bytes": 19024,
+      "duration_s": 1.5997,
+      "ogg_peak_dbfs": -1.268,
+      "ogg_rms": 0.15619,
+      "ncc_vs_rom": 0.997,
+      "dominant_hz": 290.7,
+      "evidence": "PlaySFX 0x8006ea54; R4 NCC 0.96 con voice_trackname_16_circuit_f"
+    },
+    {
+      "slot": "r816[20]",
+      "file": "sfx/trackname_17_circuit_g.ogg",
+      "manifest_key": "trackname_17_circuit_g",
+      "loop": false,
+      "role": "trackname_17",
+      "offset_hex": "0x46ff0",
+      "size_bytes": 20224,
+      "duration_s": 1.7006,
+      "ogg_peak_dbfs": -1.029,
+      "ogg_rms": 0.16813,
+      "ncc_vs_rom": 0.99697,
+      "dominant_hz": 576.0,
+      "evidence": "PlaySFX 0x8006edb0; R4 NCC 0.93 con voice_trackname_17_circuit_g"
+    },
+    {
+      "slot": "r816[21]",
+      "file": "sfx/trackname_18_radikal_bikers.ogg",
+      "manifest_key": "trackname_18_radikal_bikers",
+      "loop": false,
+      "role": "trackname_radikal",
+      "offset_hex": "0x4bef0",
+      "size_bytes": 27648,
+      "duration_s": 2.3249,
+      "ogg_peak_dbfs": -1.061,
+      "ogg_rms": 0.12396,
+      "ncc_vs_rom": 0.99837,
+      "dominant_hz": 409.1,
+      "evidence": "R4 NCC 0.99 con voice_trackname_18_radikal_bikers"
+    },
+    {
+      "slot": "r816[22]",
+      "file": "sfx/trackname_19_reggiana.ogg",
+      "manifest_key": "trackname_19_reggiana",
+      "loop": false,
+      "role": "trackname_reggiana",
+      "offset_hex": "0x52af0",
+      "size_bytes": 12768,
+      "duration_s": 1.0736,
+      "ogg_peak_dbfs": -1.369,
+      "ogg_rms": 0.16457,
+      "ncc_vs_rom": 0.99656,
+      "dominant_hz": 263.8,
+      "evidence": "R4 NCC 0.99 con voice_trackname_19_reggiana"
+    }
+  ],
+  "_r15": {
+    "supersedes": "R9-AUDIO (docs/parity/r9_audio.md) e R13-AUDIO: la regola 'nessun wavdump = MUTO' e i tagli da catture SPU sono superati dall'estrazione diretta dei 64 sample SPU (tabelle SLES).",
     "removed_sfx_keys": [
-      "select",
-      "confirm",
-      "back",
-      "icon",
-      "target",
-      "crash",
-      "crash_boom",
-      "land",
-      "ped_hit",
-      "ped_fall",
-      "pickup_ingredient",
-      "ingredient"
+      "countdown",
+      "bonus",
+      "ah",
+      "high_speed",
+      "track_margherita",
+      "track_diavola_2",
+      "trackname_07_diavola_2"
     ],
-    "removed_files": [
-      "sfx/ui_select.ogg",
-      "sfx/ui_confirm.ogg",
-      "sfx/ui_back.ogg",
-      "sfx/pickup_icon.ogg",
-      "sfx/target.ogg"
+    "removed_files": [],
+    "added_sfx_keys": [
+      "beep_ps1",
+      "delivery_ps1",
+      "spu_r35_01",
+      "spu_r35_03",
+      "spu_r35_07",
+      "spu_r35_09",
+      "spu_r35_10",
+      "spu_r35_11",
+      "spu_r35_15",
+      "spu_r35_16",
+      "spu_r35_17",
+      "spu_r35_19",
+      "spu_r35_26",
+      "spu_r35_27",
+      "spu_r35_30",
+      "spu_r35_34",
+      "spu_r816_07",
+      "spu_r816_10"
     ],
-    "added_sfx": {
-      "dog_hit_ps1": {
-        "url": "sfx/dog_hit_ps1.ogg",
-        "evidence": "PCSX-Redux wavdump Gara 1 route doghit_R130_150, frame 160 (t=3.20 s) collisione cane slot105, evento SPU 3.235-3.495 s; controllo near-miss doghit_R128_148 senza evento; nessun match VAG ROM"
-      },
-      "ped_hit_ps1": {
-        "url": "sfx/ped_hit_ps1.ogg",
-        "evidence": "PCSX-Redux wavdump Gara 1 route ped2_L1503_1525, frame 1545 = t 30.90 s (impatto/lancio runner), onset audio 30.90 s; corr 1.0 tra run; assente in win_full baseline"
-      }
+    "char_ok_sfx": {
+      "paolo": "trackname_09_margherita_1 (r816[12])",
+      "noodles": "trackname_09_margherita_1 (r816[12])",
+      "albert": "trackname_10_margherita_2 (r816[13] == r35[22] yeah)",
+      "gus": "trackname_10_margherita_2 (r816[13] == r35[22] yeah)",
+      "mbelle": "woo (r35[13] == r816[10])",
+      "sofia": "sofia_ok (r816[9])"
     },
-    "ped_hit": "suono reale SPU-rendered al HIT (ped_hit_ps1, onset 30.90 s = frame 1545 impatto/lancio); atterraggio MUTO (nessun secondo evento nel wavdump)",
-    "dog": "collisione cane = dog_hit_ps1 (cattura SPU reale PCSX-Redux, evento 3.24-3.49 s dopo collisione frame 160; controllo near-miss senza evento); cane non colpito: nessun suono di collisione",
-    "ui_menu": "nessun beep/blip su titolo, sottomenu, selezione personaggio, iniziali (cursore/lettere/conferma); resta solo la voce di conferma personaggio a okStart (R8-CHAR)"
-  },
-  "_r10": {
-    "sources": "docs/parity/r10_flow.md, tools/parity/r10_flow/letter_sfx_provenance.json, tools/parity/r10_flow/routes/*.txt",
-    "supersedes": "_r9.ui_menu per la sola schermata iniziali: cattura SPU PCSX-Redux diretta (anchor char_albert.sstate) con ring visibile e input tastiera PS1",
-    "initials_screen": {
-      "letter_move_ps1": "tick cursore ruota lettere (destra/sinistra, anche hold-repeat): cattura letters_clean f260-264 left, 5.287143-5.355193 s, 0.068 s; 12/12 istanze corr>=0.9999 (letters_clean 4, letters_albert 5, del_albert 3)",
-      "letter_press_ps1": "pressione CROSS in iniziali (lock lettera, DEL, conferma finale): cattura letters_clean f350-354 cross, 7.095873-7.379252 s, 0.283 s; 7/7 istanze corr>=0.9999 (letters_clean 2, letters_albert 2, del_albert 3); uguale ai 4 burst 0.27-0.36 s picco 0.736 di R8-CHAR",
-      "silent_verified": "cambio personaggio in char select (right/left: letters_clean f80/f125/f170), CROSS di ingresso in iniziali (letters_clean f215, del_albert f60, letters_albert f15), CROSS INIZIA in sottomenu (title_clean f300): nessun evento audio nel wavdump",
-      "confirm_voice": "voce per-personaggio a okStart 0.56 s dopo il CROSS finale invariata (R8-CHAR, corr 0.9875-0.9967)"
+    "loops": {
+      "engine": "r35[23] loops/engine_r35_23.ogg (slider #opt-engine via engineBus)",
+      "kick": "r35[24] loops/rev_kick_skid_r35_24.ogg",
+      "turbo": "r35[37] loops/secondary_r35_37.ogg"
     },
-    "title_submenu": {
-      "letter_move_ps1": "tick cursore menu (ArrowUp/Down in titolo e sottomenu): title_clean onset 0.661/1.364/2.068/4.682/5.385 s, title_nav 0.661/1.364/2.068/5.083 s; 7/7 corr>=0.99993 con il tick iniziali",
-      "letter_press_ps1": "arrivo del sottomenu dopo CROSS su RADIKAL (slide main->sub ~1.03 s): title_clean CROSS f135 -> evento 3.756-4.036 s (0.279 s), corr 0.99999 col press iniziali; flusso title_nav analogo (3.956 s)",
-      "silent_verified": "CROSS INIZIA in sottomenu -> char select (title_clean f300), back/ritorno al titolo e transizioni char select: nessun evento audio"
-    },
-    "no_synthesis": "solo segnale SPU catturato, ritagliato, fade e normalizzato -1 dBFS (tools/parity/r10_flow/build_letter_sfx.py); nessuna derivazione dal beep, nessun oscillatore",
-    "independent_confirmation": "R10-AUDIOHUD (docs/parity/r10_audiohud.md, ui_blips_provenance.json): stessi due blip SPU reali catturati indipendentemente (move 68.12 ms, confirm 285.10 ms, corr 1.0), nessun match VAG/XA ROM; nessuna sintesi. I nomi ui_move_ps1/ui_confirm_ps1 non sono usati: valgono letter_move_ps1/letter_press_ps1.",
-    "audit_race": {
-      "countdown_race": "RIMOSSO l'uso in gara (game.js): cattura SPU PS1 timeout_long (4600 frame, 92.46 s, anchor race_letsgo senza input) senza alcun sfx_beep in tutta la corsa e nel countdown RETRY!? (max |corr| 0.031 a rate 1.0/0.75/0.5/0.4719) nonostante timer 10->0; la voce countdown resta in libreria come campione ROM reale (MD5=sfx_beep) non usata in gara.",
-      "timeout_voices": "Cattura SPU PS1 timeout_long (92.46 s): times_up @63.50 s corr 0.723 (TIME OUT!!); RETRY!? 9..1 (nessun beep); game_over @82.65 s corr 0.957 (schermata GAME OVER) -> game_over spostato in main.js (onGameFinish/onGameOver); lose NON riprodotto in timeout (max |corr| 0.163) -> rimosso da _failRace('time'); resta per l'arrivo 2\u00b0 posto (longplay R5 0.433 @1206.93 s).",
-      "high_speed": "RIMOSSO play('high_speed'): nessuna evidenza diretta in Gara 1 (winfull max |corr| 0.257, timeout_idle 0.092, win_turbo 0.177; frame f2145..f2220: 096 km/h senza HIGH SPEED!!, turbo non confermato in quella cattura). Campione ROM reale lasciato in libreria non usato. HUD HIGH SPEED!! resta non verificato (nessun frame PS1 Gara 1 con turbo/high speed).",
-      "still_unverified": "Voci/beep di libreria senza match diretto nel contesto Gara 1: speed_indicator, time_extended, lets_go_2, shout_*, track_* (non chiamati in gara); HIGH SPEED!! HUD non referenziato; char3..7/race3..4 musica per altri circuiti non osservati nel longplay."
-    }
+    "race_loopEnd_s": "165.8133"
   }
 }

@@ -1,0 +1,28 @@
+{
+ "round": "r15_world",
+ "world": 0,
+ "name": "MARGHERITA (level 1 / e0.g1)",
+ "source": {
+  "archive": "DATA.BIN",
+  "exe_table": "SLES_019.43@0x38bdc",
+  "geometry_resource": 213,
+  "texture_pack_resource": 212,
+  "graph_resource": 214,
+  "mask_resource": 215,
+  "e0_g1": [
+   212,
+   213,
+   214,
+   215
+  ]
+ },
+ "files": {
+  "glb": "level1_r213_margherita.glb",
+  "stats": "level1_stats.json",
+  "mask_bin": "r215_nibbles.bin",
+  "mask_png": "r215_mask.png",
+  "graph": "r214_framing.json"
+ },
+ "ps1_to_m": 0.00390625,
+ "units": "GLB: 1 raw unit = 0.01 (1 cm, come r6); runtime root scale PS1_WORLD_TRANSFORM.scale=0.390625 = 100*PS1_TO_M"
+}

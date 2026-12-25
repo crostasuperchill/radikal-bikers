@@ -1,0 +1,2332 @@
+{
+ "generator": "tools/ps1_extract/extract_vehicles.py",
+ "scale_ps1_to_m": 0.00390625,
+ "scale_source": "src/ps1_scale.js PS1_TO_M = 1/256",
+ "sources": {
+  "atlas": 216,
+  "objects_dir": 218,
+  "objects_payload": 219,
+  "traffic_table": {
+   "resource": 818,
+   "offset": "0x64014",
+   "count": 36
+  },
+  "scooter_pack": 113
+ },
+ "traffic_table": [
+  {
+   "index": 0,
+   "obj": 1,
+   "offset": 1710080,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 176
+  },
+  {
+   "index": 1,
+   "obj": 2,
+   "offset": 1711088,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 177
+  },
+  {
+   "index": 2,
+   "obj": 134,
+   "offset": 1712000,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 178
+  },
+  {
+   "index": 3,
+   "obj": 135,
+   "offset": 1713472,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 179
+  },
+  {
+   "index": 4,
+   "obj": 13,
+   "offset": 1714224,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 180
+  },
+  {
+   "index": 5,
+   "obj": 136,
+   "offset": 1715136,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 181
+  },
+  {
+   "index": 6,
+   "obj": 137,
+   "offset": 1716336,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 182
+  },
+  {
+   "index": 7,
+   "obj": 138,
+   "offset": 1716832,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 183
+  },
+  {
+   "index": 8,
+   "obj": 139,
+   "offset": 1717328,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 184
+  },
+  {
+   "index": 9,
+   "obj": 140,
+   "offset": 1718160,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 185
+  },
+  {
+   "index": 10,
+   "obj": 141,
+   "offset": 1718912,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 186
+  },
+  {
+   "index": 11,
+   "obj": 142,
+   "offset": 1719744,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 187
+  },
+  {
+   "index": 12,
+   "obj": 143,
+   "offset": 1720576,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 188
+  },
+  {
+   "index": 13,
+   "obj": 14,
+   "offset": 1721072,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 189
+  },
+  {
+   "index": 14,
+   "obj": 15,
+   "offset": 1721888,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 190
+  },
+  {
+   "index": 15,
+   "obj": 16,
+   "offset": 1722704,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 191
+  },
+  {
+   "index": 16,
+   "obj": 144,
+   "offset": 1723520,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 192
+  },
+  {
+   "index": 17,
+   "obj": 145,
+   "offset": 1724432,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 193
+  },
+  {
+   "index": 18,
+   "obj": 17,
+   "offset": 1725504,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 194
+  },
+  {
+   "index": 19,
+   "obj": 3,
+   "offset": 1726320,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 195
+  },
+  {
+   "index": 20,
+   "obj": 4,
+   "offset": 1727232,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 196
+  },
+  {
+   "index": 21,
+   "obj": 18,
+   "offset": 1728368,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 197
+  },
+  {
+   "index": 22,
+   "obj": 146,
+   "offset": 1729280,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 198
+  },
+  {
+   "index": 23,
+   "obj": 21,
+   "offset": 1730416,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 199
+  },
+  {
+   "index": 24,
+   "obj": 5,
+   "offset": 1731232,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 200
+  },
+  {
+   "index": 25,
+   "obj": 147,
+   "offset": 1732368,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 201
+  },
+  {
+   "index": 26,
+   "obj": 148,
+   "offset": 1733760,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 202
+  },
+  {
+   "index": 27,
+   "obj": 6,
+   "offset": 1734848,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 203
+  },
+  {
+   "index": 28,
+   "obj": 7,
+   "offset": 1735664,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 204
+  },
+  {
+   "index": 29,
+   "obj": 149,
+   "offset": 1736480,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 205
+  },
+  {
+   "index": 30,
+   "obj": 150,
+   "offset": 1738016,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 206
+  },
+  {
+   "index": 31,
+   "obj": 171,
+   "offset": 1739120,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 207
+  },
+  {
+   "index": 32,
+   "obj": 172,
+   "offset": 1740304,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 208
+  },
+  {
+   "index": 33,
+   "obj": 173,
+   "offset": 1741440,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 209
+  },
+  {
+   "index": 34,
+   "obj": 165,
+   "offset": 1742672,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 210
+  },
+  {
+   "index": 35,
+   "obj": 164,
+   "offset": 1743728,
+   "pad": [
+    0,
+    0
+   ],
+   "resource": 211
+  }
+ ],
+ "traffic": [
+  {
+   "id": "traffic_r176_polizia",
+   "file": "traffic_r176_polizia.glb",
+   "name": "polizia",
+   "obj": 1,
+   "old_resource": 176,
+   "polygons": 45,
+   "quads": 37,
+   "triangles": 82,
+   "triangles_r219": 82,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRR",
+     "tex": 0,
+     "pos": [
+      1.035156,
+      0.304688,
+      1.150391
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 0,
+     "pos": [
+      1.035156,
+      0.304688,
+      -1.177734
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRL",
+     "tex": 0,
+     "pos": [
+      -1.035156,
+      0.304688,
+      1.150391
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 0,
+     "pos": [
+      -1.035156,
+      0.304688,
+      -1.177734
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -1.0586,
+     0.0,
+     -1.7852
+    ],
+    [
+     1.0586,
+     2.2148,
+     1.8867
+    ]
+   ],
+   "body_bbox": [
+    [
+     -1.0586,
+     0.0,
+     -1.7852
+    ],
+    [
+     1.0586,
+     2.2148,
+     1.8867
+    ]
+   ],
+   "dims": {
+    "w": 2.1172,
+    "h": 2.2148,
+    "l": 3.6719
+   },
+   "all_dims": {
+    "w": 2.1172,
+    "h": 2.2148,
+    "l": 3.6719
+   },
+   "bytes": 27300,
+   "sha256": "c7d155cfb74927fdb1f9081353d88e804082d8b640b8320eacef6096ff8da9f1",
+   "materials": 7,
+   "images": 7,
+   "vertices": 172
+  },
+  {
+   "id": "traffic_r177_auto_verde",
+   "file": "traffic_r177_auto_verde.glb",
+   "name": "auto_verde",
+   "obj": 2,
+   "old_resource": 177,
+   "polygons": 36,
+   "quads": 36,
+   "triangles": 72,
+   "triangles_r219": 72,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRR",
+     "tex": 0,
+     "pos": [
+      0.992188,
+      0.302734,
+      1.107422
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 0,
+     "pos": [
+      0.992188,
+      0.302734,
+      -1.160156
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRL",
+     "tex": 0,
+     "pos": [
+      -0.992188,
+      0.3125,
+      1.107422
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 0,
+     "pos": [
+      -0.992188,
+      0.314453,
+      -1.162109
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -0.9922,
+     -0.0,
+     -1.75
+    ],
+    [
+     0.9922,
+     1.7539,
+     1.7852
+    ]
+   ],
+   "body_bbox": [
+    [
+     -0.9922,
+     0.0,
+     -1.75
+    ],
+    [
+     0.9922,
+     1.7539,
+     1.7852
+    ]
+   ],
+   "dims": {
+    "w": 1.9844,
+    "h": 1.7539,
+    "l": 3.5352
+   },
+   "all_dims": {
+    "w": 1.9844,
+    "h": 1.7539,
+    "l": 3.5352
+   },
+   "bytes": 22992,
+   "sha256": "d96e2ac9bd1792f8ed6a2ae7e6e33efedd2a897240ae389c7ddfa931a5f5e9b1",
+   "materials": 6,
+   "images": 6,
+   "vertices": 144
+  },
+  {
+   "id": "traffic_r195_auto_bianca",
+   "file": "traffic_r195_auto_bianca.glb",
+   "name": "auto_bianca",
+   "obj": 3,
+   "old_resource": 195,
+   "polygons": 40,
+   "quads": 24,
+   "triangles": 64,
+   "triangles_r219": 64,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRR",
+     "tex": 2,
+     "pos": [
+      0.988281,
+      0.316406,
+      1.255859
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 2,
+     "pos": [
+      0.988281,
+      0.316406,
+      -1.236328
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRL",
+     "tex": 2,
+     "pos": [
+      -0.886719,
+      0.316406,
+      1.255859
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 2,
+     "pos": [
+      -0.886719,
+      0.316406,
+      -1.236328
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -0.8867,
+     -0.0,
+     -2.0586
+    ],
+    [
+     0.9883,
+     1.7539,
+     1.957
+    ]
+   ],
+   "body_bbox": [
+    [
+     -0.8867,
+     0.0,
+     -2.0586
+    ],
+    [
+     0.9883,
+     1.7539,
+     1.957
+    ]
+   ],
+   "dims": {
+    "w": 1.875,
+    "h": 1.7539,
+    "l": 4.0156
+   },
+   "all_dims": {
+    "w": 1.875,
+    "h": 1.7539,
+    "l": 4.0156
+   },
+   "bytes": 22828,
+   "sha256": "ffc04768a6096fca60b114420ca77f0cc52c4b67f9b420b9644ad67ff9079bd1",
+   "materials": 6,
+   "images": 6,
+   "vertices": 144
+  },
+  {
+   "id": "traffic_r196_auto_rossa",
+   "file": "traffic_r196_auto_rossa.glb",
+   "name": "auto_rossa",
+   "obj": 4,
+   "old_resource": 196,
+   "polygons": 51,
+   "quads": 29,
+   "triangles": 80,
+   "triangles_r219": 80,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRR",
+     "tex": 0,
+     "pos": [
+      1.042969,
+      0.333984,
+      1.652344
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 0,
+     "pos": [
+      1.042969,
+      0.339844,
+      -1.691406
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRL",
+     "tex": 0,
+     "pos": [
+      -1.03125,
+      0.333984,
+      1.652344
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 0,
+     "pos": [
+      -1.03125,
+      0.339844,
+      -1.691406
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -1.0312,
+     -0.0,
+     -2.5117
+    ],
+    [
+     1.043,
+     1.7344,
+     2.4453
+    ]
+   ],
+   "body_bbox": [
+    [
+     -1.0312,
+     0.0,
+     -2.5117
+    ],
+    [
+     1.043,
+     1.7344,
+     2.4453
+    ]
+   ],
+   "dims": {
+    "w": 2.0742,
+    "h": 1.7344,
+    "l": 4.957
+   },
+   "all_dims": {
+    "w": 2.0742,
+    "h": 1.7344,
+    "l": 4.957
+   },
+   "bytes": 24372,
+   "sha256": "7f1f2a0011e9d53b7e011261178623e089fc829fae252492af487d99ac2590b0",
+   "materials": 6,
+   "images": 6,
+   "vertices": 182
+  },
+  {
+   "id": "traffic_r200_taxi_giallo",
+   "file": "traffic_r200_taxi_giallo.glb",
+   "name": "taxi_giallo",
+   "obj": 5,
+   "old_resource": 200,
+   "polygons": 58,
+   "quads": 32,
+   "triangles": 90,
+   "triangles_r219": 90,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRR",
+     "tex": 0,
+     "pos": [
+      0.929688,
+      0.291016,
+      1.470703
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 0,
+     "pos": [
+      0.929688,
+      0.294922,
+      -1.451172
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRL",
+     "tex": 0,
+     "pos": [
+      -0.882812,
+      0.291016,
+      1.470703
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 0,
+     "pos": [
+      -0.882812,
+      0.294922,
+      -1.451172
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -0.8828,
+     0.0,
+     -2.168
+    ],
+    [
+     0.9297,
+     1.75,
+     2.1641
+    ]
+   ],
+   "body_bbox": [
+    [
+     -0.8828,
+     0.0,
+     -2.168
+    ],
+    [
+     0.9297,
+     1.75,
+     2.1641
+    ]
+   ],
+   "dims": {
+    "w": 1.8125,
+    "h": 1.75,
+    "l": 4.332
+   },
+   "all_dims": {
+    "w": 1.8125,
+    "h": 1.75,
+    "l": 4.332
+   },
+   "bytes": 27224,
+   "sha256": "d78d4509c6426c7c88f7f85e8f03d1edac2e2b8ad7013c5c2f4c5cb44bbfe2e5",
+   "materials": 7,
+   "images": 7,
+   "vertices": 206
+  },
+  {
+   "id": "traffic_r203_auto_gialla",
+   "file": "traffic_r203_auto_gialla.glb",
+   "name": "auto_gialla",
+   "obj": 6,
+   "old_resource": 203,
+   "polygons": 30,
+   "quads": 26,
+   "triangles": 56,
+   "triangles_r219": 56,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRR",
+     "tex": 0,
+     "pos": [
+      1.011719,
+      0.328125,
+      1.033203
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 0,
+     "pos": [
+      1.011719,
+      0.328125,
+      -1.017578
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRL",
+     "tex": 0,
+     "pos": [
+      -1.015625,
+      0.328125,
+      1.033203
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 0,
+     "pos": [
+      -1.015625,
+      0.328125,
+      -1.017578
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -1.0156,
+     0.0,
+     -1.6836
+    ],
+    [
+     1.0234,
+     1.793,
+     1.6719
+    ]
+   ],
+   "body_bbox": [
+    [
+     -1.0156,
+     0.0,
+     -1.6836
+    ],
+    [
+     1.0234,
+     1.793,
+     1.6719
+    ]
+   ],
+   "dims": {
+    "w": 2.0391,
+    "h": 1.793,
+    "l": 3.3555
+   },
+   "all_dims": {
+    "w": 2.0391,
+    "h": 1.793,
+    "l": 3.3555
+   },
+   "bytes": 21064,
+   "sha256": "5f621f1ae98a3cc702ff1486ac0f78db5acf54e7639b38d968e172ea54e79334",
+   "materials": 5,
+   "images": 5,
+   "vertices": 116
+  },
+  {
+   "id": "traffic_r204_auto_viola",
+   "file": "traffic_r204_auto_viola.glb",
+   "name": "auto_viola",
+   "obj": 7,
+   "old_resource": 204,
+   "polygons": 30,
+   "quads": 26,
+   "triangles": 56,
+   "triangles_r219": 56,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRR",
+     "tex": 0,
+     "pos": [
+      1.011719,
+      0.328125,
+      1.033203
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 0,
+     "pos": [
+      1.011719,
+      0.328125,
+      -1.017578
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRL",
+     "tex": 0,
+     "pos": [
+      -1.015625,
+      0.328125,
+      1.033203
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 0,
+     "pos": [
+      -1.015625,
+      0.328125,
+      -1.017578
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -1.0156,
+     0.0,
+     -1.6836
+    ],
+    [
+     1.0234,
+     1.793,
+     1.6719
+    ]
+   ],
+   "body_bbox": [
+    [
+     -1.0156,
+     0.0,
+     -1.6836
+    ],
+    [
+     1.0234,
+     1.793,
+     1.6719
+    ]
+   ],
+   "dims": {
+    "w": 2.0391,
+    "h": 1.793,
+    "l": 3.3555
+   },
+   "all_dims": {
+    "w": 2.0391,
+    "h": 1.793,
+    "l": 3.3555
+   },
+   "bytes": 21104,
+   "sha256": "86a1a91de53d014dd185098a51961f64bd3e16fcdf710c3401429c26dc0f6e1f",
+   "materials": 5,
+   "images": 5,
+   "vertices": 116
+  },
+  {
+   "id": "traffic_r180_ambulanza_emergenza",
+   "file": "traffic_r180_ambulanza_emergenza.glb",
+   "name": "ambulanza_emergenza",
+   "obj": 13,
+   "old_resource": 180,
+   "polygons": 35,
+   "quads": 31,
+   "triangles": 66,
+   "triangles_r219": 66,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRR",
+     "tex": 0,
+     "pos": [
+      0.992188,
+      0.367188,
+      1.166016
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 0,
+     "pos": [
+      0.992188,
+      0.367188,
+      -1.111328
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRL",
+     "tex": 0,
+     "pos": [
+      -0.992188,
+      0.367188,
+      1.166016
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 0,
+     "pos": [
+      -0.992188,
+      0.367188,
+      -1.111328
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -0.9922,
+     0.0,
+     -2.1406
+    ],
+    [
+     0.9922,
+     2.9609,
+     2.1094
+    ]
+   ],
+   "body_bbox": [
+    [
+     -0.9922,
+     0.0,
+     -2.1406
+    ],
+    [
+     0.9922,
+     2.9609,
+     2.1094
+    ]
+   ],
+   "dims": {
+    "w": 1.9844,
+    "h": 2.9609,
+    "l": 4.25
+   },
+   "all_dims": {
+    "w": 1.9844,
+    "h": 2.9609,
+    "l": 4.25
+   },
+   "bytes": 25556,
+   "sha256": "32688eef743deee4bc37e4da7c8d4b5f052702c1926c11b3cbdbe69fc165cd25",
+   "materials": 7,
+   "images": 7,
+   "vertices": 136
+  },
+  {
+   "id": "traffic_r190_van_posta",
+   "file": "traffic_r190_van_posta.glb",
+   "name": "van_posta",
+   "obj": 15,
+   "old_resource": 190,
+   "polygons": 30,
+   "quads": 26,
+   "triangles": 56,
+   "triangles_r219": 56,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRL",
+     "tex": 0,
+     "pos": [
+      -0.933594,
+      0.349609,
+      1.115234
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 0,
+     "pos": [
+      -0.933594,
+      0.349609,
+      -1.0625
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRR",
+     "tex": 0,
+     "pos": [
+      0.964844,
+      0.349609,
+      1.115234
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 0,
+     "pos": [
+      0.964844,
+      0.349609,
+      -1.0625
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -0.9336,
+     -0.0,
+     -2.043
+    ],
+    [
+     0.9648,
+     2.4727,
+     2.0156
+    ]
+   ],
+   "body_bbox": [
+    [
+     -0.9336,
+     0.0,
+     -2.043
+    ],
+    [
+     0.9648,
+     2.4727,
+     2.0156
+    ]
+   ],
+   "dims": {
+    "w": 1.8984,
+    "h": 2.4727,
+    "l": 4.0586
+   },
+   "all_dims": {
+    "w": 1.8984,
+    "h": 2.4727,
+    "l": 4.0586
+   },
+   "bytes": 24200,
+   "sha256": "3e5cf3bd985b5cca3fec482bef35c6fcc992a12adb18671e07af5f00ca6d12b5",
+   "materials": 7,
+   "images": 7,
+   "vertices": 116
+  },
+  {
+   "id": "traffic_r194_van_tony_pizza",
+   "file": "traffic_r194_van_tony_pizza.glb",
+   "name": "van_tony_pizza",
+   "obj": 17,
+   "old_resource": 194,
+   "polygons": 30,
+   "quads": 26,
+   "triangles": 56,
+   "triangles_r219": 56,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRL",
+     "tex": 0,
+     "pos": [
+      -0.933594,
+      0.349609,
+      1.115234
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 0,
+     "pos": [
+      -0.933594,
+      0.349609,
+      -1.0625
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRR",
+     "tex": 0,
+     "pos": [
+      0.964844,
+      0.349609,
+      1.115234
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 0,
+     "pos": [
+      0.964844,
+      0.349609,
+      -1.0625
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -0.9336,
+     -0.0,
+     -2.043
+    ],
+    [
+     0.9648,
+     2.4727,
+     2.0156
+    ]
+   ],
+   "body_bbox": [
+    [
+     -0.9336,
+     0.0,
+     -2.043
+    ],
+    [
+     0.9648,
+     2.4727,
+     2.0156
+    ]
+   ],
+   "dims": {
+    "w": 1.8984,
+    "h": 2.4727,
+    "l": 4.0586
+   },
+   "all_dims": {
+    "w": 1.8984,
+    "h": 2.4727,
+    "l": 4.0586
+   },
+   "bytes": 24752,
+   "sha256": "b727ce089a44bb603f75a1653faf71991af31426c3115739427ba845e64e1d89",
+   "materials": 7,
+   "images": 7,
+   "vertices": 116
+  },
+  {
+   "id": "traffic_r197_tram_giallo_nero",
+   "file": "traffic_r197_tram_giallo_nero.glb",
+   "name": "tram_giallo_nero",
+   "obj": 18,
+   "old_resource": 197,
+   "polygons": 46,
+   "quads": 46,
+   "triangles": 92,
+   "triangles_r219": 92,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRL",
+     "tex": 3,
+     "pos": [
+      -0.757812,
+      0.279297,
+      0.746094
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 3,
+     "pos": [
+      -0.757812,
+      0.277344,
+      -1.921875
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRR",
+     "tex": 3,
+     "pos": [
+      0.738281,
+      0.279297,
+      0.746094
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 3,
+     "pos": [
+      0.738281,
+      0.277344,
+      -1.921875
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -0.7578,
+     0.0,
+     -2.7734
+    ],
+    [
+     0.7383,
+     2.3906,
+     2.668
+    ]
+   ],
+   "body_bbox": [
+    [
+     -0.7578,
+     0.0,
+     -2.7734
+    ],
+    [
+     0.7383,
+     2.3906,
+     2.668
+    ]
+   ],
+   "dims": {
+    "w": 1.4961,
+    "h": 2.3906,
+    "l": 5.4414
+   },
+   "all_dims": {
+    "w": 1.4961,
+    "h": 2.3906,
+    "l": 5.4414
+   },
+   "bytes": 30140,
+   "sha256": "f5f1e2469b3f4e5ee493f8513c5fc8b54892eeef9fbca63e0d879e6273e1d92d",
+   "materials": 9,
+   "images": 9,
+   "vertices": 184
+  },
+  {
+   "id": "traffic_r199_van_securita",
+   "file": "traffic_r199_van_securita.glb",
+   "name": "van_securita",
+   "obj": 21,
+   "old_resource": 199,
+   "polygons": 41,
+   "quads": 39,
+   "triangles": 80,
+   "triangles_r219": 80,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRL",
+     "tex": 0,
+     "pos": [
+      -1.039062,
+      0.384766,
+      1.191406
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 0,
+     "pos": [
+      -1.039062,
+      0.384766,
+      -1.191406
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRR",
+     "tex": 0,
+     "pos": [
+      1.039062,
+      0.384766,
+      1.191406
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 0,
+     "pos": [
+      1.039062,
+      0.384766,
+      -1.191406
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -1.0391,
+     0.0,
+     -2.2656
+    ],
+    [
+     1.0391,
+     2.707,
+     2.1797
+    ]
+   ],
+   "body_bbox": [
+    [
+     -1.0391,
+     0.0,
+     -2.2656
+    ],
+    [
+     1.0391,
+     2.707,
+     2.1797
+    ]
+   ],
+   "dims": {
+    "w": 2.0781,
+    "h": 2.707,
+    "l": 4.4453
+   },
+   "all_dims": {
+    "w": 2.0781,
+    "h": 2.707,
+    "l": 4.4453
+   },
+   "bytes": 26592,
+   "sha256": "67f6a6c3a21a3ca62fcb16c81854b4b04c7d4e47dcd7f7befeba218e35d831a0",
+   "materials": 7,
+   "images": 7,
+   "vertices": 162
+  },
+  {
+   "id": "traffic_r178_autobus_cotrex",
+   "file": "traffic_r178_autobus_cotrex.glb",
+   "name": "autobus_cotrex",
+   "obj": 134,
+   "old_resource": 178,
+   "polygons": 64,
+   "quads": 64,
+   "triangles": 128,
+   "triangles_r219": 128,
+   "overlay_wheel_tris": 0,
+   "wheels": [],
+   "bbox": [
+    [
+     -1.625,
+     0.0,
+     -6.6055
+    ],
+    [
+     1.5352,
+     4.6016,
+     6.6211
+    ]
+   ],
+   "body_bbox": [
+    [
+     -1.625,
+     0.0,
+     -6.6055
+    ],
+    [
+     1.5352,
+     4.6016,
+     6.6211
+    ]
+   ],
+   "dims": {
+    "w": 3.1602,
+    "h": 4.6016,
+    "l": 13.2266
+   },
+   "all_dims": {
+    "w": 3.1602,
+    "h": 4.6016,
+    "l": 13.2266
+   },
+   "bytes": 25280,
+   "sha256": "cbaaff1e8980dfde161374b8e8ab37f2e8b11eb9dcecc20f625bf5c1937acf1e",
+   "materials": 7,
+   "images": 7,
+   "vertices": 256
+  },
+  {
+   "id": "traffic_r179_furgone_giallo_px",
+   "file": "traffic_r179_furgone_giallo_px.glb",
+   "name": "furgone_giallo_px",
+   "obj": 135,
+   "old_resource": 179,
+   "polygons": 34,
+   "quads": 30,
+   "triangles": 64,
+   "triangles_r219": 64,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRL",
+     "tex": 1,
+     "pos": [
+      -1.355469,
+      0.675781,
+      1.822266
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 1,
+     "pos": [
+      -1.355469,
+      0.675781,
+      -1.398438
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRR",
+     "tex": 1,
+     "pos": [
+      1.289062,
+      0.675781,
+      1.822266
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 1,
+     "pos": [
+      1.289062,
+      0.675781,
+      -1.398438
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -1.3555,
+     -0.0,
+     -2.668
+    ],
+    [
+     1.2891,
+     3.5391,
+     2.6016
+    ]
+   ],
+   "body_bbox": [
+    [
+     -1.3555,
+     0.0,
+     -2.668
+    ],
+    [
+     1.2891,
+     3.5391,
+     2.6016
+    ]
+   ],
+   "dims": {
+    "w": 2.6445,
+    "h": 3.5391,
+    "l": 5.2695
+   },
+   "all_dims": {
+    "w": 2.6445,
+    "h": 3.5391,
+    "l": 5.2695
+   },
+   "bytes": 20576,
+   "sha256": "f84cdeada8f49fc01dc56195b9d537b3eceb060bbcf081dcab0ea32be5648262",
+   "materials": 5,
+   "images": 5,
+   "vertices": 132
+  },
+  {
+   "id": "traffic_r184_tram_beige",
+   "file": "traffic_r184_tram_beige.glb",
+   "name": "rimorchio_r184",
+   "obj": 139,
+   "old_resource": 184,
+   "polygons": 44,
+   "quads": 40,
+   "triangles": 84,
+   "triangles_r219": 84,
+   "overlay_wheel_tris": 0,
+   "wheels": [],
+   "bbox": [
+    [
+     -1.5508,
+     0.0,
+     -6.4297
+    ],
+    [
+     1.4648,
+     4.4414,
+     6.4492
+    ]
+   ],
+   "body_bbox": [
+    [
+     -1.5508,
+     0.0,
+     -6.4297
+    ],
+    [
+     1.4648,
+     4.4414,
+     6.4492
+    ]
+   ],
+   "dims": {
+    "w": 3.0156,
+    "h": 4.4414,
+    "l": 12.8789
+   },
+   "all_dims": {
+    "w": 3.0156,
+    "h": 4.4414,
+    "l": 12.8789
+   },
+   "bytes": 21516,
+   "sha256": "532757b716ebba7fb661146ae1e425d31321cbed4450c320e7f37a05f04e6f00",
+   "materials": 7,
+   "images": 7,
+   "vertices": 172
+  },
+  {
+   "id": "traffic_r185_px_van",
+   "file": "traffic_r185_px_van.glb",
+   "name": "px_cab_r185",
+   "obj": 140,
+   "old_resource": 185,
+   "polygons": 34,
+   "quads": 30,
+   "triangles": 64,
+   "triangles_r219": 64,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRL",
+     "tex": 1,
+     "pos": [
+      -1.136719,
+      0.568359,
+      1.529297
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 1,
+     "pos": [
+      -1.136719,
+      0.568359,
+      -1.171875
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRR",
+     "tex": 1,
+     "pos": [
+      1.078125,
+      0.568359,
+      1.529297
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 1,
+     "pos": [
+      1.078125,
+      0.568359,
+      -1.171875
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -1.1367,
+     -0.0,
+     -2.2383
+    ],
+    [
+     1.0781,
+     2.9727,
+     2.1836
+    ]
+   ],
+   "body_bbox": [
+    [
+     -1.1367,
+     0.0,
+     -2.2383
+    ],
+    [
+     1.0781,
+     2.9727,
+     2.1836
+    ]
+   ],
+   "dims": {
+    "w": 2.2148,
+    "h": 2.9727,
+    "l": 4.4219
+   },
+   "all_dims": {
+    "w": 2.2148,
+    "h": 2.9727,
+    "l": 4.4219
+   },
+   "bytes": 20396,
+   "sha256": "5bc4cbb0babd4cf4698222d29cea3a4d611b1ad86f462c4315f84cfd3bc5eed0",
+   "materials": 5,
+   "images": 5,
+   "vertices": 132
+  },
+  {
+   "id": "traffic_r186_bus_bianco_px",
+   "file": "traffic_r186_bus_bianco_px.glb",
+   "name": "bus_bianco_px",
+   "obj": 141,
+   "old_resource": 186,
+   "polygons": 43,
+   "quads": 39,
+   "triangles": 82,
+   "triangles_r219": 82,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelFR",
+     "tex": 3,
+     "pos": [
+      1.019531,
+      0.521484,
+      -2.046875
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 3,
+     "pos": [
+      -1.085938,
+      0.521484,
+      -2.046875
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -1.3047,
+     -0.0,
+     -2.9453
+    ],
+    [
+     1.2266,
+     3.4961,
+     3.0703
+    ]
+   ],
+   "body_bbox": [
+    [
+     -1.3047,
+     0.0,
+     -2.9453
+    ],
+    [
+     1.2266,
+     3.4961,
+     3.0703
+    ]
+   ],
+   "dims": {
+    "w": 2.5312,
+    "h": 3.4961,
+    "l": 6.0156
+   },
+   "all_dims": {
+    "w": 2.5312,
+    "h": 3.4961,
+    "l": 6.0156
+   },
+   "bytes": 27280,
+   "sha256": "fb2cf47c050a8fe8c3987d0a20411184bb1ad29d59d5d0863561396e2efdabb1",
+   "materials": 7,
+   "images": 7,
+   "vertices": 168
+  },
+  {
+   "id": "traffic_r187_autobus_rosso_bianco",
+   "file": "traffic_r187_autobus_rosso_bianco.glb",
+   "name": "autobus_rosso_bianco",
+   "obj": 142,
+   "old_resource": 187,
+   "polygons": 46,
+   "quads": 46,
+   "triangles": 92,
+   "triangles_r219": 92,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRR",
+     "tex": 3,
+     "pos": [
+      1.300781,
+      0.453125,
+      1.767578
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 3,
+     "pos": [
+      1.039062,
+      0.453125,
+      -2.162109
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRL",
+     "tex": 3,
+     "pos": [
+      -1.195312,
+      0.453125,
+      1.767578
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 3,
+     "pos": [
+      -0.957031,
+      0.453125,
+      -2.162109
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -1.1953,
+     0.0,
+     -3.3008
+    ],
+    [
+     1.3008,
+     3.1172,
+     3.2852
+    ]
+   ],
+   "body_bbox": [
+    [
+     -1.1953,
+     0.0,
+     -3.3008
+    ],
+    [
+     1.3008,
+     3.1172,
+     3.2852
+    ]
+   ],
+   "dims": {
+    "w": 2.4961,
+    "h": 3.1172,
+    "l": 6.5859
+   },
+   "all_dims": {
+    "w": 2.4961,
+    "h": 3.1172,
+    "l": 6.5859
+   },
+   "bytes": 26812,
+   "sha256": "c550959da6605130766f0b5ee98637e2ce4d2c64901fac01d23a373fe271b55c",
+   "materials": 7,
+   "images": 7,
+   "vertices": 184
+  },
+  {
+   "id": "traffic_r188_autobus_arancione",
+   "file": "traffic_r188_autobus_arancione.glb",
+   "name": "autobus_arancione",
+   "obj": 143,
+   "old_resource": 188,
+   "polygons": 51,
+   "quads": 43,
+   "triangles": 94,
+   "triangles_r219": 94,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRR",
+     "tex": 0,
+     "pos": [
+      1.507812,
+      0.6875,
+      3.865234
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 0,
+     "pos": [
+      1.507812,
+      0.685547,
+      -2.941406
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRL",
+     "tex": 0,
+     "pos": [
+      -1.558594,
+      0.6875,
+      3.865234
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 0,
+     "pos": [
+      -1.558594,
+      0.685547,
+      -2.941406
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -1.5586,
+     0.0,
+     -5.2266
+    ],
+    [
+     1.5195,
+     4.0195,
+     6.0664
+    ]
+   ],
+   "body_bbox": [
+    [
+     -1.5586,
+     0.0,
+     -5.2266
+    ],
+    [
+     1.5195,
+     4.0195,
+     6.0664
+    ]
+   ],
+   "dims": {
+    "w": 3.0781,
+    "h": 4.0195,
+    "l": 11.293
+   },
+   "all_dims": {
+    "w": 3.0781,
+    "h": 4.0195,
+    "l": 11.293
+   },
+   "bytes": 27348,
+   "sha256": "7f79558089d345f0b2c57ee5b75a44a9c556edb612ff641888b1a0c8042c4293",
+   "materials": 6,
+   "images": 6,
+   "vertices": 196
+  },
+  {
+   "id": "traffic_r184_camion_beige",
+   "file": "traffic_r184_camion_beige.glb",
+   "name": "camion_beige_r184",
+   "obj": [
+    140,
+    139
+   ],
+   "old_resource": [
+    184,
+    185
+   ],
+   "polygons": 78,
+   "quads": 70,
+   "triangles": 148,
+   "triangles_r219": 148,
+   "overlay_wheel_tris": 0,
+   "wheels": [
+    {
+     "name": "WheelRL",
+     "tex": 1,
+     "pos": [
+      -1.09375,
+      0.568359,
+      -3.701172
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFL",
+     "tex": 1,
+     "pos": [
+      -1.09375,
+      0.568359,
+      -6.402344
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelRR",
+     "tex": 1,
+     "pos": [
+      1.121094,
+      0.568359,
+      -3.701172
+     ],
+     "source": "r219_wheel_quad"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 1,
+     "pos": [
+      1.121094,
+      0.568359,
+      -6.402344
+     ],
+     "source": "r219_wheel_quad"
+    }
+   ],
+   "bbox": [
+    [
+     -1.5078,
+     -0.0,
+     -7.4688
+    ],
+    [
+     1.5078,
+     4.4414,
+     7.4688
+    ]
+   ],
+   "body_bbox": [
+    [
+     -1.5078,
+     0.0,
+     -7.4688
+    ],
+    [
+     1.5078,
+     4.4414,
+     7.4688
+    ]
+   ],
+   "dims": {
+    "w": 3.0156,
+    "h": 4.4414,
+    "l": 14.9375
+   },
+   "all_dims": {
+    "w": 3.0156,
+    "h": 4.4414,
+    "l": 14.9375
+   },
+   "bytes": 37984,
+   "sha256": "81fdae0efbf0457cc9fb149aca519eb86c91a74e531d29090c36f25a78dc04bd",
+   "materials": 10,
+   "images": 10,
+   "vertices": 304,
+   "trailer_dz_raw": 1600.0
+  },
+  {
+   "id": "traffic_px_semi",
+   "file": "traffic_px_semi.glb",
+   "name": "px_semi",
+   "obj": null,
+   "old_resource": null,
+   "polygons": null,
+   "triangles": 548,
+   "wheels": [
+    {
+     "name": "WheelFL",
+     "tex": 0,
+     "pos": [
+      -1.242,
+      0.52,
+      -4.55
+     ],
+     "source": "px_semi_overlay"
+    },
+    {
+     "name": "WheelFR",
+     "tex": 0,
+     "pos": [
+      1.242,
+      0.52,
+      -4.55
+     ],
+     "source": "px_semi_overlay"
+    },
+    {
+     "name": "WheelRL",
+     "tex": 0,
+     "pos": [
+      -1.242,
+      0.52,
+      -1.55
+     ],
+     "source": "px_semi_overlay"
+    },
+    {
+     "name": "WheelRR",
+     "tex": 0,
+     "pos": [
+      1.242,
+      0.52,
+      -1.55
+     ],
+     "source": "px_semi_overlay"
+    },
+    {
+     "name": "WheelRL2",
+     "tex": 0,
+     "pos": [
+      -1.472,
+      0.52,
+      3.65
+     ],
+     "source": "px_semi_overlay"
+    },
+    {
+     "name": "WheelRR2",
+     "tex": 0,
+     "pos": [
+      1.472,
+      0.52,
+      3.65
+     ],
+     "source": "px_semi_overlay"
+    },
+    {
+     "name": "WheelRL3",
+     "tex": 0,
+     "pos": [
+      -1.472,
+      0.52,
+      4.72
+     ],
+     "source": "px_semi_overlay"
+    },
+    {
+     "name": "WheelRR3",
+     "tex": 0,
+     "pos": [
+      1.472,
+      0.52,
+      4.72
+     ],
+     "source": "px_semi_overlay"
+    }
+   ],
+   "bbox": [
+    [
+     -1.46,
+     0.0255,
+     -5.9
+    ],
+    [
+     1.46,
+     3.85,
+     5.8
+    ]
+   ],
+   "dims": {
+    "w": 2.92,
+    "h": 3.8245,
+    "l": 11.7
+   },
+   "bytes": 83840,
+   "sha256": "9f3ba508a6761f5d50de816474c7d35a197ae8d508ba2a365415ce7ab05979f5",
+   "materials": 9,
+   "images": 9,
+   "vertices": 1576,
+   "note": "px_semi has no full-detail r219 object in world 0; body rebuilt from existing ROM PX GLB + real RGBA wheel nodes"
+  }
+ ],
+ "scooter_kit": [
+  {
+   "id": "scooter_kit113",
+   "file": "scooter_kit113.glb",
+   "name": "pizza_bianca",
+   "kind": "scooter",
+   "old_resource": [
+    115,
+    120,
+    121
+   ],
+   "polygons": 127,
+   "triangles": 200,
+   "wheels": [
+    {
+     "name": "WheelFront",
+     "pos": [
+      -0.00391,
+      0.27539,
+      -0.91406
+     ]
+    },
+    {
+     "name": "WheelRear",
+     "pos": [
+      -0.00586,
+      0.27539,
+      0.55664
+     ]
+    }
+   ],
+   "bytes": 42184,
+   "sha256": "b3f2a51016e6cb3928c6d77f9cc1dc2fc13bd4375a448801fde179492f3c4f85",
+   "materials": 8,
+   "images": 8,
+   "note": "kit 113 body r115 (==r746) + wheels r120/r121 (==r747/r748), pack 113, PS1_TO_M; replaces 0.00345/0.003708 scales"
+  },
+  {
+   "id": "scooter_kit113_accessories",
+   "file": "scooter_kit113_accessories.glb",
+   "name": "accessori_fiamme_r116",
+   "kind": "scooter_accessory",
+   "old_resource": [
+    116
+   ],
+   "polygons": 101,
+   "triangles": 146,
+   "wheels": [],
+   "bytes": 31350,
+   "sha256": "bc8ef147db095f587bda0fcfbbf9e3ec27433d66af3c009b600c4e2206f2748e",
+   "materials": 6,
+   "images": 6,
+   "note": "r116 3-entry accessory/flame geometry (84+5+12 items), pack 113 textures, PS1_TO_M; normalized ground = min raw y"
+  },
+  {
+   "id": "scooter_kit113_flames",
+   "file": "scooter_kit113_flames.glb",
+   "name": "fiamme_r118_r119_fuego1",
+   "kind": "scooter_flames",
+   "old_resource": [
+    118,
+    119
+   ],
+   "polygons": 12,
+   "triangles": 24,
+   "wheels": [],
+   "bytes": 4156,
+   "sha256": "09dd8dc4f02f1cadc37d995cbad6f28d0b441cab1eb6e1a7fdea7a77db17443f",
+   "materials": 1,
+   "images": 1,
+   "note": "r118 12 flame quads (tex index 75 = pack 80 record 75 96x20 flame strip; r119 'B_fuego1'), PS1_TO_M"
+  }
+ ]
+}
