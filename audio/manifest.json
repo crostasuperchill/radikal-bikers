@@ -337,6 +337,18 @@
       "duck": 0.15,
       "_note": "R9-AUDIO: collisione con il cane (PS1 actor slot 105) in Gara 1, cattura SPU reale PCSX-Redux (wavdump, route tools/parity/r9_audio/routes/doghit_R130_150.buttons.txt; trigger frame 124, collisione frame 160 = t=3.20 s, evento SPU 3.235-3.495 s, 0.26 s, 44.1 kHz mono, fade 3/8 ms, peak -1 dBFS). Effetto SPU-rendered (nessun match con voci/beep VAG ROM ne con ped_hit_ps1); assente nella route near-miss doghit_R128_148. Evidenza: tools/parity/r9_audio/dog_hit_ps1_provenance.json, docs/parity/r9_audio.md."
     },
+    "crash_graze_ps1": {
+      "url": "sfx/crash_graze_ps1.ogg",
+      "gain": 1.0,
+      "duck": 0.15,
+      "_note": "R13-AUDIO: lato sinistro / sfioramento auto in Gara 1, cattura SPU reale PCSX-Redux PAL (winfull/out.wav, contatto f450-460 = 9.0-9.2 s; evento SPU 9.47-10.29 s). Corrisponde al SOLO burst A (9.545-9.904 s nativo, 0.359 s, playback 0.4719238x) della banca VAG annunciatore voice_announcer_13_shout_ah_12 (ah.ogg); burst B (9.914-10.129 s) non suonato dalla PS1 e rimosso. Match: NCC prefisso 0.80 s = +0.69 @9.589 s, coseno spettrale 0.83; 12 parziali 1 Hz identici. Evidenza: tools/parity/r13_audio/crash_ps1_provenance.json, docs/parity/r13_audio.md. Trigger: _startGraze."
+    },
+    "crash_hit_ps1": {
+      "url": "sfx/crash_hit_ps1.ogg",
+      "gain": 1.0,
+      "duck": 0.15,
+      "_note": "R13-AUDIO: tamponamento / investimento auto in Gara 1, cattura SPU reale PCSX-Redux PAL (winfull/out.wav, collisione f1354-1356 = 27.08-27.12 s; evento SPU 27.146-27.86 s). Corrisponde al SOLO burst A (1.025-1.369 s nativo, 0.344 s, playback 0.4719238x) della banca VAG annunciatore voice_announcer_02_bonus_or_shout_01 (bonus.ogg); burst B (1.384-1.564 s) non suonato dalla PS1 e rimosso. Match: NCC prefisso 0.65 s = +0.73 @27.146 s, coseno spettrale 0.85. Evidenza: tools/parity/r13_audio/crash_ps1_provenance.json, docs/parity/r13_audio.md. Trigger: _startCrash."
+    },
     "ped_hit_ps1": {
       "url": "sfx/ped_hit_ps1.ogg",
       "gain": 1.0,
