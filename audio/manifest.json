@@ -10,24 +10,6 @@
       "_note": "r35[23] StartLoops voce 0+1 (0x80022330 sample 0x17). winfull: f0 145.3 Hz @100 km/h vs 115.75 Hz del sample -> rate 1.255; bed PS1 RMS 0.0483. engineBus = vol.engine^2 * masterOut(0.9): con slider #opt-engine default 55 -> 0.3025*0.9*0.64*RMS(loop 0.274) = 0.0477 RMS in uscita (= PS1)."
     }
   },
-  "kick": {
-    "loop": {
-      "url": "loops/rev_kick_skid_r35_24.ogg",
-      "loop": true,
-      "gain": 0.35,
-      "rate": 1.0,
-      "_note": "r35[24] StartLoops voce 2 (sample 0x18): rev/turbo/kick/skid loop 0.339 s; winfull 5.51-7.20/24.42-25.44/38.94-41.0/48.06-49.1 s."
-    }
-  },
-  "turbo": {
-    "loop": {
-      "url": "loops/secondary_r35_37.ogg",
-      "loop": true,
-      "gain": 0.18,
-      "rate": 1.0,
-      "_note": "r35[37] StartLoops voce 3 (sample 0x25): loop secondario 0.994 s; winfull 38.0-43.5 s (fase TURBO, timer PS1 300 frame = 6.0 s in 0x8008925c)."
-    }
-  },
   "music": {
     "menu": {
       "url": "music/silence.ogg",
@@ -119,268 +101,268 @@
   "sfx": {
     "win": {
       "url": "sfx/win.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.809,
+      "duck": 0,
       "_slot": "r35[0]",
       "_role": "win_voice"
     },
     "spu_r35_01": {
       "url": "sfx/r35_01.ogg",
-      "gain": 0.9,
-      "duck": 0.2,
+      "gain": 0.824,
+      "duck": 0,
       "_slot": "r35[1]",
       "_role": "voice_unused"
     },
     "crash_hit_ps1": {
       "url": "sfx/crash_hit_ps1.ogg",
-      "gain": 1.0,
-      "duck": 0.15,
+      "gain": 0.819,
+      "duck": 0,
       "_slot": "r35[2]",
       "_role": "crash_hit"
     },
     "spu_r35_03": {
       "url": "sfx/r35_03.ogg",
-      "gain": 0.9,
-      "duck": 0.2,
+      "gain": 0.69,
+      "duck": 0,
       "_slot": "r35[3]",
       "_role": "voice"
     },
     "shout_02": {
       "url": "sfx/shout_02.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.745,
+      "duck": 0,
       "_slot": "r35[4]",
       "_role": "voice"
     },
     "shout_03": {
       "url": "sfx/shout_03.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.734,
+      "duck": 0,
       "_slot": "r35[5]",
       "_role": "voice"
     },
     "shout_04": {
       "url": "sfx/shout_04.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.757,
+      "duck": 0,
       "_slot": "r35[6]",
       "_role": "voice"
     },
     "spu_r35_07": {
       "url": "sfx/r35_07.ogg",
-      "gain": 0.9,
-      "duck": 0.2,
+      "gain": 0.745,
+      "duck": 0,
       "_slot": "r35[7]",
       "_role": "voice"
     },
     "dog_hit_ps1": {
       "url": "sfx/dog_hit_ps1.ogg",
-      "gain": 1.0,
-      "duck": 0.15,
+      "gain": 0.687,
+      "duck": 0,
       "_slot": "r35[8]",
       "_role": "dog_hit"
     },
     "spu_r35_09": {
       "url": "sfx/r35_09.ogg",
-      "gain": 0.9,
-      "duck": 0.2,
+      "gain": 0.674,
+      "duck": 0,
       "_slot": "r35[9]",
       "_role": "ambient_voice"
     },
     "spu_r35_10": {
       "url": "sfx/r35_10.ogg",
-      "gain": 0.9,
-      "duck": 0.2,
+      "gain": 0.822,
+      "duck": 0,
       "_slot": "r35[10]",
       "_role": "voice"
     },
     "spu_r35_11": {
       "url": "sfx/r35_11.ogg",
-      "gain": 0.9,
-      "duck": 0.2,
+      "gain": 0.847,
+      "duck": 0,
       "_slot": "r35[11]",
       "_role": "voice"
     },
     "extra_time": {
       "url": "sfx/extra_time.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.823,
+      "duck": 0,
       "_slot": "r35[12]",
       "_role": "extra_time"
     },
     "woo": {
       "url": "sfx/woo.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.817,
+      "duck": 0,
       "_slot": "r35[13]",
       "_role": "woo"
     },
     "game_over": {
       "url": "sfx/game_over.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.815,
+      "duck": 0,
       "_slot": "r35[14]",
       "_role": "game_over"
     },
     "spu_r35_15": {
       "url": "sfx/r35_15.ogg",
-      "gain": 0.9,
-      "duck": 0.2,
+      "gain": 0.81,
+      "duck": 0,
       "_slot": "r35[15]",
       "_role": "voice"
     },
     "spu_r35_16": {
       "url": "sfx/r35_16.ogg",
-      "gain": 0.9,
-      "duck": 0.2,
+      "gain": 0.871,
+      "duck": 0,
       "_slot": "r35[16]",
       "_role": "voice"
     },
     "spu_r35_17": {
       "url": "sfx/r35_17.ogg",
-      "gain": 0.9,
-      "duck": 0.2,
+      "gain": 0.722,
+      "duck": 0,
       "_slot": "r35[17]",
       "_role": "voice"
     },
     "crash_graze_ps1": {
       "url": "sfx/crash_graze_ps1.ogg",
-      "gain": 1.0,
-      "duck": 0.15,
+      "gain": 0.776,
+      "duck": 0,
       "_slot": "r35[18]",
       "_role": "crash_graze"
     },
     "spu_r35_19": {
       "url": "sfx/r35_19.ogg",
-      "gain": 0.9,
-      "duck": 0.2,
+      "gain": 0.814,
+      "duck": 0,
       "_slot": "r35[19]",
       "_role": "crash_impact_alt"
     },
     "go": {
       "url": "sfx/go.ogg",
-      "gain": 0.9,
-      "duck": 0.2,
+      "gain": 0.792,
+      "duck": 0,
       "_slot": "r35[20]",
       "_role": "go"
     },
     "delivery_ps1": {
       "url": "sfx/delivery_ps1.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.692,
+      "duck": 0,
       "_slot": "r35[21]",
       "_role": "delivery_or_pickup"
     },
     "yeah": {
       "url": "sfx/yeah.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.836,
+      "duck": 0,
       "_slot": "r35[22]",
       "_role": "yeah"
     },
     "power_kick": {
       "url": "sfx/power_kick.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.807,
+      "duck": 0,
       "_slot": "r35[25]",
       "_role": "voice"
     },
     "spu_r35_26": {
       "url": "sfx/r35_26.ogg",
-      "gain": 0.9,
-      "duck": 0.2,
+      "gain": 0.645,
+      "duck": 0,
       "_slot": "r35[26]",
       "_role": "burst_6khz"
     },
     "spu_r35_27": {
       "url": "sfx/r35_27.ogg",
-      "gain": 0.9,
-      "duck": 0.2,
+      "gain": 0.651,
+      "duck": 0,
       "_slot": "r35[27]",
       "_role": "voice"
     },
     "ped_hit_ps1": {
       "url": "sfx/ped_hit_ps1.ogg",
-      "gain": 1.0,
-      "duck": 0.15,
+      "gain": 0.714,
+      "duck": 0,
       "_slot": "r35[28]",
       "_role": "ped_hit"
     },
     "time_extended": {
       "url": "sfx/time_extended.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.495,
+      "duck": 0,
       "_slot": "r35[29]",
       "_role": "time_extended"
     },
     "spu_r35_30": {
       "url": "sfx/r35_30.ogg",
-      "gain": 0.9,
-      "duck": 0.2,
+      "gain": 0.901,
+      "duck": 0,
       "_slot": "r35[30]",
       "_role": "voice"
     },
     "beep_ps1": {
       "url": "sfx/beep_r35_31.ogg",
-      "gain": 0.6,
-      "duck": 0.0,
+      "gain": 0.291,
+      "duck": 0,
       "_note": "r35[31] beep 3272 Hz 0.231 s (PlaySFX 0x800705c0/0x80070714 nel timer countdown 0x800704ec). Sostituisce il falso countdown.ogg (sfx_beep da SLES+0x49370).",
       "_slot": "r35[31]",
       "_role": "beep_3272hz"
     },
     "times_up": {
       "url": "sfx/times_up.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.794,
+      "duck": 0,
       "_slot": "r35[32]",
       "_role": "times_up"
     },
     "shout_long_19": {
       "url": "sfx/shout_long_19.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.715,
+      "duck": 0,
       "_slot": "r35[33]",
       "_role": "voice"
     },
     "spu_r35_34": {
       "url": "sfx/r35_34.ogg",
-      "gain": 0.9,
-      "duck": 0.2,
+      "gain": 0.855,
+      "duck": 0,
       "_slot": "r35[34]",
       "_role": "voice"
     },
     "shout_short_20": {
       "url": "sfx/shout_short_20.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.405,
+      "duck": 0,
       "_slot": "r35[35]",
       "_role": "voice"
     },
     "lose": {
       "url": "sfx/lose.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.807,
+      "duck": 0,
       "_slot": "r35[36]",
       "_role": "lose"
     },
     "turbo_voice": {
       "url": "sfx/turbo_voice.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.822,
+      "duck": 0,
       "_slot": "r35[38]",
       "_role": "voice"
     },
     "speed_indicator": {
       "url": "sfx/speed_indicator.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.802,
+      "duck": 0,
       "_slot": "r35[39]",
       "_role": "voice"
     },
     "lets_go_2": {
       "url": "sfx/lets_go_2.ogg",
-      "gain": 0.9,
-      "duck": 0.35,
+      "gain": 0.816,
+      "duck": 0,
       "_slot": "r35[40]",
       "_role": "voice"
     },
@@ -1607,5 +1589,23 @@
       "turbo": "r35[37] loops/secondary_r35_37.ogg"
     },
     "race_loopEnd_s": "165.8133"
+  },
+  "police": {
+    "loop": {
+      "url": "loops/rev_kick_skid_r35_24.ogg",
+      "loop": true,
+      "gain": 0.683,
+      "rate": 1.0,
+      "_note": "r35[24], voce SPU 2: SIRENA della polizia (attori handler 1), volume e pan dalla distanza. R17: la vecchia etichetta kick/rev/skid era sbagliata."
+    }
+  },
+  "ambulance": {
+    "loop": {
+      "url": "loops/secondary_r35_37.ogg",
+      "loop": true,
+      "gain": 0.692,
+      "rate": 1.0,
+      "_note": "r35[37], voce SPU 3: SIRENA dell'ambulanza (attori handler 13), volume e pan dalla distanza. R17: la vecchia etichetta turbo era sbagliata."
+    }
   }
 }
